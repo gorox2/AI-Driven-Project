@@ -9,11 +9,27 @@ namespace CaveOfGold.Movement
         [SerializeField, Min(0f)] private float moveSpeed = 5f;
         [SerializeField, Min(0f)] private float jumpHeight = 1.5f;
         [SerializeField] private LayerMask groundLayers = Physics.DefaultRaycastLayers;
+        [SerializeField, Min(0f)] private float releaseAirAcceleration = 14f;
 
         private Rigidbody body;
         private CapsuleCollider capsule;
         private int horizontalInput;
         private bool jumpRequested;
+        private bool swingControlsMovement;
+        private bool preservingReleaseMomentum;
+
+        public void BeginSwing()
+        {
+            swingControlsMovement = true;
+            preservingReleaseMomentum = false;
+            jumpRequested = false;
+        }
+
+        public void EndSwing()
+        {
+            swingControlsMovement = false;
+            preservingReleaseMomentum = true;
+        }
 
         private void Awake()
         {
@@ -36,7 +52,7 @@ namespace CaveOfGold.Movement
             int right = keyboard.dKey.isPressed ? 1 : 0;
             horizontalInput = right - left;
 
-            if (keyboard.spaceKey.wasPressedThisFrame && IsGrounded())
+            if (!swingControlsMovement && keyboard.spaceKey.wasPressedThisFrame && IsGrounded())
             {
                 jumpRequested = true;
             }
@@ -44,8 +60,26 @@ namespace CaveOfGold.Movement
 
         private void FixedUpdate()
         {
+            if (swingControlsMovement)
+            {
+                return;
+            }
+
             Vector3 velocity = body.linearVelocity;
-            velocity.x = horizontalInput * moveSpeed;
+            if (preservingReleaseMomentum && IsGrounded())
+            {
+                preservingReleaseMomentum = false;
+            }
+
+            if (!preservingReleaseMomentum)
+            {
+                velocity.x = horizontalInput * moveSpeed;
+            }
+            else if (horizontalInput != 0)
+            {
+                velocity.x = Mathf.MoveTowards(velocity.x, horizontalInput * moveSpeed,
+                    releaseAirAcceleration * Time.fixedDeltaTime);
+            }
 
             if (jumpRequested && IsGrounded())
             {
@@ -58,11 +92,12 @@ namespace CaveOfGold.Movement
 
         private void OnDisable()
         {
+            preservingReleaseMomentum = false;
             horizontalInput = 0;
             jumpRequested = false;
         }
 
-        private bool IsGrounded()
+        internal bool IsGrounded()
         {
             if (body.linearVelocity.y > 0.01f)
             {

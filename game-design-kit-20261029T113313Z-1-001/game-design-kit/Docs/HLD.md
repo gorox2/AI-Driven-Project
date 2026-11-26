@@ -29,7 +29,7 @@ WASD: movement; Space: jump; mouse: free targeting; left-click: shoot; right-cli
 - 2.5D movement, jumping and side-on camera.
 - One shortened Kroskow level: rooftops, streets and building interiors; target 10–25 minutes.
 - Starting revolver and fixed-point SMG unlock; aiming and shooting while swinging.
-- Early hook pickup at Token's car; swinging, rope climbing and moving objects available on pickup.
+- Early hook pickup at Token's car; swinging and rope climbing available on pickup.
 - Fixed-point enemy-pull unlock; shield soldiers require pulling to break guard before damage.
 - Firearm soldiers and a protected minigun boss that resists pulling and is vulnerable during firing pauses.
 - Health, death and checkpoint retries preserving unlocks.
@@ -38,6 +38,8 @@ WASD: movement; Space: jump; mouse: free targeting; left-click: shoot; right-cli
 
 Night-time town, dark blue sky and lit background windows; 3D presentation with modest visual demands. Detailed style and sound direction remain open. Initial placeholders are acceptable; HA04 calls for AI-made visuals, music, SFX and UI. Third-party asset permission is unresolved.
 
+Hook-based object pulling is an optional Could item in the backlog.
+
 ## Out of scope this semester
 
-Multiplayer, military-to-monster transition, motorcycle section and levels beyond Kroskow. Optional additions are Could items in the backlog.
+Multiplayer, military-to-monster transition, motorcycle section and levels beyond Kroskow.

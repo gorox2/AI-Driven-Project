@@ -73,3 +73,373 @@ Agent check evidence (separate from developer verification): reviewed both ident
 - Time spent: 30-45 mins
 
 Agent check evidence: All five numbered criteria passed with simulated keyboard input. Travel was 4.882 units in either direction, stopping displacement was 0.000, jump rise was 1.446, Token reversed direction in the air, W and S left Token stationary, and depth drift was 0.0000. The Editor logged a URP shader asset error during scene rendering.
+
+## 2026-11-20 · Session 5 · Tests and Placeholders graybox
+
+- Goal: Turn the open movement test scene into a graybox for testing the agreed Lesson 7 mechanics.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Rename the open MovementTest scene to Tests and Placeholders. Give the agreed mechanics demonstration areas and edge-case setups. Use scene placeholders only.
+- What the AI produced: Nine labeled scene bays with primitive props, test-start markers, solid traversal geometry, and a small material palette. The bays cover movement, hook pickup, swinging and shooting, rope climbing, object pull, firearm soldiers and the SMG unlock, enemy pull and shield guard, checkpoint retries, and the boss and escape.
+- Accepted: Developer review pending.
+- Changed (and why): Renamed the scene in place through the Unity Editor to preserve its asset ID. Grouped the original movement floor and start marker with the new movement geometry. Kept the static camera on the movement bay and organized the other bays for inspection in the Scene view.
+- Rejected (and why): Gameplay implementation was outside the requested graybox scope.
+- How I verified it: checked the scene, made sure every prop is there for it's designated mechanic test and approved it for now.
+- Time spent: About 9 minutes of agent work. Developer time pending.
+
+Agent check evidence: Confirmed the scene asset ID, nine bay groups, and zero gameplay scripts added to the bays. Inspected the movement bay render. In Play Mode, Unity advanced frames, Token spawned at the original position, and each of the eight additional start markers had a floor below it. The existing URP shader asset error recurred on entering Play Mode. Movement and jump inputs were not retested in this session.
+
+## 2026-11-20 · Session 6 · Camera follow spec
+
+- Goal: Choose a camera follow approach and define the first Play Mode checks.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Assess Cinemachine versus a custom camera controller, then proceed with the proposed approach.
+- What the AI produced: A Cinemachine recommendation and a camera-follow spec covering initial framing, horizontal travel, reversals, standing jumps, and ledge drops.
+- Accepted: The developer agreed to proceed with the Cinemachine approach, then confirmed they had reviewed the spec and authorized implementation.
+- Changed (and why): Defined proposed first-pass acceptance targets using the existing movement scene and climb bay.
+- Rejected (and why): A custom follow controller was considered. Cinemachine provides Inspector tuning for dead zones and per-axis damping.
+- How I verified it: agreed with the Cinemachine approach and reviewed the Spec file.
+- Time spent: Developer time pending.
+
+## 2026-11-20 · Session 7 · Cinemachine camera follow
+
+- Goal: Implement and check the reviewed camera follow spec in Tests and Placeholders.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: “okay i reviewed it, you can begin working on it”
+- What the AI produced: Installed Cinemachine 3.1.7 and configured a Cinemachine Brain and a Token Follow Camera with Position Composer. Ran the five acceptance checks in Play Mode with simulated keyboard input.
+- Accepted: The developer playtested and accepted this camera setup for now.
+- Changed (and why): Set orthographic size to 5 and used a centered dead zone of 2% of screen width and 35% of screen height. Set starting X and Y damping to 0.22 and 0.45 to keep lateral response quick and leave room for a standing jump.
+- Rejected (and why): Look-ahead and specialized swing framing remain outside the first-pass spec.
+- How I verified it: reviewed the Spec file for the camera and play tested it, agreed to go with it for the time being.
+- Time spent: Approximately 4 minutes of agent work. Developer time pending.
+
+Agent check evidence: All five numbered criteria passed. Spawn viewport position was (0.50, 0.50). During both running checks, Token stayed between 46.7% and 53.1% of the screen horizontally. The camera reversed after 0.16 seconds. A 1.44-unit standing jump caused 0.00 units of vertical camera motion. During a 3.70-unit drop, the camera panned down 1.95 units and the full capsule stayed in frame. The existing URP TraceRenderingLayerMask shader asset error recurred. No Console warnings were reported during the checks.
+
+## 2026-11-20 · Session 8 · Hook swing spec
+
+- Goal: Define the first playable hook swing using the rooftop test bay.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Accept the current camera after a playtest and write the spec for the next feature.
+- What the AI produced: A draft hook-swing spec with checks for attachment, anchor lock, crossing and landing, release momentum, missed and out-of-range input, and recovery.
+- Accepted: The developer approved trying the proposed hook swing.
+- Changed (and why): Proposed A/D steering, fresh-press targeting, and an 8-unit test range to make the first pass concrete and testable.
+- Rejected (and why): Deferred pickup, climbing, pulling, and weapon integration to their own feature work.
+- How I verified it: read the spec and confirmed implementing it for review.
+- Time spent: Developer time pending.
+
+## 2026-11-20 · Session 9 · Rooftop hook swing
+
+- Goal: Implement the reviewed hook swing and verify it in the rooftop test bay.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: “okay lets do this and see how it goes.”
+- What the AI produced: HookSwing, a movement handoff that preserves airborne release momentum, and a wired rooftop bay with a visible rope, two labeled anchors, and an out-of-range test marker.
+- Accepted: Developer playtest completed. Swing revision requested before acceptance.
+- Changed (and why): Raised the main anchor and lowered the catch floor for arc clearance. Moved the rooftop test start to X 27.65 after the first ground attachment test put the marker just beyond 8 units.
+- Rejected (and why): Pickup, climbing, pulling, and gun behavior remain deferred to their own specs.
+- How I verified it: Developer playtest feedback in chat reported that A could lift Token backward while attached from the ground, and jumping into an attachment could appear to lengthen the rope and lead into the far rooftop wall.
+- Time spent: Approximately 6 minutes of agent work. Developer time pending.
+
+Agent check evidence: All six spec checks passed with simulated inputs. Ground and air attachment worked. A retained its attachment while the cursor moved. Maximum measured rope distance matched the 5.337-unit limit within 0.001 units. The crossing landed at X 42.65 with 0.00 depth drift. Horizontal speed was 6.66 units/s immediately before and after release with A/D released. Empty and out-of-range presses failed as intended. The early release landed on the catch floor, then movement, jump, and reattachment worked. The basic runway check measured 4.88 units over one second and a 1.45-unit jump. The existing URP TraceRenderingLayerMask shader asset error recurred. No Console warnings were reported.
+
+## 2026-11-20 · Session 10 · Revise hook swing after playtest
+
+- Goal: Update the swing spec from the developer's rooftop playtest.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Update the spec for air-only attachment, natural swing motion, a stable rope length and clean landing, anchor highlighting, and a Space momentum boost with directional wind streaks.
+- What the AI produced: Revised acceptance criteria and proposed first-pass highlight and boost values.
+- Accepted: The developer approved implementing the revised spec.
+- Changed (and why): Added checks for dead starts, reverse input, repeatable landing clearance, proximity targeting, and Space release in both directions. Recorded the developer's whip-feel reference.
+- Rejected (and why): Ground attachment and input-driven loops failed the intended swing feel in the developer's playtest.
+- How I verified it: read the Spec and checked if the suggested changed were recorded in it.
+- Time spent: Developer time pending.
+
+## 2026-11-20 · Session 11 · Airborne swing and boosted release
+
+- Goal: Address the rooftop playtest feedback and verify the revised hook swing.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: “okay lets do it” after the revised swing spec.
+- What the AI produced: Air-only attachment, proximity highlight rings, momentum-aware swing steering, a fixed maximum rope reach, and a Space release boost with short directional wind streaks. Adjusted the rooftop fixtures and updated the playtest setup in the spec.
+- Accepted: Implementation review and developer playtest pending.
+- Changed (and why): Moved anchor A and the takeoff marker, deepened the catch floor, and leveled the landing with the next bay. Steering can brake an upswing while allowing gravity to carry a stalled swing back down. A boost requires an upswing after the descent.
+- Rejected (and why): Removed grounded attachment and steering that could start an upward swing from rest. Restored a level rooftop exit after an initial lower landing created a second wall at the far end.
+- How I verified it: play tested the mechanic and checked the swing feel and that the inteded design is implemented correctly.
+- Time spent: Approximately 14 minutes of agent work. Developer time pending.
+
+Agent check evidence: Final scene testing with simulated inputs measured three clean unboosted landings and zero depth drift. The smallest sampled front-edge clearance was 0.30 units. Maximum rope distance exceeded its limit by less than 0.001 units. A stalled swing showed zero input-driven drift, and a turning swing fell back under gravity. The airborne proximity highlight, fresh press, range rejection, early Space rejection, and catch-floor recovery worked. The boost activated in both directions and the three streaks aligned with the release. The tested rightward boost cleared the landing and touched down in the adjoining bay. The existing URP TraceRenderingLayerMask shader asset error recurred, with no new Console warnings in the camera and hook scene.
+
+## 2026-11-20 · Session 12 · Swing height and momentum
+
+- Goal: Keep the hook attached at the swing ceiling and prevent weak swings from gaining height through repeated inputs.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Use a hard cap at anchor height and address excessive height in swings that start near the middle with little momentum.
+- What the AI produced: A hard height cap in HookSwing, a limit on steering acceleration based on height and velocity at attachment, and a matching acceptance check in the spec.
+- Accepted: The developer said the height and momentum changes felt much better and requested a follow-up on rope extension during the return swing.
+- Changed (and why): Replaced the automatic release at anchor height with an upward motion constraint. Steering assistance cannot increase the energy available from the initial height and speed.
+- Rejected (and why): Removed automatic release at the ceiling and unrestricted steering acceleration that could pump weak swings uphill.
+- How I verified it: The developer reported improved swing feel and observed that the rope could still appear to extend and cause a collision at the edge on the return crossing.
+- Time spent: Approximately 3 minutes of agent work. Developer time pending.
+
+Agent check evidence: The centered and slightly off-center low-momentum runs gained no height after attachment over 3 seconds of alternating input. An injected high-momentum check reached exactly the anchor's Y position of 5.55, remained attached while descending, and detached on mouse release. Three ordinary rooftop crossings landed cleanly and the Space boost still cleared the gap. The existing URP TraceRenderingLayerMask shader asset error recurred, with no new Console warnings.
+
+## 2026-11-20 · Session 13 · Fixed rope length and return crossing
+
+- Goal: Eliminate the change in rope reach after attachment and verify that the rooftop swing works from right to left.
+- Model: Codex. Exact model identifier was not recorded.
+- Key prompts: Address the rope extending after attachment and Token hitting the edge on the right-to-left swing.
+- What the AI produced: A taut rope constraint and a straight rope render, a return start marker, and revised tests for crossings in both directions.
+- Accepted: The developer accepted the fixed-length swing for now.
+- Changed (and why): Kept the rope at the initial attachment distance and moved the west rooftop lip and catch-floor boundary to clear the new arc.
+- Rejected (and why): Removed the slack phase because the rope could visibly lengthen as it straightened toward its limit.
+- How I verified it: play tested the fixes and changes to check the feel of it and how it performs.
+- Time spent: Approximately 5 minutes of agent work. Developer time pending.
+
+Agent check evidence: Four ordinary crossings landed cleanly, two in each direction. Maximum sampled variation in the rendered rope length was below 0.001 units. Token stayed attached at anchor height and descended. The boosted return crossed and landed beyond the west rooftop. The existing URP TraceRenderingLayerMask shader asset error recurred, with no new Console warnings.
+
+## 2026-11-20 · Session 14 · Rope climbing spec draft
+
+- Goal: Draft the HA02 rope-climbing feature for developer review using the Interior Shaft bay.
+- Model: Codex (GPT-6).
+- Key prompts: Preserve the accepted fixed-length swing and camera. Use the HLD’s W plus right-click ascent and surface descent, limits, and swing transitions for review. Wait for review before implementation.
+- What the AI produced: A Lesson 4 context-kit spec with six Play Mode checks and proposed controls, limits, transitions, and shaft clearance tuning.
+- Accepted: Developer authorized trying the draft in Play Mode with “lets see how it performs.” Final climb feel remains pending developer playtest.
+- Changed (and why): Added the spec to make shaft traversal and rooftop regressions testable. Documented the live rooftop settings as the regression baseline.
+- Rejected (and why): None recorded.
+- How I verified it: reviewed the Spec and agreed to try it out in game.
+- Time spent: Developer time pending.
+
+Agent check evidence: Reviewed the draft against the local design documents, scripts, and serialized scene. No Play Mode or Console checks were run for this spec draft.
+
+## 2026-11-20 · Session 15 · Interior shaft rope-climbing prototype
+
+- Goal: Try the rope-climbing spec in Play Mode and check the accepted rooftop swing.
+- Model: Codex (GPT-6).
+- Key prompts: “lets see how it performs”
+- What the AI produced: W/S rope-length controls in HookSwing and a wired climb anchor in the Interior Shaft bay.
+- Accepted: Prototype ready for the developer's playtest.
+- Changed (and why): Raised the climb anchor from Y 4.6 to Y 7.8 to give Token room to detach and reach the upper landing. Added a targeting highlight and moved the existing anchor label with it. Captured attachment length as the descent limit and reset boost eligibility after changing rope length.
+- Rejected (and why): None recorded.
+- How I verified it: tested that the climbing work and make the player climb up and down, some adjustments needed to be done though.
+- Time spent: Developer time pending.
+
+Agent check evidence: Unity compilation completed. Simulated inputs checked all six spec criteria. W shortened the rope by 1.96–2.00 units in one second and kept the same anchor. S restored the 3.182-unit attachment length. Simultaneous W/S held at 2.062 units. The 1.000-unit upper stop and the 1.720-unit length after releasing S held while coasting. Token landed at about (54.13, 4.70, 0.00) with the capsule in frame during ascent and exit. Four unboosted rooftop crossings landed on the opposite roofs, two per direction, with rope deviation and depth drift below 0.001 units. Space boosts and wind streaks worked in both directions. Space during climb and before a fresh descent kept the hook attached. A controlled follow-up swing verified the boost after a fresh descent and qualifying upswing. The existing TraceRenderingLayerMask shader asset error recurred. No Console warnings or compilation errors were reported.
+
+## 2026-11-20 · Session 16 · Rope-climb test access and framing
+
+- Goal: Make the Interior Shaft bay usable for the developer's rope-climb playtest.
+- Model: Codex (GPT-6).
+- Key prompts: Fix passage through the first platform and frame the offscreen anchor. The developer preferred raising the camera view.
+- What the AI produced: A solid lower landing reachable with the ordinary jump, a start marker on the landing, and an elevated shaft-only Cinemachine camera.
+- Accepted: Developer playtest pending.
+- Changed (and why): Made the lower landing a solid 1-unit rise from the floor. Kept the anchor height and used a 2.7-unit camera offset. Shortened the camera blend to 0.35 seconds so the anchor enters frame by the time Token reaches the landing.
+- Rejected (and why): The first camera pass used the existing 2-second blend. The anchor was still just above the viewport after the approach jump.
+- How I verified it: checked that the anchor can be seen on screen and reached. although it didn't feel right and the camera was hard fixed to an anchor on screen, which is not the intended design.
+- Time spent: Developer time pending.
+
+Agent check evidence: Simulated walking stopped at the solid platform. A standard jump reached the lower landing, with the anchor visible from both the floor and the landing. A fresh airborne click attached, W shortened the rope, S lengthened it, and releasing right-click with D reached the upper landing. Returning to the rooftop bay selected the original follow camera at orthographic size 5.
+
+## 2026-11-20 · Session 17 · Shared elevated follow and directional rope jump
+
+- Goal: Apply the higher follow framing throughout the prototype and make leaving the rope for the upper landing feel like a deliberate move.
+- Model: Codex (GPT-6).
+- Key prompts: Move the shared camera above Token instead of switching cameras in the shaft. Try a directional Space boost from the rope.
+- What the AI produced: One elevated Cinemachine follow camera for all test bays and an A/D + Space rope jump.
+- Accepted: Developer playtest pending.
+- Changed (and why): Removed the shaft camera and its trigger. Framed Token at 23% from the bottom at spawn, with a lower screen limit for drops. Set the rope jump's starting minimum launch speeds to 4.5 units/s sideways and 3 units/s upward. A qualifying swing still uses its momentum release.
+- Rejected (and why): The developer rejected the bay-specific camera switch and preferred shared framing over a look-up input. An initial shared camera offset clipped Token during the shaft drop, so it was replaced with composer framing and a lower limit.
+- How I verified it: reviewed the intended changes in play mode and checked if it somewhat aligned with the vision i had in mind for the camera.
+- Time spent: Developer time pending.
+
+Agent check evidence: Simulated inputs verified the 23% spawn framing and 0.406-unit camera travel during a standing jump. The anchor highlighted and attached from the shaft jump. Neutral Space during a climb kept the hook attached. Directional rope jumps launched left and right. The rightward jump reached the upper landing at Y 4.7 and held right-click did not reattach. Token's capsule stayed in frame during the upper exit and shaft drop. A rooftop swing held its initial rope length to within 0.001 units and used the momentum boost and wind streaks when D and Space were pressed on a qualifying upswing.
+
+## 2026-11-20 · Session 18 · Object-pulling spec draft
+
+- Goal: Draft hook-based object pulling for HA02 in the Interior object-pull bay.
+- Model: Codex (GPT-6).
+- Key prompts: Use the designated-object fallback, surface open controls, targeting, and blocked-object behavior, and wait for review before implementation. Preserve the accepted rope behavior and the developer's manual Cinemachine adjustments.
+- What the AI produced: A Lesson 4 spec draft with five Play Mode checks covering pulling, release, targeting, collision handling, and traversal regressions.
+- Accepted: The developer reported that rope climbing, the directional rope jump, and the manually adjusted camera are satisfactory for now. Object-pulling decisions are pending review.
+- Changed (and why): Added a spec that uses the existing crate and wall placeholders to exercise the agreed fallback. Proposed grounded right-click pulls, marker proximity with line of sight, and release on obstruction.
+- Rejected (and why): None recorded.
+- How I verified it: read the spec and agreed to go on with it for the time being.
+- Time spent: Pending.
+
+Agent check evidence: Reviewed the draft against the project docs, hook and movement scripts, and on-disk bay layout. Play Mode and Console checks are pending implementation.
+
+Review correction: The developer confirmed that the selected attachment point determines the mechanic. The draft now allows crate pulls from ground or air, keeps an active pull through a jump, and preserves the accepted eligibility rules for swing and climb anchors.
+
+## 2026-11-20 · Session 19 · Object-pulling prototype
+
+- Goal: Implement the reviewed designated-object pull in Tests and Placeholders and check the existing rope traversal.
+- Model: Codex (GPT-6).
+- Key prompts: “ok lets see how it performs.”
+- What the AI produced: Shared hook targeting and input, two designated pull crates with visible markers and collision-limited movement, and matching test setup in the spec.
+- Accepted: The developer chose to keep the current prototype and defer improvements until time allows. Object pulling moved from Must to Could and was removed from the required HA02 route.
+- Changed (and why): The closest eligible attachment point selects the mechanic. Crates reel along the floor and stay attached through jumps so Token can move freely during the pull. The bay scene was saved with the developer’s current Position Composer settings.
+- Rejected (and why): The review correction in Session 18 removed ground state as the selector between hook mechanics.
+- How I verified it: play tested the object-pulling mechanic to check if it pulls the objects as intended. after review i decided to make it a Could instead of a must because there wasn't a clear vision of how it would look like in actual gameplay and how its gonna be used, im postponing this until the animations and characters and level design will be worked on.
+- Time spent: Pending.
+
+Agent check evidence: Unity compilation completed. Simulated Play Mode input checked a 3.00-unit/s pull, 0.25-unit stop gap, zero depth drift, release without coasting, cursor lock, fresh press after a miss, and rejection of the fixed and out-of-range crates. Verified airborne attachment, continued pulling through a full jump, occlusion at the full wall, and a stop with rope release at a temporary low wall. The rooftop swing retained its 5.128-unit rope length across the gap. Shaft W/S and the directional rope exit worked. The existing URP TraceRenderingLayerMask shader error recurred. No Console warnings or compilation errors were reported.
+
+## 2026-11-20 · Session 20 · Early hook pickup
+
+- Goal: Draft and implement the HA02 car pickup and hook availability checks.
+- Model: Codex (GPT-6).
+- Key prompts: Use the existing local test scene, draft before-and-after checks, surface input and feedback choices, and preserve access to the swing and climb bays. After reviewing the draft, the developer said “okay lets do it”.
+- What the AI produced: A Lesson 4 spec with six Play Mode checks, an E interaction with pickup feedback, and an Inspector start-equipped option for direct bay tests.
+- Accepted: Developer authorized implementation. Developer playtest pending.
+- Changed (and why): Hook possession now gates targeting and attachment. Wired the car marker and practice anchor in the street bay so the same airborne attempt can be tested before and after pickup. The test option defaults off.
+- Rejected (and why): None recorded.
+- How I verified it: checked that the hook cant be used before pickup and its inteded use and mechanic is preserved after pick-up. in other words, checked that the pick-up mechanic for the hook works.
+- Time spent: Pending.
+
+Agent check evidence: Simulated Play Mode input verified the locked start, rejected out-of-range and held E, in-range prompt state, marker removal, confirmation timer, fresh airborne attachment, grounded rejection, release, one-time pickup, and reset on restarting. Start-equipped testing verified direct rooftop and shaft attachment, an ordinary rightward rooftop crossing with fixed rope length, W/S climbing, and both directional rope launches. A controlled qualifying swing verified Space boost and wind activation. Natural boost timing and the visual pickup feedback remain for developer playtest. Restored the default locked start. Unity reported no compilation errors or Console warnings. The existing URP TraceRenderingLayerMask shader asset error recurred.
+
+## 2026-11-20 · Session 21 · Revolver aim and shoot
+
+- Goal: Draft and prototype Token's starting revolver for HA02.
+- Model: Codex (GPT-6).
+- Key prompts: “okay next mechanic” and “lets see how this performs, also add ammo and magazines system to Could in the Backlog”.
+- What the AI produced: A review spec, a Ctrl-to-aim revolver with one shot per fresh click, and practice target feedback in the revolver and rooftop bays.
+- Accepted: Developer authorized trying the prototype. Playtest feedback pending.
+- Changed (and why): Added an aim indicator, a shot trace that stops at cover, and hit feedback using the existing target placeholders. Added ammo and magazines as a Could item. The prototype has unlimited ammo.
+- Rejected (and why): None recorded.
+- How I verified it: reviewed the Spec file and agreed to try it out. agreed to keep it for this step of development after play testing.
+- Time spent: Pending.
+
+Agent check evidence: Simulated Play Mode input covered all five acceptance checks. Verified the aim gate, cursor tracking, held-click behavior, a 0.25-second shot interval, cover blocking, unobstructed hits, a 20-unit miss, firing during movement and a jump, and a rooftop shot that held the original anchor until right-click release. Visual feel remains for developer playtest. Unity reported no compilation errors or Console warnings. The existing URP TraceRenderingLayerMask shader asset error recurred.
+
+## 2026-11-20 · Session 22 · SMG unlock and switching
+
+- Goal: Draft and prototype the fixed SMG unlock and weapon switching for HA02.
+- Model: Codex (GPT-6).
+- Key prompts: “okay next mechanic” and “okay lets see how it performs”.
+- What the AI produced: A fixed SMG pickup, manual weapon switching, an equipped-weapon label, and automatic fire while aiming.
+- Accepted: Developer authorized trying the prototype. Playtest feedback pending.
+- Changed (and why): Wired the existing SMG marker. Moved weapon selection into the existing firing component, renamed it to PlayerWeapons, and preserved its Unity script identity. Both weapons use the same aim and hit behavior.
+- Rejected (and why): None recorded.
+- How I verified it: read the spec and checked that the SMG behaviour is working like an SMG (fast fire rate and automatic trigger), and checked if the switching between weapons work.
+- Time spent: Pending.
+
+Agent check evidence: Simulated Play Mode input verified the locked slot, in-range fresh pickup, one-time collection, manual selection, revolver single shots, and eight SMG shots in one second. Stopping aim or fire ended automatic firing. Held click could not start firing on equip or re-aim. Cover still stopped shots, unlock state carried across bays, and firing at a rooftop target kept the same swing anchor until right-click release. A fresh Play Mode run restored the marker, locked the SMG, and selected the revolver. Visual feedback and feel remain for developer playtest. Unity compiled successfully and reported no Console warnings. The existing URP TraceRenderingLayerMask shader asset error recurred.
+
+## 2026-11-20 · Session 23 · Firearm soldier spec draft
+
+- Goal: Define the first HA02 firearm soldier encounter for developer review.
+- Model: Codex (GPT-6).
+- Key prompts: “looking good lets move onto the next mechanic”
+- What the AI produced: A spec draft for soldier warnings, return fire, cover, and defeat using the existing combat bay.
+- Accepted: The developer gave positive feedback on the SMG prototype and moved on. Soldier behavior is pending review.
+- Changed (and why): Proposed a stationary soldier to test the combat exchange with the two available weapons and the existing cover fixtures.
+- Rejected (and why): None recorded.
+- How I verified it: read the spec and agreed to try it out in game.
+- Time spent: Pending.
+
+Agent check evidence: Checked the draft against the HLD, backlog, scene fixture names, and current target hit feedback. Play Mode and Console checks are pending implementation.
+
+## 2026-11-21 · Session 24 · Firearm soldier prototype
+
+- Goal: Implement the approved stationary soldier encounter in the HA02 combat bay.
+- Model: Codex (GPT-6).
+- Key prompts: “lets see how it performs”
+- What the AI produced: Two stationary soldiers with a visible warning, a shot along the warned direction, cover checks, and three-hit defeat. Token flashes red on an incoming hit.
+- Accepted: Developer authorized trying the prototype. Playtest feedback pending.
+- Changed (and why): Reused the current target hit feedback for soldier damage and feedback on Token. Kept the existing fixtures and cover geometry.
+- Rejected (and why): None recorded.
+- How I verified it: checked that the soldiers mechanics work for this stage of development and that the intended play loop is demonstrated (it will be reworked when working on enemy AI behaviour and animations).
+- Time spent: Pending.
+
+Agent check evidence: Simulated Play Mode checks verified warning and range, delayed firing, 1.5-second minimum shot spacing, locked direction, player hit feedback, dodging the warning line, cover cancellation, blocked player shots, and defeat in three confirmed hits with each weapon. The revolver practice target still flashed on hit. Restarting restored both soldiers to 3 hit points. Unity compiled successfully. The verification script temporarily made Token kinematic and triggered movement warnings during that run. The warnings did not recur on a normal restart. The existing URP TraceRenderingLayerMask shader asset error recurred. Visual readability and combat feel remain for developer playtest.
+
+## 2026-11-21 · Session 25 · Health, death and checkpoint retry prototype
+
+- Goal: Review and prototype the HA02 health and checkpoint retry loop.
+- Model: Codex (GPT-6).
+- Key prompts: Inspect the retry bay and current firearm soldier hit path. Draft testable checks for damage, death, restored health, encounter reset and retained hook and SMG unlocks. Surface open decisions before implementation.
+- What the AI produced: A reviewed Lesson 4 spec and a playable bay 08 prototype with seven acceptance checks.
+- Accepted: The developer asked for forgiving prototype health, a health display and damage feedback on Token and the screen. They approved one damage for a pit fall with recovery on safe ground, automatic retry after a short pause with a grace period, checkpoint-local encounter reset, and retaining unlocks and the equipped weapon. The developer authorized trying the prototype. Developer playtest is pending.
+- Changed (and why): Wired the bay 08 checkpoint and pit, added safe-ground recovery and a dedicated retry soldier, and connected confirmed firearm hits to Token health and damage feedback. Retry preserves the player instance and resets the assigned soldier.
+- Rejected (and why): The original three-hit and lethal-pit proposals were replaced so the encounter is easier to pass while testing other mechanics. The prototype uses 6 HP and one second each for the retry pause and grace period as initial playtest settings.
+- How I verified it: answered questions for the agent to deliver the vision i had in mind for the system. reviewed the spec file. and checked that the described behaviour of the system is working in game.
+- Time spent: Pending.
+
+Agent check evidence: Unity compiled. Controlled Play Mode checks verified six-hit lethality, disabled controls during death, initial-spawn fallback, checkpoint activation without healing, full-health retry, grace, both pit outcomes, local soldier reset, an earlier defeated soldier staying defeated, retained hook and SMG state and equipped weapon, and one point of damage from a live confirmed soldier shot. Tested unlock state through the gameplay methods. Pickup input, on-screen readability and hands-on traversal and weapon feel still need developer playtesting.
+
+The developer playtested the health and retry prototype and reported that it is working fine for now.
+
+## 2026-11-21 · Session 26 · Enemy-pull spec review
+
+- Goal: Define the HA02 enemy-pull unlock and reaction before connecting it to shield guard.
+- Model: Codex (GPT-6).
+- Key prompts: Move to the next mechanic. Use a quick yank, briefly stagger the enemy and allow pulling ordinary firearm soldiers.
+- What the AI produced: A reviewed feature spec with seven Play Mode checks.
+- Accepted: Quick yank, brief stagger and ordinary firearm soldier eligibility.
+- Changed (and why): Added an attack interruption check for firearm soldiers. Proposed a 2-unit yank over 0.25 seconds and a 0.5-second stagger for the first playtest.
+- Rejected (and why): Held reeling and a bay 07-only target list were dropped after review.
+- How I verified it: answered questions for the agent to deliver the vision i had in mind for the system. reviewed the spec file. and checked that the described behaviour of the system is working in game.
+- Time spent: Pending.
+
+Agent check evidence: Inspected bay 07 and the current hook target selection. Implementation and Play Mode checks are pending.
+
+Implementation follow-up: The developer authorized trying the prototype. Wired the bay 07 upgrade and movement fixture, added the target to all three firearm soldiers, and kept the unlock across checkpoint retries. The yank interrupts firearm warnings without dealing damage. The checkpoint resets the assigned soldier's position and clears its stagger.
+
+Agent Play Mode checks: Simulated E and right-click verified the locked start, range-gated pickup, clear and blocked aim, 2-unit yank after releasing the button, stagger, warning cancellation and fresh full warning, unchanged soldier HP, and unlock retention on retry. Controlled fixtures verified low obstruction and ledge stops, three-hit defeat, and respawning a moved soldier at its authored spawn. Unity compiled with zero warnings. The existing URP TraceRenderingLayerMask shader asset error recurred. Airborne yank, swing and crate regressions, and the feel and readability of the yank and stagger remain for hands-on playtesting.
+
+The developer reported playtesting the enemy-pull prototype and moved on to shield guard.
+
+## 2026-11-21 · Session 27 · Shield guard spec review
+
+- Goal: Define the guard-break test using the existing enemy-pull upgrade and bay 07 shield soldier.
+- Model: Codex (GPT-6).
+- Key prompts: Start with timed recovery and tune it after playtesting. Count shots to the exposed back. Keep the test soldier defensive.
+- What the AI produced: A reviewed spec with seven Play Mode checks.
+- Accepted: Start with a tunable 2-second opening. The raised shield blocks frontal shots that strike it. Back hits deal ordinary damage. The test soldier has no attacks.
+- Changed (and why): Added a fixed-facing test for front blocks and back hits, and a check that the fixture stays defensive through guard break and recovery.
+- Rejected (and why): Omnidirectional blocking and attacks are outside the agreed test behavior.
+- How I verified it: answered questions for the agent to deliver the vision i had in mind for the system. reviewed the spec file. and checked that the described behaviour of the system is working in game.
+- Time spent: Pending.
+
+Agent check evidence: Inspected the shield-pose placeholders and the existing target hit feedback and yank state. Implementation and Play Mode checks are pending.
+
+Implementation follow-up: The developer authorized trying the prototype. Wired the bay 07 shield soldier with a separate shield shot surface, raised and lowered poses, and a 3-HP body target. A successful yank opens or refreshes the tunable guard window. A blocked shot flashes the shield blue and body damage flashes the torso yellow.
+
+Agent Play Mode evidence: Simulated inputs verified locked-hook behavior, revolver and automatic SMG blocks, shield flash, damage from the exposed back, a two-second guard break, retained HP across guard recovery, refresh on a repeated yank, and defeat after three body hits. Temporarily disabled the neighboring firearm soldiers for the isolated defensive test, then checked that a bay 06 firearm soldier still cancels its warning on yank, restarts after stagger and takes three confirmed weapon hits to defeat. Unity compiled with no warnings. The existing URP TraceRenderingLayerMask shader error recurred. The developer's timing and presentation playtest is pending.
+
+## 2026-11-21 · Session 28 · Minigun boss and escape spec draft
+
+- Goal: Define the HA02 boss and escape loop before implementation.
+- Model: Codex (GPT-6).
+- Key prompts: Move on to the next feature.
+- What the AI produced: A review spec for the bay 09 boss cycle, cover, pull resistance, checkpoint reset and escape confirmation.
+- Accepted: Pending developer review.
+- Changed (and why): Proposed using the existing arena, cover and exit markers to make the fight and ending testable in isolation.
+- Rejected (and why): None recorded.
+- How I verified it: answered questions for the agent to deliver the vision i had in mind for the system. reviewed the spec file. and checked that the described behaviour of the system is working in game.
+- Time spent: Pending.
+
+Agent check evidence: Read the HLD and backlog requirements and inspected the serialized bay 09 fixtures. This was a spec draft. Play Mode checks are pending implementation.
+
+Design review: The developer confirmed damage during the burst, gradual tracking with adjustable turn speed, a two-opening target for bay 09, and an in-scene escape confirmation. Treat prototype mechanics as provisional and revisit them alongside character assets and animation. Whether two openings is a hard minimum or a pacing target remains open.
+
+The developer confirmed that the second opening is a strict minimum for this test. The spec uses a 1 HP floor until the second pause begins so shots during bursts still count toward victory.
+
+Implementation follow-up: The developer authorized trying the prototype. Wired the bay 09 minigun boss, checkpoints and gate. Added aiming and phase feedback, a tunable turn rate of 32 degrees per second, 6 boss HP and 1 damage per confirmed round, with rounds spaced 0.45 seconds apart. Damage to the boss counts during the burst and pause. At 1 HP before the second pause it flashes cyan on impact. The new checkpoint uses the existing retry system and the gate unlocks on defeat.
+
+Agent Play Mode evidence: Controlled checks verified cover blocking an entire burst, a confirmed shot reducing Token HP, adjustable tracking lag, a rejected enemy pull, boss damage during firing, the 1 HP floor in the first opening, checkpoint reset of phase and HP while preserving unlocks and equipped SMG, defeat after the second opening starts, and a gated escape confirmation. Used the gameplay hit resolver to inject player shots and temporary repositioning to exercise both routes. Natural movement and firing feel and UI readability remain for the developer playtest.
+
+
+## Note from Developer:
+almost all the mechanics and implementations above will be reworked and improved when reaching advanced stages in development, especially when working on character and assets art and animations, level design, and enemy AI behaviour. they are good enough to demonstrate the intended game loop in this Test and Placeholders scene.
+
+## 2026-11-26 · Session 29 · Codex hooks for Unity
+
+- Goal: Protect scene and prefab files and surface Unity compilation and test failures during Codex work.
+- Model: Codex (GPT-6).
+- Key prompts: Block direct text edits to scene and prefab files, compile after C# edits, and run Unity tests when Codex stops.
+- What the AI produced: Three project hooks and a shared runner.
+- Accepted: Pending developer review.
+- Changed (and why): Added a pre-tool guard, a post-tool compile check based on C# file contents, and a Stop hook for Edit Mode and Play Mode tests.
+- Rejected (and why): None recorded.
+- How I verified it: this is a class work. the lecturer asked as to do in class to demonstrate what we learned in lecture.
+- Time spent: 1 hour.
+
+Agent checks verified direct-edit blocking and diagnostic delivery with fixtures. The open Editor compiled successfully and discovered zero tests.

@@ -443,3 +443,23 @@ almost all the mechanics and implementations above will be reworked and improved
 - Time spent: 1 hour.
 
 Agent checks verified direct-edit blocking and diagnostic delivery with fixtures. The open Editor compiled successfully and discovered zero tests.
+
+## 2026-12-13 - Session 30 - HA03 planning and setup
+
+- Goal: Compare the assignment with the Kroskow milestone and establish the starting branch.
+- Model: Codex (GPT-6).
+- Key prompts: "lets begin phase 0"
+- What the AI produced: A phased plan, repository and Unity setup checks, and local assignment-03 and workflow/ha03-setup branches at bb040b3.
+- Accepted: The developer approved the phased plan.
+- Changed (and why): Selected assignment-02 as the baseline because it contains the prototype. GitHub still defaults to assignment-01. The planned PR base is assignment-03 once published.
+- Rejected (and why): No developer rejection recorded.
+- How I verified it: read and approved the plan
+- Time spent: 1 hr
+
+Agent checks: Confirmed the public GitHub assignment-02 tip in the browser. Git and gh could not reach GitHub from this shell. Confirmed the matching Unity Editor installation, parsed the hook configuration and Python source, and checked the planning skill copies. Hook execution, compilation and tests remain pending.
+
+Workflow follow-up: The developer confirmed gh auth status and git ls-remote origin worked in their PowerShell. Added AGENTS.md and aligned AGREEMENT.md to define approval and PR ownership. Kept AGENT.md as a pointer. Extended both planning skill copies to require a task plan, added implement-task for scoped work and evidence, review-task for local checks and gated PR creation, and devlog for accurate session drafts. Copied the Lesson 8 PR template to standardize evidence. Fresh-session discovery and runtime checks are pending.
+
+Phase 2 follow-up (prompt "ok lets proceed"): Added $validate-level and its read-only Python checker to avoid manually tracing pickup, checkpoint and escape references on each level review. The saved Tests and Placeholders scene yielded 4 anchors, 2 checkpoints, 2 hook pickups, 1 SMG pickup, 1 exit and zero static findings. Four in-memory negative controls correctly flagged missing gate, destination, playerHook and playerWeapons references. No Unity assets were edited. This does not verify gameplay.
+
+Hook evidence: Read the existing hook runner. Its configured pre-tool command denied simulated .unity and .prefab patches. With a temporary C# fixture and simulated Unity responses, unchanged sources skipped compilation, a changed source produced compiler feedback, and a simulated test failure blocked Stop. All five skill files passed basic structure checks. Automatic invocation in a new Codex session and actual Unity results remain pending.

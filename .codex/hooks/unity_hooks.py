@@ -12,12 +12,14 @@ from pathlib import Path
 
 
 PROJECT = Path(__file__).resolve().parents[2] / "AI_Driven_CaveOfGold"
-PROTECTED = re.compile(r"\.(?:unity|prefab)(?![\w.])", re.IGNORECASE)
+PROTECTED = re.compile(r"\.(?:unity|prefab|asset)(?![\w.])", re.IGNORECASE)
 PATCH_TARGET = re.compile(r"^\*\*\* (?:Add File|Update File|Delete File|Move to): (.+)$", re.M)
 READ_COMMAND = re.compile(
     r"^\s*(?:Get-Content|Get-Item|Get-ChildItem|Test-Path|Select-String|rg|cat|ls|"
     r"type|head|tail|diff|git\s+(?:diff|show|status|ls-files))(?=\s|$)", re.I
 )
+# Permit a literal filename in a message without allowing shell expressions.
+LITERAL_OUTPUT = re.compile(r"^\s*(?:Write-Output|echo)\s+(['\"]?)[\w .:/\\-]+\1\s*$", re.I)
 UNITY_COMMAND = re.compile(r"^\s*unity(?:\.exe)?\s+command(?=\s|$)", re.I)
 RAW_WRITE = re.compile(
     r"[<>;|&`\r\n]|\$\(|--(?:output|pre|ext-diff|textconv)\b|"
@@ -38,7 +40,7 @@ def protected_edit(event):
             return False
         # Allow single read-only commands and Editor commands that reference assets.
         return bool(RAW_WRITE.search(command) or not (
-            READ_COMMAND.match(command) or UNITY_COMMAND.match(command)
+            READ_COMMAND.match(command) or LITERAL_OUTPUT.fullmatch(command) or UNITY_COMMAND.match(command)
         ))
     return bool(PROTECTED.search(json.dumps(arguments, ensure_ascii=False)))
 
@@ -83,7 +85,8 @@ def editor(*arguments):
 
 
 def diagnostics(result, payload):
-    reports = (payload.get("data") or {}).get("errors", []) + payload.get("errors", [])
+    envelope = payload if isinstance(payload, dict) else {}
+    reports = (envelope.get("data") or {}).get("errors", []) + envelope.get("errors", [])
     lines = [item.get("message", str(item)) if isinstance(item, dict) else str(item)
              for item in reports]
     compiler_lines = [line.strip() for line in result.stderr.splitlines()
@@ -96,6 +99,12 @@ def diagnostics(result, payload):
 
 def current_editor():
     result, status = unity("status", "--project-path", str(PROJECT))
+    if not result.returncode and any(
+        instance.get("state") != "ready" and not instance.get("safeMode")
+        for instance in (status.get("data") or {}).get("instances", [])
+    ):
+        result, status = unity("status", "--project-path", str(PROJECT),
+                               "--until-ready", "--timeout", "25", timeout=30)
     for instance in (status.get("data") or {}).get("instances", []):
         safe_mode = instance.get("safeMode")
         if isinstance(safe_mode, dict):
@@ -105,7 +114,9 @@ def current_editor():
                                    "\n".join(map(str, errors)))
     if result.returncode == 0:
         return True
-    if any(error["code"] == "STATUS_NO_INSTANCES" for error in status.get("errors", [])):
+    no_instances = any(error.get("code") == "STATUS_NO_INSTANCES"
+                       for error in status.get("errors", []))
+    if no_instances and not status.get("warnings"):
         return False
     raise RuntimeError(diagnostics(result, status))
 
@@ -129,13 +140,30 @@ def compile_project(live):
         return diagnostics(result, payload) if result.returncode else ""
 
 
+def pipeline_disconnected(result, payload):
+    return bool(result.returncode and (
+        result.returncode == 12 or "no pipeline server is running yet" in diagnostics(result, payload).lower()
+    ))
+
+
+def editor_read(*arguments):
+    # A script reload can temporarily stop serving Pipeline commands. Only retry reads.
+    for attempt in range(4):
+        result, payload = editor(*arguments)
+        if not pipeline_disconnected(result, payload) or attempt == 3:
+            return result, payload
+        time.sleep(2)
+
+
 def live_tests():
-    result, status = editor("editor", "status")
+    result, status = editor_read("editor", "status")
     if result.returncode:
         raise RuntimeError(diagnostics(result, status))
     if status.get("playMode") != "stopped":
         raise RuntimeError("The Unity Editor must be out of Play Mode before the hook runs tests.")
-    _, previous = editor("test", "status", "--detail", "summary")
+    result, previous = editor_read("test", "status", "--detail", "summary")
+    if result.returncode and previous.get("status") not in {"completed", "error", "cancelled", "no_tests"}:
+        raise RuntimeError(diagnostics(result, previous))
     if previous.get("status") == "running":
         raise RuntimeError("A Unity test run is already in progress.")
 
@@ -143,39 +171,62 @@ def live_tests():
     if compile_errors:
         raise RuntimeError("Unity could not compile the project:\n" + compile_errors)
 
-    result, inventory = editor("test", "list", "--mode", "all")
+    result, inventory = editor_read("test", "list", "--mode", "all")
     if result.returncode:
         raise RuntimeError(diagnostics(result, inventory))
-    if not result.stdout.strip() or result.stdout.strip() == "[]":
-        raise RuntimeError("Unity found no Edit Mode or Play Mode tests.")
+    tests = inventory if isinstance(inventory, list) else [inventory] if inventory else []
+    # Pipeline 1.0 emits PascalCase inventory records, unlike test status.
+    modes = {test.get("mode", test.get("Mode")) for test in tests
+             if not test.get("explicit", test.get("Explicit", False))}
+    if "EditMode" not in modes:
+        raise RuntimeError("Unity found no runnable Edit Mode tests.")
 
-    result, status = editor("test", "run", "--mode", "all", "--async-tests", "true")
+    # Pipeline combines the result counts for mode=all. Run each mode separately
+    # so a passing Play Mode test cannot satisfy the Edit Mode requirement.
+    deadline = time.monotonic() + 420
+    summary, failures = run_live_test_mode("editor", deadline)
+    if not summary.get("passed") and not failures:
+        failures.append("No Edit Mode tests passed. Check for skipped or inconclusive tests.")
+    if "PlayMode" in modes:
+        _, play_mode_failures = run_live_test_mode("playmode", deadline)
+        failures.extend(play_mode_failures)
+    return failures
+
+
+def run_live_test_mode(mode, deadline):
+    remaining = int(deadline - time.monotonic())
+    if remaining <= 0:
+        raise RuntimeError(f"Timed out before Unity could start {mode} tests.")
+    result, status = editor("test", "run", "--mode", mode, "--async-tests", "true",
+                            "--timeout", str(remaining))
     if result.returncode:
         raise RuntimeError(diagnostics(result, status))
 
-    deadline = time.monotonic() + 480
     while time.monotonic() < deadline:
         time.sleep(2)
         result, status = editor("test", "status", "--detail", "failures")
+        if pipeline_disconnected(result, status):
+            continue
         state = status.get("status")
         if state == "completed":
             summary = status.get("summary", {})
             failed = summary.get("failed", 0)
             failures = [f"{test['fullName']}: {test.get('message') or 'Failed'}"
                         for test in status.get("results", [])]
-            if not summary.get("total"):
-                raise RuntimeError("Unity found no Edit Mode or Play Mode tests.")
-            return failures or ([f"{failed} Unity tests failed."] if failed else [])
-        if state in {"error", "cancelled"}:
-            raise RuntimeError(status.get("message") or f"Test run {state}.")
-        # Play Mode domain reload may briefly disconnect the Pipeline server.
-    raise RuntimeError("Timed out waiting for Unity's test runner.")
+            if failures or failed:
+                return summary, failures or [f"{failed} Unity {mode} tests failed."]
+            if result.returncode:
+                raise RuntimeError(diagnostics(result, status))
+            return summary, []
+        if state in {"error", "cancelled", "no_tests"} or result.returncode:
+            raise RuntimeError(status.get("message") or diagnostics(result, status))
+    raise RuntimeError(f"Timed out waiting for Unity's {mode} tests.")
 
 
 def batch_tests():
     failures = []
     problems = []
-    total = 0
+    edit_mode_passed = 0
     with tempfile.TemporaryDirectory(prefix="cave-of-gold-tests-") as directory:
         for mode in ("EditMode", "PlayMode"):
             report = Path(directory) / f"{mode}.xml"
@@ -184,7 +235,8 @@ def batch_tests():
             mode_failures = []
             if report.exists():
                 cases = list(ET.parse(report).iter("test-case"))
-                total += len(cases)
+                if mode == "EditMode":
+                    edit_mode_passed = sum(case.get("result") == "Passed" for case in cases)
                 mode_failures = [
                     f"{mode} {case.get('fullname', case.get('name'))}: "
                     f"{case.findtext('failure/message') or 'Failed'}"
@@ -200,8 +252,8 @@ def batch_tests():
                 problems.append(f"{mode}: Unity did not write a test report.")
     if problems and not failures:
         raise RuntimeError("\n".join(problems))
-    if not total and not failures:
-        raise RuntimeError("Unity found no Edit Mode or Play Mode tests.")
+    if not edit_mode_passed and not failures:
+        raise RuntimeError("No Edit Mode tests passed.")
     return failures + problems
 
 
@@ -213,7 +265,7 @@ def hook(event):
                 "hookEventName": event_name,
                 "permissionDecision": "deny",
                 "permissionDecisionReason": (
-                    "Direct edits to .unity and .prefab files are blocked. Use the Unity Editor."
+                    "Direct edits to .unity, .prefab and .asset files are blocked. Use the Unity Editor."
                 ),
             }}
         snapshot_path(event).write_text(source_fingerprint(), encoding="ascii")
@@ -228,14 +280,18 @@ def hook(event):
             errors = compile_project(current_editor())
             if errors:
                 return post_feedback("Unity compile check failed:\n" + errors)
+            return post_feedback("Unity compiled after the C# change.")
     elif event_name == "Stop":
         failures = live_tests() if current_editor() else batch_tests()
         if failures:
-            details = "Unity test failures:\n" + "\n".join(failures)
-            if event.get("stop_hook_active"):
-                return {"systemMessage": details}
-            return {"decision": "block", "reason": details}
+            return stop_feedback(event, "Unity test failures:\n" + "\n".join(failures))
     return {}
+
+
+def stop_feedback(event, message):
+    if event.get("stop_hook_active"):
+        return {"systemMessage": message}
+    return {"decision": "block", "reason": message}
 
 
 def post_feedback(message):
@@ -248,6 +304,10 @@ if __name__ == "__main__":
         response = hook(event)
     except (OSError, RuntimeError, subprocess.TimeoutExpired, ET.ParseError) as error:
         message = f"Unity hook could not finish: {error}"
-        response = (post_feedback(message) if event["hook_event_name"] == "PostToolUse"
-                    else {"systemMessage": message})
+        if event["hook_event_name"] == "PostToolUse":
+            response = post_feedback(message)
+        elif event["hook_event_name"] == "Stop":
+            response = stop_feedback(event, message)
+        else:
+            response = {"systemMessage": message}
     print(json.dumps(response))

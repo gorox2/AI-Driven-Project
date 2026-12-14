@@ -1,0 +1,5 @@
+{
+    "name": "CaveOfGold.EditModeTests",
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

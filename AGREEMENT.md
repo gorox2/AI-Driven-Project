@@ -43,6 +43,6 @@
 - Solo development, Unity 6.3, PC demo, zero asset budget; target gameplay duration is 10-25 minutes.
 - Asset permissions remain unresolved until lecturer guidance is provided. Check relevant permissions before relying on third-party assets.
 - HA02 / Lesson 7: core loop playable from start to end; placeholders are acceptable.
-- HA03 / Lesson 10: deliver the agreed milestone; consult assignment instructions for specific requirements.
+- HA03 / Lesson 10: follow AGENTS.md for the approved plan, one branch and PR per task, local review and developer-only merges.
 - HA04 / Lesson 12: the scope-plan template calls for AI-made visuals, music, SFX, and UI in the game.
 - Final: every Must complete; the template says three days before Lesson 14. 21 January 2027 is only the developer's estimate for Lesson 14, not an official lesson date or submission deadline. Keep milestones lesson-based until official dates are confirmed.

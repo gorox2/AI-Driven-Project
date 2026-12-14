@@ -463,3 +463,17 @@ Workflow follow-up: The developer confirmed gh auth status and git ls-remote ori
 Phase 2 follow-up (prompt "ok lets proceed"): Added $validate-level and its read-only Python checker to avoid manually tracing pickup, checkpoint and escape references on each level review. The saved Tests and Placeholders scene yielded 4 anchors, 2 checkpoints, 2 hook pickups, 1 SMG pickup, 1 exit and zero static findings. Four in-memory negative controls correctly flagged missing gate, destination, playerHook and playerWeapons references. No Unity assets were edited. This does not verify gameplay.
 
 Hook evidence: Read the existing hook runner. Its configured pre-tool command denied simulated .unity and .prefab patches. With a temporary C# fixture and simulated Unity responses, unchanged sources skipped compilation, a changed source produced compiler feedback, and a simulated test failure blocked Stop. All five skill files passed basic structure checks. Automatic invocation in a new Codex session and actual Unity results remain pending.
+
+## 2026-12-14 · Session 31 · Kroskow opening (KR-01)
+
+- Goal: Build Kroskow's opening street, dead-end reminder, return to the car, and first rooftop climb.
+- Model: Codex (GPT-6).
+- Key prompts: “ok, make the hook collectible only after Token reaches the dead end and gives the reminder.” and “ok I approve the Kroskow route spec and plan. Start implementing KR-01 only.”
+- What the AI produced: The Kroskow graybox scene, the dead-end reminder and car pickup wiring, and technical checks of the opening route.
+- Accepted: The developer approved the route spec and plan and authorized KR-01. Developer playtest is pending.
+- Changed (and why): Reused the prototype Token, camera, car, firearm soldiers, and climb setup in a separate scene. The reminder enables the car pickup so the opening fight and return trip happen before the first hook climb.
+- Rejected (and why): Removed the SMG pickup component inherited from the prototype street after the Console exposed its missing marker. The SMG reward belongs after the shield gate in a later task.
+- How I verified it: reviewed the spec and asked for some changes and checked that the outcome is as described in the chat prompt with play tests 
+- Time spent: 30 mins.
+
+Agent check evidence: Unity 6000.3.28f1 compiled with zero errors and warnings. The prototype Edit Mode test passed (1 passed, 0 failed), and its static scene audit returned zero findings. Targeted Play Mode probes confirmed cover, a jump dodge, revolver damage, early pickup rejection, the reminder and subsequent pickup, and recovery from a missed climb. A final simulated run defeated both soldiers, backtracked to collect the hook, and reached the roof without repositioning. The corrected scene's Console reported zero errors and warnings. Player feel and pacing still need developer playtesting.

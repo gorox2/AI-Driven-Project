@@ -21,7 +21,7 @@
 
 - **Branch** `feature/kr-03-shield-tutorial-and-reward`. **Depends on** KR-02.
 - **Expected changes** Kroskow shield encounter and passage gate, short cutscene, actionable tutorial pop-up, fixed progression trigger, and SMG pickup immediately beyond the gate. Grant enemy pull through the existing player hook state and keep the teaching presentation local to the route.
-- **Manual check, spec 6** — Approach with enemy pull locked. Observe the cutscene and tutorial, dismiss the pop-up, and verify the skill is usable without collecting a pickup. Confirm the raised shield blocks a frontal shot and a pull exposes it.
+- **Manual check, spec 6** — Approach at a run with enemy pull locked. Check that Token slows to a stop, the camera eases toward the shield soldier and holds for about four seconds, and the shot crossfades back to Token. Verify that gameplay input stays locked during the vignette and until it fades out. Confirm with E and test clicking Continue in a fresh run. Verify that enemy pull is usable, the raised shield blocks a frontal shot, and a pull exposes the soldier.
 - **Manual check, spec 7** — Try the gate before the soldier is defeated. Open it by defeating the soldier, collect the fixed SMG reward, and verify weapon switching with 1 and 2.
 
 ## KR-04 · Mixed route beyond the gate and street retry

@@ -509,3 +509,19 @@ Agent check evidence: Unity 6000.3.28f1 compiled with zero errors or warnings. I
 The developer requested a slower shield reveal and a tutorial that keeps gameplay paused until confirmation. Token now coasts for 0.45 seconds with controls locked, the camera eases to the soldier over 2.25 seconds, and the shot holds for four seconds before crossfading back to Token over 0.55 seconds. Pressing E or clicking Continue starts a 0.45-second vignette fade. Gameplay controls return after the fade. The route spec and KR-03 playtest checklist record the revised presentation.
 
 Follow-up agent checks used two simulated Play Mode runs from near the passage, one for E and one for Continue. The guard holds measured 4.00 and 4.01 seconds. The guard camera rendered to the crossfade texture with both cameras stationary. Gameplay stayed locked through the tutorial and its fade. The E run also cleared the shield gate, collected and equipped the SMG, and confirmed that the introduction did not replay. Compilation reported zero errors or warnings. The Edit Mode wiring test passed again. The live Console had zero errors and the existing Visual Studio–Unity messaging port warning. Developer review of the visual pacing is pending.
+
+## 2026-12-15 · Session 34 · Kroskow upper route and street retry (KR-04)
+
+- Goal: Extend the Kroskow route from the SMG reward to the boss checkpoint approach and finish the street checkpoint retry.
+- Model: Codex (GPT-6).
+- Key prompt: “ok I merged PR #4. sync assignment-03 and start implementing KR-04 only. Keep the 12 kit files staged and the URP change unstaged, and don’t commit or push yet.”
+- What the AI produced: Hook climbs, a rooftop swing and firing opportunity, two firearm soldiers, a follow-up shield soldier, a hidden service detour with space for a future pickup, and a safe checkpoint respawn with encounter reset wiring.
+- Accepted: The developer authorized KR-04 after merging KR-03. Developer playtest is pending.
+- Changed (and why): Reused the prototype retry and hook systems. The street checkpoint resets the two upper-route firearm soldiers and both shield soldiers. Restoring the passage guard closes its gate. Retaining the existing Token instance preserves his unlocks and equipped weapon. The static audit now checks the checkpoint-to-guard assignment.
+- Rejected (and why): The first climb anchor placement could let Token brush the roof edge and detach before clearing it. Moved the climb anchors away from the ledges. Increased the spacing between the upper street cover and the firearm soldier.
+- How I verified it: i playtested the outcome.
+- Time spent: 30 mins.
+
+Agent checks used simulated Play Mode with controlled setup and lethal damage. Token climbed, hit a soldier while attached to the same swing anchor, cleared the two enemy types, and traversed both paths to the boss checkpoint approach. A missed swing cost one HP and returned Token to the launch. Death before the checkpoint sent Token to the initial spawn. Activating the street checkpoint at 5/6 HP preserved that health. Retrying restored full HP, the four assigned soldiers, and the closed gate. The earlier fight stayed cleared, Token kept the hook, enemy pull and the equipped SMG, and the tutorial stayed complete. The validator caught a removed passage guard reset reference in an in-memory check. The prototype audit had zero findings, and the full-route audit reported the future boss and escape exit.
+
+Unity 6000.3.28f1 compiled with zero errors and warnings. The prototype Edit Mode wiring test passed on retry after an Editor test-runner timeout (1 passed, 0 failed). The final live Console showed zero errors and the existing Visual Studio messaging port warning. Kroskow was reopened in Edit Mode for developer playtesting.

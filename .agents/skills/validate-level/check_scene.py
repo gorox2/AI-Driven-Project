@@ -30,6 +30,10 @@ def scan(text, *, kroskow=False):
         match = re.search(r"^  " + field + r": \{fileID: (-?\d+)\}", body, re.M)
         return match[1] if match else "0"
 
+    def list_links(body, field):
+        items = re.search(r"^  " + field + r":\n((?:  - \{fileID: -?\d+\}\n)+)", body, re.M)
+        return re.findall(r"fileID: (-?\d+)", items[1]) if items else []
+
     counts = Counter(kinds.values())
     players = {link(objects[k], "m_GameObject") for k, v in kinds.items()
                if v in ("PlayerMovement", "HookSwing", "TokenHealth", "PlayerWeapons")}
@@ -49,6 +53,7 @@ def scan(text, *, kroskow=False):
         "ShieldPassageGate": {"guard": "ShieldSoldier", "gate": "GameObject"},
     }
     checkpoints, resets, gated_bosses, upgrades = 0, set(), set(), []
+    reset_shields, passage_guards = set(), set()
     for key, kind in kinds.items():
         body = objects[key]
         for field, expected in required.get(kind, {}).items():
@@ -56,6 +61,8 @@ def scan(text, *, kroskow=False):
                 issues.append(f"{kind} {key}: check {field} (expected {expected})")
         if kind == "EscapeExit":
             gated_bosses.add(link(body, "boss"))
+        if kind == "ShieldPassageGate":
+            passage_guards.add(link(body, "guard"))
         if kind == "HookPickup":
             upgrades.append("enemyPullUpgrade: 1" in body)
         if kind == "HookSwing":
@@ -68,15 +75,19 @@ def scan(text, *, kroskow=False):
         if kind == "RetryZone" and "<IsCheckpoint>k__BackingField: 1" in body:
             checkpoints += 1
             resets.add(link(body, "boss"))
-            for soldier in re.findall(r"^  - \{fileID: (-?\d+)\}", body, re.M):
-                if kinds.get(soldier) != "FirearmSoldier":
-                    issues.append(f"Checkpoint {key}: check soldier {soldier}")
+            for field, expected in (("encounter", "FirearmSoldier"), ("shieldEncounter", "ShieldSoldier")):
+                for soldier in list_links(body, field):
+                    if kinds.get(soldier) != expected:
+                        issues.append(f"Checkpoint {key}: check {field} soldier {soldier} (expected {expected})")
+            reset_shields.update(list_links(body, "shieldEncounter"))
     if kroskow:
         if upgrades != [False]:
             issues.append("Kroskow needs one base hook pickup and no enemy pull pickup")
         for kind in ("EnemyPullTutorial", "ShieldPassageGate"):
             if counts[kind] != 1:
                 issues.append(f"Expected one {kind}, found {counts[kind]}")
+        for guard in sorted(passage_guards - reset_shields):
+            issues.append(f"No checkpoint resets the shield soldier {guard} linked to the passage gate")
     elif sorted(upgrades) != [False, True]:
         issues.append("Check base hook and enemy pull pickup flags")
     for boss in sorted(gated_bosses):

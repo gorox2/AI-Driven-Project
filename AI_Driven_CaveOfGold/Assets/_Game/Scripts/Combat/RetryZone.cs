@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace CaveOfGold.Combat
@@ -8,6 +9,7 @@ namespace CaveOfGold.Combat
         [field: SerializeField] internal bool IsCheckpoint { get; private set; }
         [SerializeField] private Transform destination;
         [SerializeField] private FirearmSoldier[] encounter;
+        [SerializeField] private ShieldSoldier[] shieldEncounter = Array.Empty<ShieldSoldier>();
 
         [SerializeField] private MinigunBoss boss;
 
@@ -29,6 +31,11 @@ namespace CaveOfGold.Combat
             }
 
             foreach (FirearmSoldier soldier in encounter)
+            {
+                soldier.ResetEncounter();
+            }
+
+            foreach (ShieldSoldier soldier in shieldEncounter)
             {
                 soldier.ResetEncounter();
             }

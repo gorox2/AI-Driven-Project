@@ -47,6 +47,16 @@ namespace CaveOfGold.Combat
             }
         }
 
+        internal void ResetEncounter()
+        {
+            remainingHitPoints = hitPoints;
+            guardReturnsAt = 0f;
+            SetGuardBroken(false);
+            bodyTarget.ClearFlash();
+            pullTarget.ResetPosition();
+            gameObject.SetActive(true);
+        }
+
         private void BreakGuard()
         {
             guardReturnsAt = Time.time + guardBreakDuration;

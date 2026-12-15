@@ -81,6 +81,8 @@ def scan(text, *, kroskow=False):
                         issues.append(f"Checkpoint {key}: check {field} soldier {soldier} (expected {expected})")
             reset_shields.update(list_links(body, "shieldEncounter"))
     if kroskow:
+        if checkpoints != 2:
+            issues.append(f"Expected two Kroskow checkpoints, found {checkpoints}")
         if upgrades != [False]:
             issues.append("Kroskow needs one base hook pickup and no enemy pull pickup")
         for kind in ("EnemyPullTutorial", "ShieldPassageGate"):

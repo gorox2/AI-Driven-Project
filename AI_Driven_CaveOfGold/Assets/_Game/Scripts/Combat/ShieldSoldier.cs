@@ -17,6 +17,8 @@ namespace CaveOfGold.Combat
         private float guardReturnsAt;
         private bool guardBroken;
 
+        internal bool IsDefeated => remainingHitPoints <= 0;
+
         private void Awake()
         {
             pullTarget = GetComponent<HookPullTarget>();
@@ -61,7 +63,7 @@ namespace CaveOfGold.Combat
         private void TakeHit()
         {
             remainingHitPoints--;
-            if (remainingHitPoints <= 0)
+            if (IsDefeated)
             {
                 gameObject.SetActive(false);
             }

@@ -491,3 +491,21 @@ Agent check evidence: Unity 6000.3.28f1 compiled with zero errors and warnings. 
 - Time spent: 20 mins.
 
 Agent check evidence: A simulated Play Mode run began on the first roof with the hook granted for setup. A normal jump fell short and returned Token to the launch at a cost of 1 HP. The run then cleared both introductory swings, defeated the street soldier, climbed through the interior, hit the landing soldier while holding the same swing anchor, and reached the street checkpoint destination on foot. Unity 6000.3.28f1 reported scripts up to date, the prototype Edit Mode test passed (1 passed, 0 failed), and the final Console showed zero errors or warnings. The saved prototype audit returned zero findings. Hands-on timing and readability still need developer review.
+
+## 2026-12-15 · Session 33 · Shield passage and SMG reward (KR-03)
+
+- Goal: Teach enemy pull at the shield passage and award the SMG after defeating the guard.
+- Model: Codex (GPT-6).
+- Key prompts: “ok I merged PR #3. sync assignment-03 and start implementing KR-03 only.”
+- What the AI produced: A local shield cutscene and tutorial pop-up, a protected passage with a shield soldier, the SMG reward, and validator support for the Kroskow tutorial trigger and gate.
+- Accepted: The developer authorized KR-03 after merging KR-02. Developer playtest is pending.
+- Changed (and why): Reused the prototype shield soldier, hook state, and SMG pickup. The cutscene grants enemy pull once per run. The passage gate follows the soldier's defeat state so it can also close when the later checkpoint task resets the encounter.
+- Rejected (and why): The first saved camera inherited the gameplay camera's position when its settings were copied. Restored the authored shield framing and confirmed the guard appeared inside the cutscene view.
+- How I verified it: i play tested and checked that everything is working as intended, also i requested an adjustment to the cutscene which i also checked after the agent was done working. 
+- Time spent: 30 mins.
+
+Agent check evidence: Unity 6000.3.28f1 compiled with zero errors or warnings. In simulated Play Mode starting near the passage with the base hook granted for setup, the cutscene framed the guard and locked movement, E dismissed the tutorial, and returning through the trigger did not replay it. Walking and jumping could not bypass the living guard. A frontal shot was blocked, pulling broke guard, and three confirmed hits defeated the soldier and opened the gate. The SMG reward was collectable beyond the gate and keys 1 and 2 switched weapons. Edit Mode passed (1 passed, 0 failed). The live Console reported zero errors and one Visual Studio–Unity messaging port warning. The prototype audit exited 0 with zero findings. The Kroskow full-route audit exited 1 for the future boss and escape exit. In-memory negative controls caught a missing tutorial camera and missing shield gate link.
+
+The developer requested a slower shield reveal and a tutorial that keeps gameplay paused until confirmation. Token now coasts for 0.45 seconds with controls locked, the camera eases to the soldier over 2.25 seconds, and the shot holds for four seconds before crossfading back to Token over 0.55 seconds. Pressing E or clicking Continue starts a 0.45-second vignette fade. Gameplay controls return after the fade. The route spec and KR-03 playtest checklist record the revised presentation.
+
+Follow-up agent checks used two simulated Play Mode runs from near the passage, one for E and one for Continue. The guard holds measured 4.00 and 4.01 seconds. The guard camera rendered to the crossfade texture with both cameras stationary. Gameplay stayed locked through the tutorial and its fade. The E run also cleared the shield gate, collected and equipped the SMG, and confirmed that the introduction did not replay. Compilation reported zero errors or warnings. The Edit Mode wiring test passed again. The live Console had zero errors and the existing Visual Studio–Unity messaging port warning. Developer review of the visual pacing is pending.

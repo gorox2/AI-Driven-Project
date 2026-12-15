@@ -8,7 +8,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 ASSETS = REPO_ROOT / "AI_Driven_CaveOfGold" / "Assets"
 
 
-def scan(text):
+def scan(text, *, kroskow=False):
     scripts = {}
     for meta in (ASSETS / "_Game/Scripts").rglob("*.cs.meta"):
         guid = re.search(r"^guid: (\w+)", meta.read_text(encoding="utf-8-sig"), re.M)
@@ -45,6 +45,8 @@ def scan(text):
         "RetryZone": {"destination": "Transform"},
         "EscapeExit": {"boss": "MinigunBoss", "gate": "GameObject"},
         "MinigunBoss": {"player": "TokenHealth", "shotOrigin": "Transform"},
+        "EnemyPullTutorial": {"playerHook": "HookSwing", "focusCamera": "Camera"},
+        "ShieldPassageGate": {"guard": "ShieldSoldier", "gate": "GameObject"},
     }
     checkpoints, resets, gated_bosses, upgrades = 0, set(), set(), []
     for key, kind in kinds.items():
@@ -69,7 +71,13 @@ def scan(text):
             for soldier in re.findall(r"^  - \{fileID: (-?\d+)\}", body, re.M):
                 if kinds.get(soldier) != "FirearmSoldier":
                     issues.append(f"Checkpoint {key}: check soldier {soldier}")
-    if sorted(upgrades) != [False, True]:
+    if kroskow:
+        if upgrades != [False]:
+            issues.append("Kroskow needs one base hook pickup and no enemy pull pickup")
+        for kind in ("EnemyPullTutorial", "ShieldPassageGate"):
+            if counts[kind] != 1:
+                issues.append(f"Expected one {kind}, found {counts[kind]}")
+    elif sorted(upgrades) != [False, True]:
         issues.append("Check base hook and enemy pull pickup flags")
     for boss in sorted(gated_bosses):
         if kinds.get(boss) == "MinigunBoss" and boss not in resets:
@@ -83,7 +91,7 @@ if __name__ == "__main__":
     path = Path(sys.argv[1]).resolve() if len(sys.argv) == 2 else None
     if not path or not path.is_relative_to(ASSETS) or path.suffix != ".unity" or not path.is_file():
         sys.exit("Supply one saved .unity scene under the project Assets folder")
-    findings = scan(path.read_text(encoding="utf-8-sig"))
+    findings = scan(path.read_text(encoding="utf-8-sig"), kroskow=path.name == "Kroskow.unity")
     for finding in findings:
         print("REVIEW:", finding)
     print("Static findings:", len(findings))

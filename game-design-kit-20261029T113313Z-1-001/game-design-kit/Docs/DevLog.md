@@ -525,3 +525,19 @@ Follow-up agent checks used two simulated Play Mode runs from near the passage, 
 Agent checks used simulated Play Mode with controlled setup and lethal damage. Token climbed, hit a soldier while attached to the same swing anchor, cleared the two enemy types, and traversed both paths to the boss checkpoint approach. A missed swing cost one HP and returned Token to the launch. Death before the checkpoint sent Token to the initial spawn. Activating the street checkpoint at 5/6 HP preserved that health. Retrying restored full HP, the four assigned soldiers, and the closed gate. The earlier fight stayed cleared, Token kept the hook, enemy pull and the equipped SMG, and the tutorial stayed complete. The validator caught a removed passage guard reset reference in an in-memory check. The prototype audit had zero findings, and the full-route audit reported the future boss and escape exit.
 
 Unity 6000.3.28f1 compiled with zero errors and warnings. The prototype Edit Mode wiring test passed on retry after an Editor test-runner timeout (1 passed, 0 failed). The final live Console showed zero errors and the existing Visual Studio messaging port warning. Kroskow was reopened in Edit Mode for developer playtesting.
+
+## 2026-12-15 · Session 35 · Kroskow boss arena and escape (KR-05)
+
+- Goal: Finish the route from the upper street through the minigun arena and the escape. Add a safe boss checkpoint that resets only its assigned encounter.
+- Model: Codex (GPT-6).
+- Key prompt: “ok i merged PR #5. sync assignment-03 and start implementing KR-05”
+- What the AI produced: A graybox arena with cover, a climbable firing ledge, a swing anchor, the boss checkpoint and respawn marker, and the boss-linked escape gate and trigger. The scene audit now checks both Kroskow checkpoints.
+- Accepted: The developer authorized KR-05 after merging KR-04. Developer playtest is pending.
+- Changed (and why): Reused the prototype minigun boss and exit components. The boss checkpoint links only to the boss. The street checkpoint still owns the earlier encounters, and Token retains his unlocks and equipped weapon on retry.
+- Rejected (and why): The first combat swing carried Token too high to keep the boss in frame reliably. Lowered the anchor and moved it closer to the boss so more of the swing offers a shot.
+- How I verified it: play tested and checked the outcome
+- Time spent: 30 mins.
+
+Simulated Play Mode checks used controlled setup, normal traversal and weapon inputs, and a controlled death. Token avoided the warned shot, took no damage behind cover, climbed onto the firing ledge, and hit the boss while attached to the swing. Enemy pull had no effect during firing or a pause. The boss checkpoint restored Token to full health and reset the boss's health, phase, pause count, and exit gate while earlier encounters stayed cleared. The hook, enemy pull, collected SMG, and equipped weapon survived the retry.
+
+A revolver run finished the boss during its second pause. An SMG run finished it in a later burst. Both confirmed damage during firing and the first pause, the protected 1 HP floor, a physically locked exit before defeat, and escape confirmation after crossing the unlocked exit. Unity 6000.3.28f1 reported scripts up to date with zero compilation errors or warnings. The prototype Edit Mode wiring test passed (1 passed, 0 failed). Both scene audits returned zero findings. Removing the boss checkpoint link in memory triggered the expected boss reset finding. The final Console reported zero errors and the existing Visual Studio messaging port warning.

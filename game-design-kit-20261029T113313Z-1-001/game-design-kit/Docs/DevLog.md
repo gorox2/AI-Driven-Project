@@ -477,3 +477,17 @@ Hook evidence: Read the existing hook runner. Its configured pre-tool command de
 - Time spent: 30 mins.
 
 Agent check evidence: Unity 6000.3.28f1 compiled with zero errors and warnings. The prototype Edit Mode test passed (1 passed, 0 failed), and its static scene audit returned zero findings. Targeted Play Mode probes confirmed cover, a jump dodge, revolver damage, early pickup rejection, the reminder and subsequent pickup, and recovery from a missed climb. A final simulated run defeated both soldiers, backtracked to collect the hook, and reached the roof without repositioning. The corrected scene's Console reported zero errors and warnings. Player feel and pacing still need developer playtesting.
+
+## 2026-12-14 · Session 32 · Kroskow rooftops and street approach (KR-02)
+
+- Goal: Extend the first roof through two introductory swings and a mixed combat approach to the shield passage.
+- Model: Codex (GPT-6).
+- Key prompts: “ok I merged PR #2. sync assignment-03 and start implementing KR-02 only.”
+- What the AI produced: Two introductory rooftop crossings, three fall recovery zones, a street fight and interior climb, a swing-and-shoot encounter, and a checkpoint marker and safe destination in Kroskow.
+- Accepted: The developer authorized KR-02 after merging KR-01. Developer playtest is pending.
+- Changed (and why): Replaced the temporary boundary at the first roof with a continuous route. Reused the existing hook, firearm soldier, and fall recovery components. Left the street checkpoint activation and encounter resets for KR-04.
+- Rejected (and why): Widened the landings after the first simulated swing missed the original lip. The first gap still requires the hook.
+- How I verified it: play tested the outcome and checked if it matches the plan. 
+- Time spent: 20 mins.
+
+Agent check evidence: A simulated Play Mode run began on the first roof with the hook granted for setup. A normal jump fell short and returned Token to the launch at a cost of 1 HP. The run then cleared both introductory swings, defeated the street soldier, climbed through the interior, hit the landing soldier while holding the same swing anchor, and reached the street checkpoint destination on foot. Unity 6000.3.28f1 reported scripts up to date, the prototype Edit Mode test passed (1 passed, 0 failed), and the final Console showed zero errors or warnings. The saved prototype audit returned zero findings. Hands-on timing and readability still need developer review.

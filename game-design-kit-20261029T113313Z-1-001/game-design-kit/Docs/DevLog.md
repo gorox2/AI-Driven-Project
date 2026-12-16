@@ -541,3 +541,19 @@ Unity 6000.3.28f1 compiled with zero errors and warnings. The prototype Edit Mod
 Simulated Play Mode checks used controlled setup, normal traversal and weapon inputs, and a controlled death. Token avoided the warned shot, took no damage behind cover, climbed onto the firing ledge, and hit the boss while attached to the swing. Enemy pull had no effect during firing or a pause. The boss checkpoint restored Token to full health and reset the boss's health, phase, pause count, and exit gate while earlier encounters stayed cleared. The hook, enemy pull, collected SMG, and equipped weapon survived the retry.
 
 A revolver run finished the boss during its second pause. An SMG run finished it in a later burst. Both confirmed damage during firing and the first pause, the protected 1 HP floor, a physically locked exit before defeat, and escape confirmation after crossing the unlocked exit. Unity 6000.3.28f1 reported scripts up to date with zero compilation errors or warnings. The prototype Edit Mode wiring test passed (1 passed, 0 failed). Both scene audits returned zero findings. Removing the boss checkpoint link in memory triggered the expected boss reset finding. The final Console reported zero errors and the existing Visual Studio messaging port warning.
+
+## 2026-12-15 · Session 36 · Kroskow menu and full-route acceptance (KR-06)
+
+- Goal: Start Kroskow from a playable menu and verify one continuous run through to the escape.
+- Model: Codex (GPT-6).
+- Key prompt: “ok i merged PR #6. sync assignment-03 and start implementing KR-06 only. Keep the 12 kit files staged and the URP change unstaged, and don’t commit or push yet.”
+- What the AI produced: MainMenu with a Play button, registered startup and route scenes, and Edit Mode checks for scene order, Token, his follow camera, and the boss-to-exit reference.
+- Accepted: The developer authorized KR-06 after merging KR-05. Developer playtest is pending.
+- Changed (and why): The Play button uses the full registered Kroskow scene path. The arena cover was moved clear of the ledge so Token can jump beside it from the ground.
+- Rejected (and why): The initial scene path omitted the extension and failed to load Kroskow in the running Editor. The initial arena spacing let the ledge block the normal jump from behind cover.
+- How I verified it: play tested, the button worked and the scene loaded successfully. the level is shoter than required, manual play test took 1:43 mins to finish (way lower than 10-25 mins), but its not a problem for now, we can expand the level in a later session.
+- Time spent: 30 mins.
+
+On 2026-12-16, an uninterrupted scripted Play Mode run clicked Play, started with one active Token and the follow camera, collected the hook from the car, cleared the rooftop and street encounters, earned enemy pull and the SMG, activated both checkpoints, defeated the minigun boss from cover, and crossed the escape trigger. The script used gameplay inputs with no repositioning or debug unlocks. It reached escape in 111.9 seconds with zero retries and 1 HP. Earlier runs also confirmed that Token could hit the boss while swinging. The scripted time is below the 10–25 minute target. Developer playtest timing is pending.
+
+All three Edit Mode tests passed. The saved Kroskow and prototype audits reported zero findings. The final Unity Console reported zero errors and warnings. MainMenu was left open in Edit Mode.

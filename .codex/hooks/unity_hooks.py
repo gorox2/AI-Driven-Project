@@ -76,6 +76,12 @@ def unity(*arguments, timeout=25):
         payload = json.loads(result.stdout)
     except json.JSONDecodeError:
         payload = {}
+        if arguments[:3] == ("command", "test", "list") and not result.returncode:
+            # Unity lists tests as one JSON object per line when several are found.
+            try:
+                payload = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
+            except json.JSONDecodeError as error:
+                raise RuntimeError("Unity returned an invalid test list.") from error
     return result, payload
 
 

@@ -557,3 +557,17 @@ A revolver run finished the boss during its second pause. An SMG run finished it
 On 2026-12-16, an uninterrupted scripted Play Mode run clicked Play, started with one active Token and the follow camera, collected the hook from the car, cleared the rooftop and street encounters, earned enemy pull and the SMG, activated both checkpoints, defeated the minigun boss from cover, and crossed the escape trigger. The script used gameplay inputs with no repositioning or debug unlocks. It reached escape in 111.9 seconds with zero retries and 1 HP. Earlier runs also confirmed that Token could hit the boss while swinging. The scripted time is below the 10–25 minute target. Developer playtest timing is pending.
 
 All three Edit Mode tests passed. The saved Kroskow and prototype audits reported zero findings. The final Unity Console reported zero errors and warnings. MainMenu was left open in Edit Mode.
+
+## 2026-12-16 · Session 37 · HA03 Stop hook inventory fix
+
+- Goal: Verify the merged assignment and fix the Stop hook's false report that Unity found no runnable Edit Mode tests.
+- Model: Codex (GPT-6).
+- Key prompts: “ok i merged PR #7. sync assignment-03 and start the final checks.” Follow-ups: “ok recheck the hook” and “ok try to fix it”.
+- What the AI produced: Final branch verification and a parser fix for Unity's test list.
+- Accepted: The developer requested the Stop hook fix. Developer verification is pending.
+- Changed (and why): Unity returned one JSON object per line for the three Edit Mode tests. The hook now reads that format for test inventory as well as a single JSON record or array.
+- Rejected (and why): The original single-document parser discarded the multi-test inventory and blocked Stop even though all three tests passed.
+- How I verified it: manual test run a and they passed. 
+- Time spent: 10 mins.
+
+Agent checks covered seven parser cases, including malformed output and preserved Unity status parsing. The patched Stop handler ran against the live Unity Editor and returned an empty response, allowing the session to stop.

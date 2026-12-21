@@ -5,12 +5,12 @@
 - Open `AI_Driven_CaveOfGold/` in Unity 6.3 LTS (`6000.3.28f1`). The project uses URP and the new Input System only.
 - The game is a single-player Windows demo with 3D characters and environments, a side-on orthographic camera, and movement constrained to a plane.
 - I plan, direct, review, playtest, approve every commit and push, and personally merge PRs. The agent writes the code. Read `AGREEMENT.md` for our working process.
-- The course docs live in `game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/`. Read `HLD.md` for design, `Backlog.md` for scope, and `DevLog.md` for prior decisions.
-- For HA03, use the Lesson 10 scope in the backlog. The core loop must be playable from start to end. Placeholder art and sound are fine.
+- The course docs live in `kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/`. Read `HLD.md` for design, `Backlog.md` for scope, and `DevLog.md` for prior decisions.
+- For HA04, use the Lesson 12 scope in the backlog. Preserve the playable route and replace all presentation placeholders in the shipped game. Keep the prototype regression scene separate.
 
 ## Workflow
 
-For HA03, use `assignment-03` as the integration branch. GitHub currently defaults to an older assignment. Always specify the base. Paths beginning with `Docs/` refer to the course docs above.
+For HA04, use `assignment-04` as the integration branch. The HA03 baseline is `assignment-03`. GitHub currently defaults to an older assignment. Always specify the base. Paths beginning with `Docs/` refer to the course docs above.
 
 1. Run `$plan-feature`. Resolve open decisions, draft a spec and small task plan, and wait for developer approval before coding. Include both documents in the first task PR.
 2. Run `$implement-task` for one approved task on a dedicated branch from the updated integration branch. Compile, run tests and show the commands and output.
@@ -27,7 +27,7 @@ For HA03, use `assignment-03` as the integration branch. GitHub currently defaul
 
 ## Conventions
 
-- Write and review one spec per feature under the course docs' `Specs/` folder before implementing it. Use the context-kit template and numbered acceptance criteria I can test in Play Mode.
+- Write and review one spec per feature under the course docs' `Specs/` folder before implementing it. Use `kits/context-kit/context-kit/templates/SPEC-template.md` and numbered acceptance criteria I can test in Play Mode.
 - If a spec leaves gameplay behavior open, ask me and record my decision in the spec before implementing that behavior.
 - Keep the hook attachment independent of gun aim so the player can aim and shoot while swinging.
 - Treat `Assets/TutorialInfo/` as Unity onboarding material. Keep gameplay code out of it.

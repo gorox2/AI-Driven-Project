@@ -2,7 +2,7 @@
 
 ## Project and sources of truth
 - Unity project: `AI_Driven_CaveOfGold/`.
-- Course documents: `game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/`.
+- Course documents: `kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/`.
 - `HLD.md` defines the agreed game and target experience. Keep it to one page.
 - `Backlog.md` defines feature priorities, milestone commitments, and the riskiest Must with its fallback.
 - `DevLog.md` records actual work sessions and decisions; append new entries at the bottom.
@@ -41,8 +41,8 @@
 
 ## Course constraints
 - Solo development, Unity 6.3, PC demo, zero asset budget; target gameplay duration is 10-25 minutes.
-- Asset permissions remain unresolved until lecturer guidance is provided. Check relevant permissions before relying on third-party assets.
+- Check publication rights and credits for every tool and pack before use. Disable training on prompts and uploads where available. Record every asset in Docs/AssetLog.md and preserve tool originals in ArtSource/ outside Unity Assets.
 - HA02 / Lesson 7: core loop playable from start to end; placeholders are acceptable.
 - HA03 / Lesson 10: follow AGENTS.md for the approved plan, one branch and PR per task, local review and developer-only merges.
-- HA04 / Lesson 12: the scope-plan template calls for AI-made visuals, music, SFX, and UI in the game.
+- HA04 / before Lesson 12: follow the released Generative Assets brief and Backlog.md. Use assignment-04 as the PR base. The developer directs art, runs saved prompts, selects assets, verifies imports and gameplay, approves commits and merges each task PR personally.
 - Final: every Must complete; the template says three days before Lesson 14. 21 January 2027 is only the developer's estimate for Lesson 14, not an official lesson date or submission deadline. Keep milestones lesson-based until official dates are confirmed.

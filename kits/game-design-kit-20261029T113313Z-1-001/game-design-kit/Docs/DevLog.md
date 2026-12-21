@@ -571,3 +571,29 @@ All three Edit Mode tests passed. The saved Kroskow and prototype audits reporte
 - Time spent: 10 mins.
 
 Agent checks covered seven parser cases, including malformed output and preserved Unity status parsing. The patched Stop handler ran against the live Unity Editor and returned an empty response, allowing the session to stop.
+
+## 2026-12-21 - Session 38 - HA04 repository preparation
+- Goal: Prepare the Assignment 04 baseline and check the existing route before changing presentation.
+- Model: Codex (GPT-6).
+- Key prompts: "ok lets look at Assignment-04. tell me everything we need to accomplish it and suggest a plan for that." and "ok lets start with phase 0"
+- What the AI produced: Brief and Lesson 10 review, proposed production plan, local assignment-04 and workflow/ha04-setup branches at 7684bb7, revised repository instructions, planning and review paths, backlog and baseline checks.
+- Accepted: Developer requested Phase 0. The developer confirmed the baseline playtest. Art direction remains open.
+- Changed (and why): Aligned instructions with the existing kits/ move and HA04 PR base. Added the released milestone requirements to the backlog.
+- Rejected (and why): Kept pre-existing URP reference edits separate because their intent is unknown. Left existing staging intact.
+- How I verified it: everything passed.
+- Time spent: about 5 mins.
+
+Agent checks: All 35 moved files matched the index after line-ending normalization before edits. Three asset templates were new. Document paths resolved. The saved Kroskow and prototype audits each returned zero findings. Scenes and gameplay files match HEAD. GitHub DNS lookup failed. Unity CLI could not connect to the Editor (exit 12). The Edit Mode batch run timed out after 90 seconds (exit 14). A retry reported the project already open (exit 6). No lock was removed. After the developer opened Unity, Editor.log reported a successful build and MainMenu loaded. The CLI detected the correct Editor but console status timed out (exit 14). In the visible Editor, Test Runner passed all 3 Edit Mode tests (0 failed). Play loaded Kroskow from MainMenu. The Game view showed Token and the HUD. Inspected menu and spawn screenshots in-session. Console showed 0 warnings and 0 errors. Returned to MainMenu in Edit Mode. The developer subsequently reported that all manual playthrough checks passed.
+
+## 2026-12-21 · Session 39 · HA04 Phase 0 review and commit correction (draft)
+- Goal: Verify the HA04 baseline, recheck Unity and GitHub access, and keep the existing URP edits separate from repository preparation.
+- Model: Codex (GPT-6).
+- Key prompts: “Inspect the repository, verify the current state and review the Phase 0 changes. Check Unity CLI and GitHub connectivity.” “Create the backup, keep the URP changes unstaged and draft Session 39 in the DevLog.”
+- What the AI produced: A review of the Phase 0 diff, fresh baseline checks and a local backup branch named `backup/ha04-setup-85b686e`.
+- Accepted: The developer approved amending the local Phase 0 commit and deferred publication and Phase 1.
+- Changed (and why): The review found that commit `85b686e` included two URP rendering layer reference changes. Restored the Git index entry from `assignment-04` so the settings edits stay local while the kit reorganization and workflow updates remain in scope.
+- Rejected (and why): Publishing the original commit would have included unrelated Unity settings.
+- How I verified it:
+- Time spent: Pending developer estimate.
+
+Agent checks: Both saved scene audits reported zero findings. Outside the sandbox, Unity CLI connected to Editor 6000.3.28f1. All three Edit Mode tests passed, and the Console showed zero errors and warnings. GitHub listed `assignment-03` at `7684bb7` and neither HA04 branch. The full manual playthrough is recorded in Session 38.

@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge *)",
+      "Bash(gh api *)",
+      "Bash(gh auth *)",
+      "Bash(gh repo delete *)",
+      "Bash(git worktree remove --force *)",
+      "Bash(git worktree remove -f *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(gh api *)",
+      "PowerShell(gh auth *)",
+      "PowerShell(gh repo delete *)",
+      "PowerShell(git worktree remove --force *)",
+      "PowerShell(git worktree remove -f *)"
+    ],
+    "ask": [
+      "Bash(gh pr create *)",
+      "Bash(gh pr comment *)",
+      "Bash(git worktree add *)",
+      "Bash(git worktree remove *)",
+      "Bash(unity close *)",
+      "PowerShell(gh pr create *)",
+      "PowerShell(gh pr comment *)",
+      "PowerShell(git worktree add *)",
+      "PowerShell(git worktree remove *)",
+      "PowerShell(unity close *)"
+    ],
+    "allow": [
+      "Bash(gh pr view *)",
+      "Bash(gh pr diff *)",
+      "Bash(gh pr list)",
+      "Bash(gh pr list *)",
+      "Bash(gh pr checks *)",
+      "Bash(git worktree list)",
+      "Bash(git worktree list *)",
+      "Bash(unity open *)",
+      "Bash(unity pipeline list)",
+      "Bash(unity command editor status *)",
+      "Bash(unity command script recompile *)",
+      "Bash(unity command script recompile_status *)",
+      "Bash(unity command console get *)",
+      "Bash(unity command console status *)",
+      "Bash(unity command test run *)",
+      "Bash(unity command editor.playmode start *)",
+      "Bash(unity command editor.playmode stop *)",
+      "Bash(unity command runtime simulate_key *)",
+      "Bash(unity command capture game_view *)",
+      "PowerShell(gh pr view *)",
+      "PowerShell(gh pr diff *)",
+      "PowerShell(gh pr list)",
+      "PowerShell(gh pr list *)",
+      "PowerShell(gh pr checks *)",
+      "PowerShell(git worktree list)",
+      "PowerShell(git worktree list *)",
+      "PowerShell(unity open *)",
+      "PowerShell(unity pipeline list)",
+      "PowerShell(unity command editor status *)",
+      "PowerShell(unity command script recompile *)",
+      "PowerShell(unity command script recompile_status *)",
+      "PowerShell(unity command console get *)",
+      "PowerShell(unity command console status *)",
+      "PowerShell(unity command test run *)",
+      "PowerShell(unity command editor.playmode start *)",
+      "PowerShell(unity command editor.playmode stop *)",
+      "PowerShell(unity command runtime simulate_key *)",
+      "PowerShell(unity command capture game_view *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-locks.ps1"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe",
+            "args": [
+              "-NoProfile",
+              "-ExecutionPolicy",
+              "Bypass",
+              "-File",
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/check-compile.ps1"
+            ],
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

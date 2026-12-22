@@ -593,7 +593,38 @@ Agent checks: All 35 moved files matched the index after line-ending normalizati
 - Accepted: The developer approved amending the local Phase 0 commit and deferred publication and Phase 1.
 - Changed (and why): The review found that commit `85b686e` included two URP rendering layer reference changes. Restored the Git index entry from `assignment-04` so the settings edits stay local while the kit reorganization and workflow updates remain in scope.
 - Rejected (and why): Publishing the original commit would have included unrelated Unity settings.
-- How I verified it:
-- Time spent: Pending developer estimate.
+- How I verified it: checked that the branches are correctly prepared.
+- Time spent: 5 mins.
 
 Agent checks: Both saved scene audits reported zero findings. Outside the sandbox, Unity CLI connected to Editor 6000.3.28f1. All three Edit Mode tests passed, and the Console showed zero errors and warnings. GitHub listed `assignment-03` at `7684bb7` and neither HA04 branch. The full manual playthrough is recorded in Session 38.
+
+## 2026-12-21 – 2026-12-22 · Session 40 · HA04 art direction and whole-game asset creation planning
+- Goal: Define how Cave of Gold should look, sound and move from the main menu through the escape from Kroskow. Plan how to create, source, adapt and validate the assets before Lesson 12 with no additional spending. Task 1.10a documents the decisions reached through that work.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “Preserve all approved creative decisions.” “Start with the technical audit. Do not modify anything until we review and approve the proposed approach.”
+  - “ok lets move on to Phase 1.8, starting with Token and his equipment. keep asking me one question at a time.”
+  - “i have ChatGPT Plus. for the rest lets stick to free tools, i dont want to pay for any additional subscriptions.”
+  - “can we not just use a normal human skeleton and just use different animations?”
+  - “ok lets go with A, investigate and shortlist before production. show me what you find.”
+  - “ok I approve the plan for task 1.10a. create the branch and prepare all six documentation files locally. show me the complete diff before committing anything.”
+- What the AI produced:
+  - Reviewed the HA04 brief, Lesson 10, asset kit and Phase 1.1–1.6 handoff. Compared the approved direction with the saved Kroskow scene, combat scripts, cameras, UI and installed packages. Identified where changes to health, boss behavior and animation would need later gameplay work.
+  - Guided a one-question-at-a-time design review. Compared typography in a menu and HUD mockup, mapped placeholders and runtime events to assets, and proposed production methods, priorities and acceptance checks.
+  - Checked local GPU limits, free generation and export restrictions, licensing, source redistribution and storage. Compared downloadable candidates, including the soldier, revolver and MP5 found by the developer.
+  - Consolidated the review into ArtStyle.md, AssetProduction.md and AssetLog.md, with a matching spec and plan on `docs/ha04-asset-planning`. Presented the full local diff. The developer reviewed it and requested that this entry cover the whole planning session.
+- Accepted:
+  - **Art direction** — Carry forward Style K, Smooth Stylized Realism, with natural proportions, dry late-autumn blue hour, cool shadows and warm windows. Use hybrid shading, minimal wear and a full-body Token concept as the future production anchor.
+  - **Characters and equipment** — Plan an AI-generated Token, Tactical_Beard’s unrigged soldier as the shared military foundation, and custom armor for The Iron Warden. Select the Python with walnut grip, faction-marked MP5 and M1-style rifle. Script the minigun in Blender with TastyTony’s model as fallback.
+  - **Movement and combat** — Use compatible Humanoid skeletons, shared Quaternius clips and procedural aiming. Preserve shooting while swinging. Plan configurable weapon damage, readable targeting warnings, a higher-health boss and a visual armor break that does not interrupt fire.
+  - **Kroskow** — Combine modular buildings with three reusable painted environments of three layers each. Preserve the brick tunnel, checkpoints, unlocks and escape. Choose a fortified bridge for the final encounter so cover and swinging both matter.
+  - **Interface, sound and effects** — Use Cormorant Garamond and Source Sans 3, a brass compass title, contextual tutorials and a restrained HUD. Plan one CC0 gameplay track, shared ambience, procedural jingles, licensed samples, temporary impacts and code-driven material and sound variations.
+- Changed (and why):
+  - Shifted from generating six models to four Token attempts and six emergency reserves after finding reusable characters and weapons. Reduced the image estimate from 24 to 17, with further iterations subject to approval.
+  - Prioritized Blender scripts, CC0 materials, automated pose checks and gameplay-camera evaluation to reduce manual UV and rigging work. Test Token and a usable grappling launcher in Phase 2 before deciding how to produce vehicles.
+  - Split documentation into three tasks to keep reviews manageable. Allow the tool lineup to expand on demand after cost, rights and developer review. Keep selected sources separate from acquired files.
+- Rejected (and why): Excluded paid texture exports and candidates with uncertain redistribution rights. Deferred casing effects, cloth simulation and other optional polish to protect the submission schedule. No production assets were generated, downloaded or integrated during this planning work.
+- How I verified it: answered questions and asked for demonstrations and explainations. i have also read the files and checked that is all according to approved plan.
+- Time spent: Approximately 7 hours and 15 minutes across two days, including the technical audit, creative direction, asset planning, sourcing research, licensing investigation, production workflow design and documentation review.
+
+Agent checks: Verified local and remote assignment-04 at 3f88d72 before branching. Checked six style sections, fourteen handbook chapters, 83 inventory groups, unique expanded paths, 33 local links, whitespace and the six-file task scope. Confirmed the existing unstaged URP file retained its original SHA-256. No changes to skills or hooks. Documentation checks only. No Unity tests or gameplay verification claimed.

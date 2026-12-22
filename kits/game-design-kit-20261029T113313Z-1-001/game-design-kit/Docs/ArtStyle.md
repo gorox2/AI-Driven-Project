@@ -1,0 +1,207 @@
+# Art style — Cave of Gold
+
+**Style v1 · 2026-12-22 · HA04** · [Production handbook](AssetProduction.md) · [Sources and credits](AssetLog.md) · [Scope](Specs/ha04-asset-planning.md)
+
+The player should recognize a grapple point, distinguish cover from scenery and read an enemy's intent while moving. Judge assets together at gameplay distance. This is the production target for the Windows demo. The [current route](Specs/kroskow-route.md) remains the baseline until feature tasks update it.
+
+## 1. Palette
+
+| Hex | Role |
+|---|---|
+| #172536 | Deep navy shadows and dark UI |
+| #496780 | Slate blue architecture in shadow |
+| #91A8B8 | Mist blue, distant rooftops and hills |
+| #D2A354 | Antique brass, interactive hooks, compass, warm light accents |
+| #EFE6D2 | Ivory text, silhouettes and highlights |
+| #A32E38 | Crimson health, warnings and faction markings |
+
+These are the six approved reference swatches. Preserve leather brown, beige cloth, forest green, black equipment, gunmetal, terracotta and sparse copper foliage as material colors. Sample any additional fixed swatches from the approved anchor for review before revising the palette. Keep gold hooks distinct from leaves by shape and value.
+
+## 2. Shapes and lines
+
+**Style K — Smooth Stylized Realism.** Natural proportions, economical medium-detail meshes, mostly clean surfaces and minimal edge wear. Smooth organic forms and rounded parts. Use planar shading on architectural and mechanical faces, with small bevels to catch the light. Clear silhouettes, restrained texture detail, no drawn character outlines.
+
+- **Token** — Retired treasure hunter, 50–55, athletic with broad shoulders, muscular arms and slightly smaller hands than the original study. Serious face, weathered features, small eyebrow scar, subtle wrinkles, swept-back silver-gray sculpted hair with darker roots and a short textured salt-and-pepper beard. Open dark brown leather jacket with worn shoulder patches and sleeves pushed to the elbows, slightly open beige shirt, shoulder holster, charcoal cargo trousers with reinforced knees, dark boots, utility belt, compact pouches, bare hands and leather wristwatch. Keep his appearance consistent. Only the unequipped revolver shows in its holster.
+- **Soldiers** — Fictional recurring authoritarian faction with 1960s–80s influences. Remove real historical markings. Forest-green field uniform, black harness and pouches, crimson upper-arm patches with black insignia and subtle collar detail. Insignia E uses two angular brackets forming a split hexagon around a central diamond. Reuse the same master on uniforms, shields, vehicles and installations. Regular troops have exposed faces and round steel helmets with a slight flare. The shield variant adds a visor and rectangular matte gunmetal shield with clipped corners, reinforced window and crimson emblem.
+- **The Iron Warden** — A heavier version of the soldier with enclosed helmet, narrow dim crimson visor, bolts, industrial gunmetal armor, detachable chest and shoulder plates, backpack, curved feed belt and exposed rotating minigun barrels.
+- **Equipment** — Python revolver in brushed gunmetal with dark walnut grip. Dark MP5 with subtle faction markings. Wooden-stock M1-style semi-automatic battle rifle. Make the grappling launcher and line distinct from firearms in silhouette.
+- **Kroskow** — Inhabited Eastern European town, streets cleared by military activity. Four modular facade families share aged plaster, brick, shutters, balconies, terracotta roofs, chimneys, cobbles, wires and lamps. Laundry, lit windows, abandoned stalls, a bicycle and occasional flower boxes suggest interrupted life. Sparse banners, equipment and a forest-green canvas transport suggest occupation. Token's car stays distinct.
+
+## 3. Size and scale
+
+- 1 Unity unit = 1 m. Token 1.80 m, soldiers 1.80 m including helmets, Warden 2.10 m including armor. Shield 0.85 × 1.45 m. Environment grid 1 m with adjustable joiners. Match feet and grips to existing gameplay references. Keep gameplay colliders independent of the art.
+- Target 1920 × 1080 at 60 FPS on a mid-range gaming PC. Scale UI from that reference. Use vector masters. World geometry uses metres. Set a common world-sprite PPU only if world sprites are introduced.
+- Balanced geometry and texture budgets. The proposed working sizes below guide the first import. Confirm numerical caps against Token and the camera before treating them as limits. [Import and profiling checks](AssetProduction.md#12-unity-import-and-optimization).
+
+## 4. View and light
+
+Side-on orthographic camera, 3D actors on a plane. Fixed cloudy, dry blue hour in late autumn. Cool ambient light, warm windows and lamps, soft shadows, baked environment and selective real-time lights. Establish the key direction from the approved lighting test and match painted layers to it. Keep the action plane clear. Start with natural rendering.
+
+Three reusable environments, each with three horizontally repeating layers and subtle parallax. Paint moderate mist directly into the distant layers. Place the glowing clock tower and hilltop fortress independently. Glimpse the tower early, expose both from rooftops and frame the escape skyline. Bare trees, muted vines and sparse copper leaves. Occasional falling leaves, drifting chimney smoke and gentle wind.
+
+## 5. Mood
+
+**Suspenseful · melancholic · cinematic.** One restrained orchestral gameplay track with military percussion. Menu ambience only. Reuse it more quietly in play. Use punchy reports, metallic hook sounds, restrained impacts, brief nonverbal exertion and soft brass-toned chimes.
+
+## 6. Never
+
+Avoid exaggerated anatomy, visible triangular character facets, cartoon outlines, excessive grime, photorealistic clutter, real military insignia, rain, snow, puddles, wet reflections and heavy post-processing. No scarf, gloves, default hat, deliberate gold trim or extra satchel on Token. No civilian NPCs, permanent impact decals, ejected casings or baked lettering in illustration masters.
+
+## Production anchor and prompt blocks
+
+The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The official anchor will be one developer-selected full-body Token image, clean neutral background, balanced light, A-pose, arms about 45° out. No production anchor has been selected yet.
+
+### Style block · v1
+
+> Smooth Stylized Realism with natural proportions, clear silhouettes, smooth organic forms, restrained bevels and minimal wear, without cartoon outlines. Compose for a side-on adventure in dry late-autumn blue hour, cool shadows and warm highlights, with deep navy #172536, slate #496780, mist #91A8B8, brass #D2A354, ivory #EFE6D2 and crimson #A32E38. Keep the mood suspenseful, melancholic and cinematic.
+
+### Technical block · v1
+
+> Follow the specified framing, output size, background and separation requirements. Keep the subject readable at gameplay scale, with no lettering, watermark, interface or unintended objects. Match the supplied approved reference where applicable.
+
+### Prompts
+
+Before each generation the agent saves the target filename, tool and plan, style version, reference filename, output size and **exact** prompt here. Write the subject and technical requirements first, then append the two blocks verbatim. For the first anchor use approved available references and identify the absence of a production anchor. Thereafter attach the selected anchor and required subject reference. The developer runs the saved prompt unchanged and selects the result. Preserve earlier versions. Raise the style version when palette, lines, view or mood changes. No production prompts have been run or recorded in this task.
+
+### Prompt notes
+
+Record tool, source prompt ID, observed drift, one changed element, new prompt ID and observed result per retry. Leave unknowns explicit. No correction outcomes yet.
+
+## Generation budget
+
+| Resource | Allocation | Control |
+|---|---|---|
+| ChatGPT Plus | 4 anchor candidates + 2 Token refinements + 6 background sources + 2 landmarks + 3 menu candidates = **17 estimated images** | Flexible within existing limits. Additional iterations need approval. Reuse the menu art for victory. |
+| Meshy 6 Lite | Up to 4 Token attempts + 6 emergency reserves = **10 mesh-only attempts** | Planning rate 10 credits each, 40 + 60 = 100 credits. Verify live balance, rates and download rights before use. Reserve use requires a decision. |
+| Remaining outputs | Code, licensed packs or derivatives | No further paid tools, subscriptions or overages. Stop at a satisfactory result. |
+
+The developer reports lecturer permission for the existing Plus subscription. No fixed image quota is assumed. Background layers are derived from selected source paintings. Only one of the four candidates becomes the anchor.
+
+## Whole-game asset inventory
+
+Read each row as a production instruction. Braces expand to individual filenames, one per listed value. Each combination of two sets is intentional. IDs identify families only. Use the exact expanded path in the log. Folder paths are relative to Unity `Assets/` except `@/` at repository `ArtSource/`. One row can serve many placements. Reuse the same asset at every instance.
+
+**P0** covers submission requirements and all visible placeholder replacements. **P1** improves presentation. **P2** adds optional variety. Promote any item needed for the brief or an otherwise visible placeholder to P0. Sizes for images, audio and materials are proposed export targets. The method names the main source. Blender cleanup and FBX conversion apply to models. See [source register](AssetLog.md) for attribution, fallback and selection status.
+
+### Characters and equipment
+
+| ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
+|---|---|---|---|---|---|---|---|---|
+| REF-01 | P0 | Anchor candidates | `@/Characters/Token/` | `Token_Anchor_v0{1,2,3,4}.png` | 1024 × 1536 | generate | ChatGPT Images | Approved lineup. Select one fully framed A-pose. |
+| REF-02 | P0 | Reference refinements | `@/Characters/Token/` | `Token_{Front,Side}_v01.png` | 1024 × 1536 | generate | ChatGPT Images | Only as needed. Match anchor proportions. |
+| CHR-01 | P0 | Clothed Token | `Art/Characters/Token/` | `SK_Token.fbx` | 1.80 m | generate | Meshy + Blender | REF-01. Validate hands, silhouette and Humanoid. |
+| CHR-02 | P0 | Hair and holster | `Art/Characters/Token/` | `SM_Token_{Hair,Holster}.fbx` | Head and shoulder fit | code | Blender | CHR-01. Hair separate, no duplicate revolver. |
+| CHR-03 | P0 | Shared uniformed body | `Art/Characters/Soldier/` | `SK_Soldier.fbx` | 1.80 m equipped | pack | Tactical_Beard | Rig first. Remove historical symbols and check rifle and shield poses. |
+| CHR-04 | P0 | Modular helmet and visor | `Art/Characters/Soldier/` | `SM_Soldier_{Helmet,Visor}.fbx` | Fit CHR-03 | code | Blender | Reuse helmet, visor only for shield variant. |
+| CHR-05 | P0 | Armored Warden | `Art/Characters/IronWarden/` | `SK_IronWarden.fbx` | 2.10 m equipped | pack | CHR-03 + Blender | Adapt body and rig. Check stance and braced grip. |
+| CHR-06 | P0 | Armor and pack | `Art/Characters/IronWarden/` | `SM_Warden_{Helmet,Chest,ShoulderL,ShoulderR,Pack}.fbx` | Fit CHR-05 | code | Blender | Three plates detach together. Pack stays aligned. |
+| CHR-07 | P0 | Actor assemblies | `Art/Characters/Shared/` | `PF_{Token,RifleSoldier,ShieldSoldier,IronWarden}.prefab` | Four roles | code | Unity | Reuse bodies, maintain collider and reset ownership. |
+| MAT-01 | P0 | Actor surfaces | `Art/Characters/Shared/` | `M_{Token,Soldier,IronWarden}.mat` | URP Lit | code | Blender + Unity | Match skin, clothing, beard and metal in side view. |
+| MAT-02 | P0 | Baked actor maps | `Art/Characters/Shared/` | `T_{Token,Soldier,IronWarden}_{BaseColor,Normal,Mask}.png` | Up to 2048² | code | Blender | Use approved inputs. Export optional maps only where visible. |
+| WPN-01 | P0 | Python revolver | `Art/Weapons/Revolver/` | `SM_Revolver.fbx` | Grip pivot | pack | notcplkerry | Check cylinder, holster, walnut and brushed metal. Omit speedloader. |
+| WPN-02 | P0 | MP5 | `Art/Weapons/SMG/` | `SM_SMG.fbx` | Two grips | pack | Long Nguyễn | Apply UI-01 faction mark. Check support hand. |
+| WPN-03 | P0 | M1-style rifle | `Art/Weapons/BattleRifle/` | `SM_BattleRifle.fbx` | Shoulder fit | pack | Syntaxes of Play | Wood stock, low-ready to aimed pose. |
+| WPN-04 | P0 | Minigun | `Art/Weapons/Minigun/` | `SM_Minigun.fbx` | Rotating barrel pivot | code | Blender | Fit CHR-05. Test two grips and exposed spin. |
+| WPN-05 | P0 | Feed belt | `Art/Weapons/Minigun/` | `SM_FeedBelt.fbx` | Curved deformable strip | code | Blender + Unity | Link pack and weapon across aim arc. |
+| EQP-01 | P0 | Launcher and hook | `Art/Equipment/Grapple/` | `SM_{Launcher,Hook}.fbx` | Hand and rope pivots | code | Blender | Phase 2 launcher trial. Check launch and retrieval. |
+| EQP-02 | P0 | Rope | `Art/Equipment/Grapple/` | `PF_GrappleLine.prefab` | Variable length | code | Unity | Visible rapid extension, stable while shooting. |
+| EQP-03 | P0 | Shield | `Art/Equipment/Shield/` | `SM_Shield.fbx` | 0.85 × 1.45 m | code | Blender | Handle pivot. Pull outward and down to expose torso. |
+| MAT-03 | P0 | Equipment surfaces | `Art/Shared/` | `M_{BrushedMetal,DarkMetal,Walnut,Leather,Visor}.mat` | URP Lit | code | Unity | Reuse across gear. Keep weapon silhouettes distinct. |
+
+### Animation and pose coverage
+
+| ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
+|---|---|---|---|---|---|---|---|---|
+| AN-01 | P0 | Shared movement | `Art/Characters/Shared/Animations/` | `AN_Shared_{Idle,Run,RunBack,Takeoff,Airborne,Fall,Land}.fbx` | In-place Humanoid | pack | Quaternius | Verify free clip coverage. Check foot slip and landings. |
+| AN-02 | P0 | Traversal | `Art/Characters/Token/Animations/` | `AN_Token_{Hang,Swing,Retract,Pull}.fbx` | One pose or clip per file | code | Blender | Hook remains stable through swing, climb, yank and release. |
+| AN-03 | P0 | Token handling | `Art/Characters/Token/Animations/` | `AC_Token.controller` | Layered upper body | code | Unity | Aim, turn, fire, switch, flinch and grappling overlap. |
+| AN-04 | P1 | Pickup gesture | `Art/Characters/Token/Animations/` | `AN_Token_Reach.anim` | Short overlay | code | Unity | Acquisition immediate. |
+| AN-05 | P0 | Soldier actions | `Art/Characters/Soldier/Animations/` | `AN_Soldier_{LowReady,Raise,Fire,Guard,GuardBreak,Recover,Death}.fbx` | In-place Humanoid | code | Blender | Adapt available clips. Rifle aligns, equipment drops beside body. |
+| AN-06 | P0 | Boss actions | `Art/Characters/IronWarden/Animations/` | `AN_Warden_{Brace,SpinUp,Fire,Recover,Death}.fbx` | In-place Humanoid | code | Blender | Check barrel clearance and forward collapse. |
+| AN-07 | P0 | Token defeat | `Art/Characters/Token/Animations/` | `AN_Token_Death.fbx` | Within 1 s retry | code | Blender | Stagger and kneel under fade. |
+| AN-08 | P0 | Rig and grip presets | `Art/Characters/Shared/` | `PF_{AimRig,GripPoses,HitReaction}.prefab` | Reusable constraints | code | Unity | Test relaxed, revolver, rifle, launcher and shield poses. |
+| AN-09 | P2 | Idle variety | `Art/Characters/Shared/Animations/` | `AN_Shared_IdleAlt.anim` | Loop | code | Unity | No gameplay displacement. |
+
+### Kroskow, backgrounds and lighting
+
+| ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
+|---|---|---|---|---|---|---|---|---|
+| ENV-01 | P0 | Street kit | `Art/Environments/Shared/` | `SM_{Street,Pavement,Wall,Joiner,Roof,Landing}.fbx` | 1 m grid | code | Blender | Fit current floors, boundaries, climb exits and recovery areas. |
+| ENV-02 | P0 | Facade families | `Art/Environments/Kroskow/` | `PF_Facade_{A,B,C,D}.prefab` | 1 m modules | code | Blender + Unity | Vary opening street, approaches and upper streets. |
+| ENV-03 | P0 | Architectural parts | `Art/Environments/Shared/` | `SM_{Window,Door,Balcony,Shutter,Chimney,Beam,Pipe}.fbx` | Modular | code | Blender | Roof and street silhouette, no false climb points. |
+| ENV-04 | P0 | Interior and detour | `Art/Environments/Kroskow/` | `PF_{InteriorClimb,ServiceCourt,BrickTunnel,TunnelPortal}.prefab` | Match route | code | Unity | Readable climb and tunnel entrance, rear wall, exit and rejoin. |
+| ENV-05 | P0 | Cover | `Art/Environments/Shared/` | `SM_{Crate,Stall,Barrier,Sandbags}.fbx` | Fit blockers | code | Blender | Civilian and military variants align with shot collision. |
+| ENV-06 | P0 | Final encounter | `Art/Environments/Kroskow/` | `PF_{Bridge,BridgeCover,BridgeLedge,ShieldGate,EscapeGate}.prefab` | Match route | code | Unity | Keep gate order, cover, climbing, swinging and exit confirmation. |
+| ENV-07 | P0 | Opening car | `Art/Environments/Kroskow/` | `SM_TokenCar.fbx` | Open trunk | code | Blender or licensed pack pending trial | Case and launcher visible. Respect dead-end reminder. |
+| ENV-08 | P1 | Canvas transport | `Art/Environments/Shared/` | `SM_TransportTruck.fbx` | Period vehicle | code | Blender or licensed pack pending trial | Green, faction mark, no blocked path. |
+| ENV-09 | P0 | Pickup displays | `Art/Equipment/Pickups/` | `PF_{HookCase,SmgCrate}.prefab` | Fit EQP-01 and WPN-02 | code | Unity | Case in trunk and SMG on supply crate. Hide acquired items. |
+| ENV-10 | P0 | Checkpoint lantern | `Art/Environments/Shared/` | `PF_CheckpointLantern.prefab` | Two placements | code | Blender + Unity | Pass to activate. Emission changes without healing. |
+| ENV-11 | P0 | Hook supports | `Art/Environments/Shared/` | `PF_{GoldHook,Bracket,AnchorBeam}.prefab` | Existing attachment points | code | Blender + Unity | Recognize valid anchors at every swing and climb. |
+| ENV-12 | P1 | Town dressing | `Art/Environments/Kroskow/` | `SM_{Lamp,Wire,Flag,Tree,Vine,Laundry}.fbx` | Reusable props | code | Blender | Leave traversal clear. |
+| ENV-13 | P2 | Extra dressing | `Art/Environments/Kroskow/` | `SM_{Bicycle,FlowerBox}.fbx` | Reusable props | code | Blender | Only if time permits. |
+| ENV-14 | P0 | Shared tiles | `Art/Environments/Shared/` | `T_{Brick,Plaster,Stone,Wood,Metal,Roof}_{BaseColor,Normal,Mask}.png` | 1024² repeating | code | Blender + CC0 inputs | Inspect seams, omit unnecessary maps. |
+| ENV-15 | P0 | Environment materials | `Art/Environments/Shared/` | `M_{Brick,Plaster,Stone,Wood,Metal,Roof,Lantern}.mat` | Shared URP | code | Unity | Use ENV-14, limited tint and wear variation, lantern emission. |
+| BG-01 | P0 | Painting sources | `@/Backgrounds/` | `BG_{Street,Roof,Bridge}_v0{1,2}.png` | Landscape, target 16∶9 | generate | ChatGPT Images | Up to two per setting. Match horizon and dry blue hour. |
+| BG-02 | P0 | Nine repeating layers | `Art/Backgrounds/Kroskow/` | `BG_{Street,Roof,Bridge}_{Far,Mid,Near}.png` | Target 2048 × 1024 | code | Scripted separation and tiling | BG-01. Check seams, mist and subtle parallax through full camera travel. |
+| BG-03 | P0 | Landmark cutouts | `Art/Backgrounds/Kroskow/` | `BG_{ClockTower,Fortress}.png` | Up to 2048² alpha | generate | ChatGPT Images | Separate placements, gradual skyline reveal. |
+| BG-04 | P0 | Parallax assembly | `Art/Backgrounds/Shared/` | `PF_Parallax.prefab` | Three depth bands | code | Unity | Reuse across exterior scenes. No seams at transitions. |
+| LGT-01 | P0 | Blue-hour lighting | `Art/Environments/Kroskow/` | `LS_Kroskow.lighting` | Baked environment | code | Unity | Check readability in street, interior, tunnel and bridge. |
+| LGT-02 | P1 | Local lamps | `Art/Environments/Shared/` | `PF_PracticalLight.prefab` | Limited real-time | code | Unity | Preserve shadows and frame time. |
+
+### Menus, HUD and game states
+
+| ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
+|---|---|---|---|---|---|---|---|---|
+| UI-01 | P0 | Vector masters | `@/UI/` | `{Faction,Compass,Title}.svg` | Scalable | code | SVG | Insignia E and compass inside the O in GOLD. |
+| UI-02 | P0 | Fonts | `Art/UI/Fonts/` | `{CormorantGaramond,SourceSans3}.ttf` | Local font families | pack | Google Fonts | Preserve original names in archive and both OFL notices. |
+| UI-03 | P0 | Font assets | `Art/UI/Fonts/` | `TMP_{Title,Heading,Button,HUD,Body}.asset` | 1080p reference | code | TextMesh Pro | Check weights, glyphs and scaling. |
+| UI-04 | P0 | Menu illustration | `@/UI/` | `BG_Menu_v0{1,2,3}.png` | Landscape, target 16∶9 | generate | ChatGPT Images | Up to three candidates, select one. Stationary Token overlooking Kroskow. |
+| UI-05 | P0 | Menu and victory backdrop | `Art/UI/` | `BG_Kroskow.png` | 1920 × 1080 | code | Derived from UI-04 | Separate atmospheric overlays. Preserve room for title and actions. |
+| UI-06 | P0 | Icons | `Art/UI/Icons/` | `ICO_{Revolver,SMG,Hook,Pull,Checkpoint,Faction,Compass,Title}.png` | 256², title 1024 × 256 | code | SVG export | Ivory with brass accents. One weapon below health. |
+| UI-07 | P0 | Prompts and reticles | `Art/UI/Icons/` | `ICO_{Keycap,Mouse,Aim,HookTarget}.png` | 128² | code | SVG export | Outlined keycaps, highlight active mouse button. Marker on valid hook only. |
+| UI-08 | P0 | Controls | `Art/UI/Shared/` | `PF_{Button,Panel,Slider,Toggle,Dropdown,HealthBar}.prefab` | Scalable, sliced borders | code | Unity | Keyboard and mouse readability, shared across screens. |
+| UI-09 | P0 | Menu screens | `Art/UI/Menus/` | `PF_{MainMenu,Pause,Settings,DisplayConfirm,ReturnConfirm,Credits}.prefab` | 1920 × 1080 reference | code | Unity | Play, Settings, Credits, Quit. Pause and resume. Scroll all credits. |
+| UI-10 | P0 | HUD | `Art/UI/HUD/` | `PF_{PlayerHUD,EnemyHealth,BossHealth,Pickup,Tutorial}.prefab` | 1080p reference | code | Unity | Bars, unlocks and contextual tutorials never overlap. |
+| UI-11 | P0 | Ending and retry | `Art/UI/Menus/` | `PF_{DeathFade,Victory}.prefab` | Full screen | code | Unity | One-second defeat fade, mission title and return button. |
+| UI-12 | P1 | Health feedback | `Art/UI/HUD/` | `PF_{DamageTrail,LowHealth}.prefab` | 25 HP threshold | code | Unity | Immediate health change, delayed trail, subtle vignette. |
+
+### Runtime effects and audio
+
+| ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
+|---|---|---|---|---|---|---|---|---|
+| FX-01 | P0 | Shot effects | `Art/VFX/Combat/` | `PF_{Muzzle,Tracer,WarningLine}.prefab` | Four presets | code | Unity | Check visibility, cutoff at cover, warning ends on firing. |
+| FX-02 | P0 | Impacts | `Art/VFX/Combat/` | `PF_Impact_{Masonry,Metal,Wood,Glass,Ground,Generic,Blood}.prefab` | Short bursts | code | Unity | Pool, match surface, no lingering decals. |
+| FX-03 | P0 | Armor break | `Art/VFX/Combat/` | `PF_ArmorBreak.prefab` | Single threshold event | code | Unity | Sparks and smoke accompany all three plates. |
+| FX-04 | P0 | Hit feedback | `Art/VFX/Shared/` | `SH_HitFlash.shadergraph` | Short flash | code | Unity | One adjustable flash with physical response. |
+| FX-05 | P1 | Interaction | `Art/VFX/Shared/` | `SH_Rim.shadergraph` | Shared intensity | code | Unity | Eligible targets only. |
+| FX-06 | P1 | Movement and atmosphere | `Art/VFX/Shared/` | `PF_{LandingDust,ReleaseWind,Leaves,ChimneySmoke,MenuMist,MuzzleLight}.prefab` | Brief or looping | code | Unity | Reuse menu and street effects. Limit flashing. |
+| FX-07 | P0 | Particle masks | `Art/VFX/Shared/` | `T_{Soft,Streak,Spark,Smoke}.png` | 128² alpha | code | Procedural texture | Reusable masks in built-in Particle System. |
+| SND-01 | P0 | Movement | `Audio/SFX/` | `SFX_{Step,Run,Jump,Land,Fall,Climb}.wav` | 0.1–1 s | code | Synthesis | Sync contacts and missed swing recovery. |
+| SND-02 | P0 | Grapple | `Audio/SFX/` | `SFX_Hook_{Launch,Attach,Detach,Swing,Retract,Pull,ShieldBreak}.wav` | 0.1–2 s | code | Synthesis | Loop only while active. Cut on death. |
+| SND-03 | P0 | Reports | `Audio/SFX/` | `SFX_{Revolver,SMG,Rifle,Minigun}_Fire.wav` | 0.1–2 s | code | Synthesis + cleared samples | Distinct reports. Limit concurrent voices. |
+| SND-04 | P0 | Handling | `Audio/SFX/` | `SFX_{Aim,Switch,RifleRaise,SpinUp,SpinDown,Drop}.wav` | 0.1–2 s | code | Synthesis | Check transitions, cancellation and boss recovery. |
+| SND-05 | P0 | Surface sounds | `Audio/SFX/` | `SFX_Impact_{Metal,Solid,Soft}.wav` | 0.1–1 s | pack | Kenney candidate | Three categories, varied pitch and gain. |
+| SND-06 | P0 | Combat | `Audio/SFX/` | `SFX_{Hit,Guard,ArmorBreak,PlayerDeath,SoldierDeath,BossDeath}.wav` | 0.1–2 s | code | Synthesis | Boss metal hits, distinct defeat events. |
+| SND-07 | P1 | Voices | `Audio/SFX/` | `SFX_Voice_{Effort,Pain,Combat}.wav` | Under 1 s | pack | Source pending | Minimal shared grunts. Flag sourcing gap before omission. |
+| SND-08 | P0 | Progress | `Audio/SFX/` | `SFX_{HookPickup,SmgPickup,PullUnlock,Checkpoint,Gate,Escape,Retry}.wav` | 0.2–2 s | code | Synthesis | Single cue per event, no repeated unlock on retry. |
+| SND-09 | P0 | Interface | `Audio/SFX/` | `SFX_UI_{Hover,Select,Confirm,Cancel,Pause,Resume,Tutorial}.wav` | 0.05–0.5 s | code | Synthesis | Audible during pause as appropriate. |
+| SND-10 | P0 | End cues | `Audio/SFX/` | `SFX_{Victory,Defeat}.wav` | Victory ≤3 s, defeat ≤1 s | code | Synthesis | Ascending and descending chimes fit transitions. |
+| SND-11 | P1 | Heartbeat | `Audio/SFX/` | `SFX_Heartbeat.wav` | Loop | code | Synthesis | Quiet below or at 25 HP, stop on recovery or defeat. |
+| AMB-01 | P0 | Town ambience | `Audio/Ambience/` | `AMB_Kroskow.ogg` | Seamless loop | code | Procedural mix | Wind, leaves and distant town. Quieter in gameplay. |
+| AMB-02 | P1 | Localized ambience | `Audio/Ambience/` | `AMB_{Bells,Tunnel,Bridge}.ogg` | Short one-shot or loop | code | Procedural mix | Restrained localized accents. |
+| MUS-01 | P0 | Gameplay music | `Audio/Music/` | `MUS_Kroskow.ogg` | One streaming loop | pack | CC0 track pending | Audition under combat and check loop seam. Menu stays ambient. |
+
+## Route audit
+
+| Playable moment | Presentation to replace and verify |
+|---|---|
+| MainMenu → Play | UI-01–09, ambient loop and menu actions. |
+| Opening street → dead end → car | Token, rifle soldier, cover, reminder and trunk case. Preserve pickup order. |
+| First and second rooftop swings | Gold supports, aiming, shooting while attached, release, landing and missed-swing recovery. |
+| Street checkpoint → interior climb | Lantern, street cover, foreground visibility, vertical rope and retry feedback. |
+| Shield approach → passage | Preserve cutscene framing, first pull tutorial, guard opening, gate and SMG reward. |
+| Upper streets → optional service tunnel | Combined shooting and traversal. Both routes rejoin with no grenade reward in HA04. |
+| Boss checkpoint → fortified bridge | Warden, boss bar, cover, ledge, swing anchors, spin-up, tracers, armor break, death and locked exit. |
+| Escape → MainMenu | Confirmation, victory illustration and cue, manual return. Verify pause, settings, death and retry at applicable stages. |
+
+Audit against the saved scene and runtime-created visuals before submission. Record any additional production file separately, including generated maps, supporting materials and extracted clips. A shared asset may replace many placeholders. The disabled regression scene retains its fixtures.

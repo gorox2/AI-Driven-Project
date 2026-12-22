@@ -1,40 +1,52 @@
 # Feature backlog and scope plan
 
-> HA04 scope follows the released Generative Assets brief. Effort is relative (S/M/L). Existing gameplay scope carries forward.
+[HLD](HLD.md) describes the target. [Kroskow](Specs/kroskow-route.md) and the existing gameplay specs describe the HA03 baseline. Revise affected specs in their own tasks before changing behavior.
 
 ## Backlog (MoSCoW)
 
-- **Must:** required for the complete demo from main menu to ending.
-- **Should:** important, but the game works without it; none assigned yet.
-- **Could:** optional, after Musts are secure.
-- **Won't (this semester):** explicitly excluded.
+**Must** completes the demo or satisfies the brief. **Should** improves the experience once the essentials work. **Could** depends on spare time. **Won't** is outside this semester. Use [ArtStyle](ArtStyle.md) P0/P1/P2 for Must/Should/Could asset work. Effort is relative.
 
-| Feature | MoSCoW | Why | Effort (S/M/L) |
-|---|---|---|---|
-| Main menu, playable start and clear escape ending | Must | Complete demo from entry to completion | S |
-| 2.5D movement, jumping and side-on camera | Must | Agreed presentation and basic traversal | M |
-| Shortened Kroskow level: rooftops, streets and building interiors; 10–25-minute target | Must | Agreed setting and playtime | L |
-| Starting revolver and fixed-point SMG unlock; aim and shoot while swinging | Must | Contrasting weapons and combined combat/traversal support the powerful, resourceful experience | L |
-| Early hook pickup at car; swinging and rope climbing | Must | Versatile tool and traversal identity | L |
-| Fixed-point enemy-pull unlock and shield guard breaking | Must | Required skill unlock with a combat purpose | L |
-| Firearm soldiers | Must | Ordinary opposition; firearm still undecided | M |
-| Shield soldiers | Must | Pulling breaks their guard before damage | M |
-| Protected minigun boss | Must | Escape finale; resists pulling, vulnerable during firing pauses | L |
-| Health, death and checkpoint retries preserving unlocks | Must | Retries restore health and encounter state | M |
-| Hook-based pulling of designated objects | Could | Adds traversal options. Keep the current prototype and defer improvements until time allows | M |
-| Ammo and magazine system | Could | Adds reload and resource management after core combat is playable | M |
-| Pistol | Could | Additional weapon feel | M |
-| Grenade | Could | Optional combat variety | M |
-| Hook launch toward an anchor | Could | Additional traversal; XP unlock is a future possibility, not a required XP system | L |
-| Crafting | Could | Only if time remains; scope undefined | L |
-| Multiplayer | Won't | Single-player demo | L |
-| Military-to-monster transition | Won't | Later full-game progression | L |
-| Motorcycle section | Won't | Separate gameplay outside demo | L |
-| Levels beyond Kroskow | Won't | One shortened first level | L |
+**Status** applies to the named feature only. Implemented means present in the baseline. Revision planned means existing behavior or presentation will change. Planned means new work. Deferred means outside the current production pass. Status does not certify HA04 validation.
+
+| Feature | MoSCoW | Why | Effort (S/M/L) | Status |
+|---|---|---|---|---|
+| Main menu, playable start and escape ending | Must | Connect the complete run | S | Implemented |
+| 2.5D movement, jump and side-on camera | Must | Keep traversal readable on one plane | M | Implemented |
+| Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | Implemented |
+| Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
+| Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | Implemented |
+| Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | Implemented |
+| Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | Implemented |
+| Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
+| Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | Revision planned |
+| Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | Revision planned |
+| The Iron Warden and bridge finale | Must | Replace the two-opening minimum with higher HP. Keep pull immunity and allow either gun to win | L | Revision planned |
+| Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
+| Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
+| Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | Revision planned |
+| Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
+| HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | Revision planned |
+| SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |
+| Combat effects and procedural variation | Must | Distinguish impacts and vary color and wear within approved limits | M | Planned |
+| Asset provenance, integration and submission review | Must | Verify rights, imports, performance and a complete placeholder-free run | M | Planned |
+| Damage trail, vignette and heartbeat | Should | Preserve instant health loss and warn at 25 HP or below | S | Planned |
+| Pickup reach, rim light, landing dust and release streaks | Should | Clarify interactions without delaying actions | M | Planned |
+| Transport, street dressing, practical lights and localized audio | Should | Reinforce place with reusable props, shared voices and ambient accents | M | Planned |
+| Alternate idle and extra dressing | Could | Add variety after the route passes review | S | Deferred |
+| Designated object pulling | Could | Keep the working crate prototype. Defer improvements | M | Implemented |
+| Ammo and magazines | Could | Add resource management later | M | Deferred |
+| Pistol | Could | Offer another weapon feel | M | Deferred |
+| Grenades | Could | Add combat variety | M | Deferred |
+| Launch Token toward an anchor | Could | Extend traversal beyond current climbing and swinging | L | Deferred |
+| Crafting | Could | Explore only if time permits | L | Deferred |
+| Multiplayer | Won't | Single-player demo | L | Deferred |
+| Military-to-monster transition | Won't | Later story progression | L | Deferred |
+| Motorcycle section | Won't | Separate gameplay outside the demo | L | Deferred |
+| Levels beyond Kroskow | Won't | One shortened first level | L | Deferred |
 
 ## Scope plan
 
-HA04 is due before Lesson 12. Submit the pushed repository link and grant the lecturer access if private. Calendar dates remain unconfirmed. Preserve the existing Kroskow route. Check the 10-25 minute target separately for the final demo.
+Preserve lesson-based deadlines until dates are official. The developer's 21 January 2027 estimate for Lesson 14 remains provisional.
 
 | Deadline | What must be playable | Backlog items |
 |---|---|---|
@@ -43,16 +55,31 @@ HA04 is due before Lesson 12. Submit the pushed repository link and grant the le
 | Home Assignment 04 - Generative Assets - before Lesson 12 | Main menu through escape with consistent visuals and audio, no visible placeholders or Console errors | Whole-game art and sound, procedural variations, credits and source records (see below) |
 | Final Project · 3 days before Lesson 14 | Every Must done; complete PC demo from main menu to ending with gameplay duration checked | All Musts |
 
+### HA04 production sequence
+
+Use the [production handbook](AssetProduction.md) for detailed checks. Phase 1.11 adds asset rules to AGENTS.md before generation. Each phase builds on the preceding work. Finish the essential route before optional refinements.
+
+| Phase | Work and dependency | Evidence to collect |
+|---|---|---|
+| 2 | Test Token and the grappling launcher against approved references | At 1 Unity unit per metre, verify scale, rig, hand fit, aim and swing in the gameplay camera. Decide vehicle sourcing after this trial. |
+| 3 | Reuse the validated rig workflow for soldiers and the Warden. Fit equipment and revise combat | Test both guns, shield pulls, rifle warnings and minigun tracking. At low HP all three plates detach once with sparks and smoke. Fire continues. Use metallic impacts and sound without a separate armor meter. |
+| 4 | Fit modular 3D streets and interiors to the existing route | Check three painted layers per environment, parallax, baked light and selective real-time lights. Verify cover, both checkpoints, tunnel rejoin and bridge swings. |
+| 5 | Connect the menu, HUD and tutorials to gameplay states | Check first-use prompts, automatic saves, return confirmation and scrollable credits. Unconfirmed display changes revert after 15 real-time seconds even while paused. |
+| 6 | Add procedural and licensed audio to game events | Hear each action and key event, shared ambience, one publishable gameplay track and distinct coded win and loss jingles. Menu music is optional. |
+| 7 | Apply shared impact effects and bounded procedural variants | Check surface responses and demonstrate two code-generated variations, color and weathering, without obscuring gold hooks. |
+| 8 | Validate the integrated Windows demo | Play from MainMenu to escape, including death, retry and both routes. Check for visible placeholders and Console errors. Profile 1080p against the 60 FPS target on documented mid-range hardware. |
+
 ### HA04 completion checks
 
-- Plan the full game in Docs/ArtStyle.md using the six style sections, versioned blocks, anchor, methods (generate/code/pack), free generation budget, prompts and correction notes. Add the asset rules to AGENTS.md before generation.
-- Replace characters, key items and backgrounds. Use 1 Unity unit per metre. Create simple environment pieces, props, UI and icons in code or SVG as applicable. Include at least two kinds of code-generated variation.
-- Cover each action and key event with SFX, code the win and lose jingles and include one publishable gameplay track. Menu music is optional.
-- Keep untouched originals in ArtSource/. Log each asset, source, versioned prompt where applicable, licence, attribution, edits and date in Docs/AssetLog.md. Build credits from the log.
-- Review the art against the anchor, sample Inspector imports and play from menu to escape. Log each session with personal verification, review one PR per task, and submit from a clean, pushed repository.
+- Use the six style sections, versioned prompts, anchor, generation budget and generate/code/pack methods. Record corrections. Respect the no-extra-cost limit and approve tool additions before use.
+- Replace characters, key items and backgrounds. Create simple environment pieces, props, UI and icons in code or SVG where applicable. Compare the result with the anchor and sample Inspector imports. Keep Tests and Placeholders separate.
+- Preserve untouched originals in `ArtSource/`. Record source, date, license, attribution, edits and applicable versioned prompts in [AssetLog](AssetLog.md). Verify rights before use and reconcile credits with actual assets.
+- Record personal verification in [DevLog](DevLog.md), review one PR per task and submit a clean, pushed repository link before Lesson 12. Grant lecturer access if private.
 
-**Riskiest Must, and my plan B:** Making the hook's traversal and combat functions work reliably together in 2.5D, including shooting while swinging. The fallback uses designated swing/climb anchors and controlled enemy-pull reactions. Preserve swinging, climbing up and down the rope, and enemy pulling that breaks shield guard. The boss resists pulling. The optional object-pull prototype uses designated movable objects.
+### Riskiest Must and fallback
 
-**Control decision:** WASD movement, Space jump, Left Ctrl aim, left-click shooting, right-click hook use (hold to maintain attachment/swing, release to detach); hold W while attached with right-click to climb up the rope. The attached hook stays on its target while the mouse independently aims the gun. Controls are provisional and may be refined through playtesting.
+Character production can stall if clothing deforms or a shared clip misses the grip. Test Token first. Prioritize compatible clothing and rigs, automate Blender cleanup and pose checks, then retarget shared Quaternius clips to Unity Humanoid. Adapt nearby motions with Unity constraints and procedural overlays. If needed, seek approval for a simpler compatible model or pose that preserves the silhouette and action.
 
-**Open decisions:** rope descent and pulling inputs, whether shooting requires aiming, and quickfire behaviour; soldier firearm; art direction and choice of verified tools and assets; checkpoint placement and exact encounter reset boundaries. 21 January 2027 is only the developer's estimate for Lesson 14, not an official date or deadline. Final submission is three days before Lesson 14 per the template; retain lesson-based milestones until official dates are confirmed.
+Retest designated anchors, ascent, descent, aiming and firing while swinging, controlled enemy pulls and boss immunity after every rig change. Keep gameplay colliders independent of animation.
+
+**Before combat implementation** — Confirm the balance table, armor threshold and which parameter the earlier 15 HP choice belongs to. Keep the separate 25 HP warning. Tune with playtesting.

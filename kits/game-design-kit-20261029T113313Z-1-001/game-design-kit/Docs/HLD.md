@@ -1,45 +1,25 @@
 # Cave of Gold · One-page HLD
 
-> Reviewed HA01 design; provisional controls and unresolved choices are explicit.
+**HA04 target** · Single-player action shooter/platformer for Windows · Unity 6.3 · 3D world, side-on orthographic camera, movement on a plane. See [Backlog](Backlog.md) for current status.
 
-**One-line pitch:** Play Token, a retired treasure hunter, and combine firearms with a versatile hook to fight through the military and escape Kroskow town.
+## Target experience and core loop
 
-**Genre · view · platform:** Single-player action shooter/platformer · 2.5D: 3D characters and environments, side-on orthographic camera, movement constrained to a plane · PC · Unity 6.3.
+As Token, a retired treasure hunter, fight through the military to escape Kroskow. Feel resourceful by turning a traversal tool into a combat advantage. Swing over cover, aim independently and fire in midair.
 
-## Target experience
-
-Feel like a powerful, resourceful fighter whose experience with weapons and tools helps him overcome military opposition and traversal obstacles.
-
-## Core loop
-
-Traverse → engage → overcome → advance. Combat and traversal can overlap: Token can aim and shoot while swinging. Each obstacle or encounter brings him closer to escape; fixed progression points add an SMG and enemy pulling.
-
-## Win and lose conditions
-
-- **Win:** Defeat the minigun boss and leave town, ending the demo.
-- **Lose:** On death, respawn at the last checkpoint with restored health and encounter state. Weapon and skill unlocks remain available.
+**Traverse → engage → overcome → advance.** From the main menu, start with a revolver on the street. Backtrack to Token's car for the grappling launcher. Climb to the rooftops and fight through buildings. Learn enemy pull to expose shield soldiers, clear the gate and collect the SMG. The optional brick tunnel rejoins the main path. Target 10–25 minutes from Play to escape.
 
 ## Controls
 
-WASD: movement; Space: jump; mouse: free targeting; left-click: shoot; right-click: use hook (hold to maintain attachment/swing, release to detach); hold W while attached with right-click to climb up the rope; Left Ctrl: aim. The hook stays attached while the mouse aims the gun independently. These controls are provisional and may be refined through playtesting. Quickfire behaviour, whether shooting requires aiming, rope descent and pulling inputs remain open.
+Move with A/D and jump with Space. Use E for pickups. Hold Left Ctrl to aim with the mouse. Left-click fires once with the revolver or hold to fire the SMG. Select with 1/2. Hold right-click on a swing anchor, use W/S to climb or descend and release to detach. After unlocking enemy pull, right-click an eligible enemy for one yank. Escape pauses play.
 
-## Must-have features
+## Combat, victory and retry
 
-- Main menu, playable start and clear escape ending.
-- 2.5D movement, jumping and side-on camera.
-- One shortened Kroskow level: rooftops, streets and building interiors; target 10–25 minutes.
-- Starting revolver and fixed-point SMG unlock; aiming and shooting while swinging.
-- Early hook pickup at Token's car; swinging and rope climbing available on pickup.
-- Fixed-point enemy-pull unlock; shield soldiers require pulling to break guard before damage.
-- Firearm soldiers and a protected minigun boss that resists pulling and is vulnerable during firing pauses.
-- Health, death and checkpoint retries preserving unlocks.
+- Use cover against semi-automatic rifle fire. Break shield guard before dealing damage. Each weapon has a configurable damage value.
+- On the fortified bridge, use cover and swing anchors against The Iron Warden. He resists pulls. Higher health replaces the minimum-opening rule. His armor breaks at low health without interrupting minigun fire. Defeat him and cross the exit to win.
+- Pass either checkpoint lantern to activate it. On death, retry from the latest checkpoint or the start with health and encounters restored. Keep earned unlocks.
 
-## Look and sound
+## Look, sound and interface
 
-Night-time town, dark blue sky and lit background windows; 3D presentation with modest visual demands. Detailed style and sound direction remain open. Initial placeholders are acceptable; HA04 calls for AI-made visuals, music, SFX and UI. Third-party asset permission is unresolved.
+[Style K · Smooth Stylized Realism](ArtStyle.md) sets warm windows and brass hooks against cool late-autumn blue hour. Combine modular streets, painted depth and readable character motion. Replace placeholders throughout. Use procedural variations, clear combat effects, action sounds, gameplay music and distinct win and loss cues. Provide a readable HUD, first-use tutorials, pause, settings and [credits](AssetLog.md).
 
-Hook-based object pulling is an optional Could item in the backlog.
-
-## Out of scope this semester
-
-Multiplayer, military-to-monster transition, motorcycle section and levels beyond Kroskow.
+**Outside this semester** — Multiplayer, the military-to-monster transition, motorcycle section and levels beyond Kroskow.

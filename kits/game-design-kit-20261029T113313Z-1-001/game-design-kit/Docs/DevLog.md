@@ -628,3 +628,18 @@ Agent checks: Both saved scene audits reported zero findings. Outside the sandbo
 - Time spent: Approximately 7 hours and 15 minutes across two days, including the technical audit, creative direction, asset planning, sourcing research, licensing investigation, production workflow design and documentation review.
 
 Agent checks: Verified local and remote assignment-04 at 3f88d72 before branching. Checked six style sections, fourteen handbook chapters, 83 inventory groups, unique expanded paths, 33 local links, whitespace and the six-file task scope. Confirmed the existing unstaged URP file retained its original SHA-256. No changes to skills or hooks. Documentation checks only. No Unity tests or gameplay verification claimed.
+
+## 2026-12-23 · Session 41 · HA04 design and backlog alignment
+- Goal: Align the one-page HLD and backlog with Session 40 while preserving the playable HA03 baseline.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “ok I merged the PR into assignment-04. lets move on to task 1.10b. show me the plan before modifying anything.”
+  - “ok I approve the plan for task 1.10b with option A. create the branch and prepare all five documentation files locally. show me the complete diff before committing anything.”
+- What the AI produced: A comparison of earlier design assumptions with the approved direction, a task spec and plan, revised HLD and backlog, and this session draft.
+- Accepted: The developer approved local preparation of Task 1.10b and a separate Status column alongside MoSCoW, reason and effort. The developer reviewed the complete five-file diff and accepted the changes.
+- Changed (and why): Separated working mechanics from production revisions so an existing unlock or checkpoint does not imply finished art. Replaced obsolete open questions with confirmed controls and identified character production as the main HA04 risk.
+- Rejected (and why): No new creative decisions were rejected. The separate column keeps progress visible without splitting the backlog or embedding status in the rationale.
+- How I verified it: I reviewed the diff and everything looks good.
+- Time spent: 15 minutes.
+
+Agent checks: Confirmed PR #10 merged at 00649b8, synchronized assignment-04 and created docs/ha04-design-alignment. Compared the route, controls and boss baseline with the production documents. Checked 33 backlog entries, 18 local links, phase coverage, whitespace and patch integrity. Confirmed the existing URP edit was unchanged and unstaged. Documentation only. No Unity checks, asset production, skill or hook changes.

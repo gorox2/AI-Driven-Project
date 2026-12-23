@@ -49,6 +49,8 @@ Avoid exaggerated anatomy, visible triangular character facets, cartoon outlines
 
 ## Production anchor and prompt blocks
 
+The [concept catalog](../../../../ArtSource/References/README.md) maps the comparison sheets to inventory IDs. Use CON-001 B for the forearm-mounted launcher (EQP-01), CON-016 for the character lineup and CON-017 for Style K. The approved architecture and skyline are CON-020 A and CON-022 E. CON-002 is an earlier rifle study. WPN-03 retains the approved wooden stock.
+
 The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The official anchor will be one developer-selected full-body Token image, clean neutral background, balanced light, A-pose, arms about 45° out. No production anchor has been selected yet.
 
 ### Style block · v1

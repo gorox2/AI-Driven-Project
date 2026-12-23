@@ -1,5 +1,7 @@
 # ArtSource
 
+See the [concept catalog](References/README.md) for private external design studies. Only their metadata belongs here. The following rules cover production sources.
+
 Keep permitted source milestones here, outside Unity. Create folders only as needed. Follow the [production handbook](../kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/AssetProduction.md).
 
 - Use `<Category>/<Asset>/Originals/v01/<original filename>`. Add a new version for each retained source. Never modify, rename, move or delete archived files.

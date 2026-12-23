@@ -674,3 +674,20 @@ Agent checks: Confirmed PR #11 merged at efde469 and created workflow/ha04-asset
 - Time spent: 15 minutes.
 
 Agent checks: Verified the merged base d96aad3. Blender 5.2.2 LTS with Python 3.13.13 passed the final round trip. All 1,156 triangles including the cube were preserved. Inspected six renders and confirmed rejection of five simulated data faults and two unsafe output destinations. Opened the test FBX in Blender and confirmed the Cave of Gold Unity Editor was ready. The fixture stayed outside Unity. No gameplay tests or production asset generation were performed.
+
+## 2026-12-23 · Session 44 · External reference preservation
+- Goal: Recover the concept sheets before launcher modeling and preserve panel decisions across sessions without adding private images to Git.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “i thought you saved all the image references we agreed on”
+  - “ok lets prioritize the reference preservation task before modeling the launcher. show me the plan before modifying anything.”
+  - “B”
+  - “create the branch and proceed with the reference preservation. show me the results and complete diff before committing anything.” (excerpt)
+- What the AI produced: Recovered 14 Codex image studies, one typography mockup and all 12 named ChatGPT Library images. Created an external gallery, Markdown catalog and manifest, a text index in Git, per-file provenance rows, agent instructions, a spec and a plan.
+- Accepted: The developer chose external storage and approved local preservation before modeling. The developer reviewed the complete diff and checked the visual gallery.
+- Changed (and why): Recovered the forearm-mounted launcher, panel B, correcting the initial handheld interpretation. Corrected the CON-002 label after inspecting the rifle comparison. The later wooden-stock M1-style decision remains in force. Used the actual panel labels to distinguish the paired architecture and skyline boards.
+- Rejected (and why): Kept private concept images and account links out of Git under Option B. Preserved full sheets so the alternatives remain visible. No skills or hooks changed.
+- How I verified it: I reviewed the diff and checked the visual gallery. Everything looks good.
+- Time spent: 15 minutes.
+
+Agent checks: Verified the merged base 0c7a412. All 27 archived PNGs matched the source bytes and SHA-256, totaling 75,637,591 bytes. Checked gallery paths, catalog records and asset IDs. Original prompts, precise creation dates and redistribution terms remain unverified. No Unity tests, asset generation or launcher modeling were performed.

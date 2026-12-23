@@ -18,6 +18,46 @@ For HA04, use `assignment-04` as the integration branch. The HA03 baseline is `a
 4. Run `$review-task` locally on the complete task diff. Report findings without fixes. If changes are needed, repeat implementation and review before publishing.
 5. After a passing review, use the publication step of `$review-task`. Show the proposed commit and wait for approval. Push only the approved task branch with permission, then open one PR using the repository template. The developer reviews and merges on GitHub. Synchronize the base before the next task.
 
+## Assets
+
+Before asset work, read [ArtStyle.md](kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/ArtStyle.md) for the approved look, inventory and prompts, [AssetProduction.md](kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/AssetProduction.md) for production and checks, and [AssetLog.md](kits/game-design-kit-20261029T113313Z-1-001/game-design-kit/Docs/AssetLog.md) for sources and credits. Keep the workflow above. Ask one unresolved design question at a time with a recommendation and production trade-off.
+
+### Direction, prompts and budget
+
+- Preserve Smooth Stylized Realism, approved silhouettes, materials and colors. Use the guide's HEX values and per-asset dimensions for code-created visuals, including SVG, textures and shaders. Follow its audio direction for coded sounds. Ask before changing the design. Finish P0 before P1 and P2.
+- Check the inventory ID, filename, dimensions and method (generate, code or pack). Reserve generation for detail that needs it. Before generation, report the total estimate, attempts used and remaining allowance. Plan for 17 images within existing ChatGPT Plus limits. Get approval for additional iterations.
+- Reserve all 10 Meshy attempts for characters. Allow up to 4 for Token and keep 6 for emergencies requiring developer approval. The estimate assumes 10 credits each, 100 total. Verify current rates, free balance and download rights first. Spend no additional money.
+- Write each image, sound or 3D prompt under Prompts in ArtStyle.md before use. Save the prompt ID, target filename, tool and plan, output size, style version and exact reference filenames. Write the subject and technical requirements, then copy the current style and technical blocks verbatim. For the first anchor, name the available approved references and flag the missing anchor. Subsequently attach the selected anchor and subject reference. The developer runs the saved prompt unchanged and selects the result.
+- On feedback, preserve the previous prompt and change one element. In Prompt notes record the tool, old and new IDs, observed problem, change and actual outcome when known. Bump the style version for approved changes to palette, lines, view or mood.
+
+### Rights, storage and production
+
+- Prefer CC0. Allow CC BY with attribution. Use only developer-approved sources, sites, packs and tools. Propose additions on demand with purpose, cost, terms and fallback. Disable training on prompts and uploads where available. Check rights for the actual plan, including edits, publication and redistribution of editable sources. Review the terms with the developer before claiming clearance. Pause affected work if rights or costs are unclear.
+- Commit permitted originals under repository-root `ArtSource/` outside Unity with the corresponding approved task. Keep original filenames in unique version folders. Never edit, rename, move or delete archived files. Work on copies outside the archive and add meaningful milestones as new versioned files. Map each source to stable, type-prefixed Unity filenames.
+- Prefer ordinary Git. Review files above 50 MiB and keep regular files below 100 MB. Before selective LFS, verify quota, projected storage and bandwidth, zero-overage protection and developer approval. If uncertain, propose a smaller compliant alternative.
+- Automate Blender modeling, cleanup, UVs, materials, rig corrections and pose tests where feasible. Check scale, pivots, attachment points, deformation and grips. Export production models as FBX and in-place animations as separate FBX files. Preserve compatible Humanoid skeletons. Try shared clips and Unity constraints for missing motion. If a rig still fails, propose a compatible substitute or simpler pose for approval.
+
+**Developer approvals** — Obtain concept approval before spending 3D credits, model approval before substantial cleanup or rigging, and integrated approval under actual gameplay camera and lighting before accepting the result. Commit and push approvals remain separate.
+
+### Unity import and review
+
+The developer copies selected production files into Unity under their inventory names and applies Inspector settings one folder at a time. When asked, compare imports with the handbook and report file, expected setting and actual value. Never change import settings yourself. Use 1 Unity unit per metre for geometry. Agree on world-sprite PPU only if world sprites are introduced.
+
+| Folder under `Assets/` | Import checks |
+|---|---|
+| `Art/Characters`, `Art/Weapons`, `Art/Equipment`, `Art/Environments` | FBX, metre scale, external shared URP materials, correct normals and pivots, no automatic gameplay colliders. Humanoid for people only. Verify lightmap UVs for baked geometry. |
+| Character animation subfolders | Humanoid, matching avatar, in-place clips, cyclic loops only. Check feet and grips. |
+| `Art/Shared` and model textures | Proposed maximums of 2048 px for key actors and 1024 px for tiles and ordinary props. sRGB color, linear masks, normal map type for normals. Check mipmaps, bilinear filtering and compression at gameplay distance. |
+| `Art/Backgrounds` | Bilinear, alpha where needed, horizontal repeat for tiling layers, clamp cutouts. Check parallax seams. |
+| `Art/UI` | Raster sprites, bilinear, alpha, no mipmaps, panel slicing borders. Start with 100 reference PPU for UI only and uncompressed sharp icons. Check at 1920 × 1080 and below. |
+| `Art/VFX` | Small alpha masks, bilinear, clamp unless tiled. Check overdraw and pooling. |
+| `Audio/SFX` | Mono positional cues, Decompress On Load, PCM for short clean cues or ADPCM after listening tests. |
+| `Audio/Music` and `Audio/Ambience` | Stream long OGG Vorbis assets, preserve stereo beds and check loop seams. |
+
+- Change scenes and prefabs through Unity CLI in the Editor. Save affected prefabs and run `scene save` for scene changes. Show the developer a Game view capture after setup. Compare with the anchor at gameplay distance. Keep gameplay colliders independent of animation.
+- Check affected route and prototype regressions, including aiming while swinging when character rigs change. Verify the shipped route has no visible placeholders or Console errors. Profile against 1080p at 60 FPS on documented mid-range hardware. Report observed results and outstanding checks separately.
+- Add one AssetLog.md row per actual file, including originals, derivatives, code-created work and every new asset under `Assets/Art`, `Assets/Audio` or `Assets/Models`. Record identity, paths, method, tool and version, source, date, terms, attribution and edits. Copy the exact saved prompt, style version and references for generated files. Link scripts for code and source URLs for packs. Mark unknowns `[?]` and ask the developer. Resolve them and reconcile credits with shipped assets before release.
+
 ## Architecture
 
 - Keep the Tests and Placeholders scene available for prototype regression checks.

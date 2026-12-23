@@ -643,3 +643,18 @@ Agent checks: Verified local and remote assignment-04 at 3f88d72 before branchin
 - Time spent: 15 minutes.
 
 Agent checks: Confirmed PR #10 merged at 00649b8, synchronized assignment-04 and created docs/ha04-design-alignment. Compared the route, controls and boss baseline with the production documents. Checked 33 backlog entries, 18 local links, phase coverage, whitespace and patch integrity. Confirmed the existing URP edit was unchanged and unstaged. Documentation only. No Unity checks, asset production, skill or hook changes.
+
+## 2026-12-23 · Session 42 · HA04 asset agent rules
+- Goal: Make the approved asset workflow available to the agent before Phase 2 while keeping the existing review and publication process.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “ok I merged the PR into assignment-04. lets move on to task 1.11. show me the plan before modifying anything.”
+  - “ok I approve the plan for task 1.11 with option A. create the branch and prepare all four files locally. show me the complete diff before committing anything.”
+- What the AI produced: Compared the course asset rules with the repository workflow and production documents. Drafted the Assets section in AGENTS.md, the HA04-03 spec and plan, and this entry.
+- Accepted: The developer approved Option A and local preparation of the four files. The developer reviewed the complete four-file diff and accepted the changes.
+- Changed (and why): Adapted the import examples to the actual 2.5D folders, metre scale and UI settings. Made the generation budget, three creative approvals, source protection, developer-controlled imports and file-by-file logging explicit.
+- Rejected (and why): Deferred dedicated asset skills and automated validation hooks until production experience identifies repetitive work worth automating.
+- How I verified it: I reviewed the diff and everything looks good.
+- Time spent: 10 minutes.
+
+Agent checks: Confirmed PR #11 merged at efde469 and created workflow/ha04-asset-rules from the synchronized assignment-04 branch. Compared the rules with the asset kit and handbook. Verified 11 local links, eight import categories, the complete patch and preservation of earlier instructions and log entries. Confirmed the URP edit remained unchanged and unstaged. No skills, hooks, templates or Unity files were changed by this task. No generation, imports or Unity tests were run.

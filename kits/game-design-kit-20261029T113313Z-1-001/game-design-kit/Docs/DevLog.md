@@ -658,3 +658,19 @@ Agent checks: Confirmed PR #10 merged at 00649b8, synchronized assignment-04 and
 - Time spent: 10 minutes.
 
 Agent checks: Confirmed PR #11 merged at efde469 and created workflow/ha04-asset-rules from the synchronized assignment-04 branch. Compared the rules with the asset kit and handbook. Verified 11 local links, eight import categories, the complete patch and preservation of earlier instructions and log entries. Confirmed the URP edit remained unchanged and unstaged. No skills, hooks, templates or Unity files were changed by this task. No generation, imports or Unity tests were run.
+
+## 2026-12-23 · Session 43 · Phase 2 setup and Blender validation
+- Goal: Validate the static equipment workflow before building the grappling launcher or spending character credits.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “ok lets go with A, validate Blender and build the launcher first. show me the plan for task 2.1 before modifying anything.”
+  - “i have blender installed on my external driver”
+  - “ok I approve the revised plan for task 2.1 using my existing Blender 5.2 installation. create the branch and proceed with the validation. show me the results and complete diff before committing anything.”
+- What the AI produced: A setup spec and plan, archive instructions, reusable Blender helpers and a validation script. The disposable fixture, FBX, six technical views and comparison report stayed outside the repository.
+- Accepted: The developer approved launcher-first sequencing and local validation using the existing Blender installation. The developer reviewed the complete diff and inspected the disposable test model in Blender.
+- Changed (and why): A beveled cutter failed topology checks and a bare cutter left an empty material slot. Simplified the cutter, assigned the housing material and beveled the result. Rotated the attachment marker to exercise orientation checks.
+- Rejected (and why): Skipped a second Blender installation because the external drive already provided a working version. No skill or hook changes were needed.
+- How I verified it: I reviewed the diff and checked the test model in Blender. Everything looks good.
+- Time spent: 15 minutes.
+
+Agent checks: Verified the merged base d96aad3. Blender 5.2.2 LTS with Python 3.13.13 passed the final round trip. All 1,156 triangles including the cube were preserved. Inspected six renders and confirmed rejection of five simulated data faults and two unsafe output destinations. Opened the test FBX in Blender and confirmed the Cave of Gold Unity Editor was ready. The fixture stayed outside Unity. No gameplay tests or production asset generation were performed.

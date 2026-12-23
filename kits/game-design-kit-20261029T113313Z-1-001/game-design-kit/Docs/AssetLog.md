@@ -11,6 +11,42 @@ No HA04 production files have been acquired or integrated in this task. The tabl
 
 Use the exact path, actual tool and plan, full saved prompt with style version and reference for generated work, or source URL for a pack. Include the actual terms, required credit, source-to-export mapping, modifications and real date. For code, link the generating script or implementation and record the authoring tool. Preserve tool originals in `ArtSource/`. Record unknown fields as `[?]` and resolve them before shipping. Do not invent historical prompts or dates.
 
+## External concept studies
+
+[Decisions, archive-relative filenames and SHA-256](../../../../ArtSource/References/README.md) are keyed by CON ID. The archive date is 2026-12-23. The 27 files are private design references, separate from production assets. No pixels were changed. The Library delivered underscores for colons in three filenames. Original titles are recorded below.
+
+Historical prompts, style versions, exact generation dates, model versions and redistribution permissions are [?]. The source labels describe recovery, not license clearance. Verify missing evidence before production reuse. Only the approved panel and written overrides apply.
+
+| ID | Source | Delivered name or Library title | Recovery |
+|---|---|---|---|
+| CON-001 | Codex image study | `exec-445789e1-a6f3-4685-a198-65d4ce23db8a.png` | Archived |
+| CON-002 | Codex image study | `exec-dec2124b-9bad-4968-9128-963fb2aba058.png` | Archived |
+| CON-003 | Codex image study | `exec-2b41cf5a-75d4-48b9-b4c9-9bdf670fd8a3.png` | Archived |
+| CON-004 | Codex image study | `exec-5affd86a-e385-4396-b356-d19c2ae9e367.png` | Archived |
+| CON-005 | Codex image study | `exec-ea6ac910-df95-47dd-8db9-f1724c01fbec.png` | Archived |
+| CON-006 | Codex image study | `exec-1272a81b-4782-4a1a-b92b-30b341da4002.png` | Archived |
+| CON-007 | Codex image study | `exec-00ca0503-f5d8-481c-9646-86ed7a2fbaa6.png` | Archived |
+| CON-008 | Codex image study | `exec-bfa14d3a-cf86-4b9e-a239-2358dbfa79d6.png` | Archived |
+| CON-009 | Codex image study | `exec-8c35013a-84ce-4c16-aa3b-8b90f6a332fc.png` | Archived |
+| CON-010 | Codex image study | `exec-938a06a5-6cb3-4912-8ea9-a26bad22969a.png` | Archived |
+| CON-011 | Codex image study | `exec-56a0ffff-3bc4-424d-a19a-0067e934b53d.png` | Archived |
+| CON-012 | Codex image study | `exec-b9c5ea0f-2796-4cc6-ac4e-ee6ba991f02f.png` | Archived |
+| CON-013 | Codex image study | `exec-d3ec5ea6-039c-4dfd-8207-5cbe8b532764.png` | Archived |
+| CON-014 | Codex image study | `exec-e821ac2c-b9d9-4e14-aa02-ff39497a8194.png` | Archived |
+| CON-015 | Codex typography mockup | `type-comparison.png` | Archived |
+| CON-016 | ChatGPT Library / handoff 1 | `Four-soldier lineup with silver-haired Token.png` | Archived |
+| CON-017 | ChatGPT Library / handoff 2 | `Rainy Rooftop Standoff in the Mist.png` | Archived |
+| CON-018 | ChatGPT Library / handoff 3 | `Five-color infantry uniform comparison.png` | Archived |
+| CON-019 | ChatGPT Library / handoff 4 | `Cave of Gold Patch Design Board.png` | Archived |
+| CON-020 | ChatGPT Library / handoff 5 | `Cave of Gold: Three Architectural Worlds.png` | Archived |
+| CON-021 | ChatGPT Library / handoff 6 | `Cave of Gold: Three urban worlds.png` | Archived |
+| CON-022 | ChatGPT Library / handoff 7 | `Kroskow skyline landmark variations.png` | Archived |
+| CON-023 | ChatGPT Library / handoff 8 | `Kroskow Skyline Landmark Comparison.png` | Archived |
+| CON-024 | ChatGPT Library / handoff 9 | `Kroskow in Late Autumn and Winter.png` | Archived |
+| CON-025 | ChatGPT Library / handoff 10 | `Kroskow fog study: clear to dense.png` | Archived |
+| CON-026 | ChatGPT Library / handoff 11 | `Four cinematic treatments over misty rooftops.png` | Archived |
+| CON-027 | ChatGPT Library / handoff 12 | `Cinematic versus minimalist rooftop HUDs.png` | Archived |
+
 ## Planned source register
 
 These are choices and candidates, separate from acquisition records. IDs match [ArtStyle](ArtStyle.md#whole-game-asset-inventory). Review the exact file, author, rights, free allowance and training controls before use. Record license evidence with the source. New tools can be proposed on demand under [Chapter 2](AssetProduction.md#2-tools-and-additions-on-demand).

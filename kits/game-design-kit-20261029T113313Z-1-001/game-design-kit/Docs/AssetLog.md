@@ -8,6 +8,7 @@ EQP-01 v01 is retained outside Unity and imported for isolated preview. Token fi
 
 | File | Made with | Prompt or source | Licence and credit | Your changes | Date |
 |---|---|---|---|---|---|
+| [ArtSource/Characters/Token/Originals/v02/Full-Body Studio Portrait, Corrected Hands-2.png](../../../../ArtSource/Characters/Token/Originals/v02/Full-Body%20Studio%20Portrait%2C%20Corrected%20Hands-2.png) | ChatGPT Images, Plus, generated, model version [?] | REF-01 · `Token_Anchor_v02.png` · Style K v1 · [Submitted prompt and references](#ref-01-submission) | [OpenAI terms](https://openai.com/policies/terms-of-use/) · Developer-generated with ChatGPT. Output ownership subject to applicable law. Retain only the selected PNG in the course repository. | Approved original, unchanged, 1024 × 1536 PNG. Outside Unity. | 2026-12-24 |
 | [ArtSource/Equipment/Grapple/Originals/v01/Launcher-Finish.blend](../../../../ArtSource/Equipment/Grapple/Originals/v01/Launcher-Finish.blend) | Codex GPT-6, Blender 5.2.2 LTS, Python | [Generator](../../../../Tools/Blender/generate_launcher.py), [finish](../../../../Tools/Blender/launcher_finish.py), [helpers](../../../../Tools/Blender/blender_common.py). Style v1, CON-001 B visual study only | Original project assets created with AI assistance. No separate licence for third-party redistribution is granted. No third-party mesh, image or texture embedded. | Untouched approved source with temporary arm, lighting and procedural materials | 2026-12-24 |
 | [ArtSource/Equipment/Grapple/Exports/v01/SM_Launcher.fbx](../../../../ArtSource/Equipment/Grapple/Exports/v01/SM_Launcher.fbx) | Codex GPT-6, Blender 5.2.2 LTS, Python | EQP-01 v01 source above, [exporter](../../../../Tools/Blender/validate_launcher.py) | Original project derivative, same terms as source | Housing rooted at Mount, 6,012 triangles, three markers, seated rope, basic materials. Excludes hook and fixtures | 2026-12-24 |
 | [ArtSource/Equipment/Grapple/Exports/v01/SM_Hook.fbx](../../../../ArtSource/Equipment/Grapple/Exports/v01/SM_Hook.fbx) | Codex GPT-6, Blender 5.2.2 LTS, Python | EQP-01 v01 source above, [exporter](../../../../Tools/Blender/validate_launcher.py) | Original project derivative, same terms as source | Separate fixed double claw, 992 triangles, RopeAttachment at pivot, basic materials | 2026-12-24 |
@@ -22,6 +23,24 @@ EQP-01 v01 is retained outside Unity and imported for isolated preview. Token fi
 | Assets/Art/Equipment/Grapple/M_Grapple.mat | Codex via Unity Editor 6000.3.28f1 | URP Lit, EQP-01 v01 maps | Original project material, same source terms | Shared opaque metallic workflow, white tint, normal strength and smoothness multiplier 1 | 2026-12-24 |
 
 Use the exact path, actual tool and plan, full saved prompt with style version and reference for generated work, or source URL for a pack. Include the actual terms, required credit, source-to-export mapping, modifications and real date. For code, link the generating script or implementation and record the authoring tool. Preserve tool originals in `ArtSource/`. Record unknown fields as `[?]` and resolve them before shipping. Do not invent historical prompts or dates.
+
+## REF-01 submission
+
+The developer reported one submission using lines 79–88 of the saved REF-01-v01 brief. Two results, no correction prompt. The selected file matches the download by SHA-256 `0bbc6ba88679b1362102ef6181daa6e92d08476c1e9d8cff92d21f85244b90ca`. The inventory alias preserves the output suffix. No renamed copy was created.
+
+The developer generated both references in ChatGPT and attached CON-016 `Four-soldier lineup with silver-haired Token.png` and CON-017 `Rainy Rooftop Standoff in the Mist.png`. The developer confirmed that “Improve the model for everyone” was off during REF-01 generation. Both studies remain private. The following is the submitted Style K v1 text with surrounding blank lines removed.
+
+```text
+Dress him in an open dark brown leather jacket with worn shoulder patches and sleeves pushed up to the elbows, a slightly open beige shirt, charcoal cargo trousers with reinforced knees, a utility belt with compact pouches and dark boots. Put a single leather wristwatch on his anatomical right wrist, on the viewer’s left. Leave his left forearm completely clear. Both hands are empty. Omit all weapons, holsters, shoulder straps, launcher, rope, hook, scarf and gloves.
+
+Show a single straight-on front view with minimal perspective. Token stands upright facing the camera, shoulders and hips square, feet slightly apart and weight even. In a relaxed symmetrical A-pose, extend both arms about 45 degrees away from his sides, elbows nearly straight. Show open relaxed hands with five naturally separated fingers on each hand and clear space between hands and hips. Center him with a small margin beyond his hair, fingertips and boot soles.
+
+Use a plain neutral gray studio background, balanced soft lighting and dry materials. Keep the face and clothing colors clear. No scenery, rain, other figures, labels or extra views. The front view and studio lighting take priority for this reference. The side-on setting and blue hour below describe the game’s visual style only.
+
+Smooth Stylized Realism with natural proportions, clear silhouettes, smooth organic forms, restrained bevels and minimal wear, without cartoon outlines. Compose for a side-on adventure in dry late-autumn blue hour, cool shadows and warm highlights, with deep navy #172536, slate #496780, mist #91A8B8, brass #D2A354, ivory #EFE6D2 and crimson #A32E38. Keep the mood suspenseful, melancholic and cinematic.
+
+Follow the specified framing, output size, background and separation requirements. Keep the subject readable at gameplay scale, with no lettering, watermark, interface or unintended objects. Match the supplied approved reference where applicable.
+```
 
 ## External concept studies
 
@@ -65,7 +84,7 @@ These are choices and candidates, separate from acquisition records. IDs match [
 
 | Inventory | Source and role | Status and licensing check |
 |---|---|---|
-| REF-01/02, BG-01/03, UI-04 | [ChatGPT Images](https://openai.com/policies/terms-of-use/) on existing Plus | Planned. Developer reports lecturer permission. Keep approved reference provenance, plan, prompts, style version and untouched outputs. |
+| REF-02, BG-01/03, UI-04 | [ChatGPT Images](https://openai.com/policies/terms-of-use/) on existing Plus | Planned. Developer reports lecturer permission. Keep approved reference provenance, plan, prompts, style version and untouched outputs. |
 | CHR-01 | [Meshy 6 Lite Free](https://www.meshy.ai/terms-of-use) | Planned mesh only. Verify CC BY 4.0 attribution to Meshy, training opt-out and free download before generation. |
 | CHR-03/05 | [WW2 German Wehrmacht Soldier — Tactical_Beard](https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff) | Selected, CC BY 4.0. Unrigged. Credit source for ordinary, shield and Warden derivatives. Test skinning and replace historical markings. |
 | WPN-01 | [Low-Poly Python Revolver — notcplkerry](https://sketchfab.com/3d-models/low-poly-python-revolver-80be25747ad244e198b889a40e55cec7) | Selected, CC BY 4.0. Planned brushed gunmetal and dark walnut. |

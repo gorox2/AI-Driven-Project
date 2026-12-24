@@ -733,3 +733,19 @@ Agent checks: Blender 5.2.2 LTS exited 0. Equipment dropped from 18,106 to 7,004
 Bake checks: Source and reimported UV layouts matched with zero positive-area overlaps and 53.37% coverage. Six synthetic overlap cases passed. Cycles bake exited 0. Confirmed PNG sizes, metallic and smoothness channels, normal lengths and hashes. The baked preview restores stitching and metal variation in Blender. Unity transfer and gameplay checks remain pending.
 
 Unity checks: All five imported files matched their sources. The URP preview showed stitching, leather, metal variation and the separate hook. All 41 renderers used M_Grapple. The assembled model measured 290 mm, with a 200 × 65 × 40 mm housing, unit scale and aligned sockets facing Unity −X. A 100 mm move and return left the launcher stationary and reseated the hook with zero measured offset. No colliders. Unity recompiled and passed 3/3 Edit Mode tests. No Play Mode tests registered. Console clear. Token fit and live launch/retrieval remain for integration.
+
+## 2026-12-24 · Session 47 · Token production anchor
+- Goal: Select and preserve the official REF-01 production anchor.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “Approved. Proceed with HA04-07 on art/ha04-token-anchor using the equipment-free approach. Prepare the spec and task plan for my review, then save the exact prompt in ArtStyle.md once approved.”
+  - “Approved.”
+  - “Approved. Use Image #1 as the official REF-01 production anchor. Preserve the original, update ArtStyle.md, AssetLog.md and DevLog.md, and proceed with the HA04-07 review.”
+- AI output: Inspected CON-016 and CON-017, checked their archive hashes, drafted the spec and plan and saved [REF-01-v01](ArtStyle.md#ref-01-v01--token-production-anchor).
+- Accepted: The developer approved the equipment-free approach, spec and plan. The developer selected Image #1, the corrected-hands PNG, from two outputs of a single submission.
+- Changed (and why): Omitted weapons, launcher and holster from the anchor to reduce the risk of fused geometry. Kept the right wristwatch and cleared the left forearm for fitting.
+- Rejected (and why): The other output had overlapping fingers. No skill or hook changes.
+- Generation record: The developer sent lines 79–88 only, omitting the first two paragraphs. No correction instruction. The developer confirmed they generated CON-016 and CON-017 in ChatGPT, attached both and had “Improve the model for everyone” off during anchor generation. See [AssetLog](AssetLog.md#ref-01-submission) for the actual text. Two of 17 planned images used.
+- Agent checks: Both PNGs measured 1024 × 1536. The retained original matched the download by SHA-256. The watch is on Token’s right and the left forearm is clear. Review hand scale in 3D. Unity recompiled without diagnostics. The collector and TestResults.xml confirmed 3/3 Edit Mode tests passed. No Play Mode tests registered. Console clear. CLI status continued to report running after the results were saved.
+- How I verified it: inspected the generated reference of Token and approved to continue with it.
+- Time spent: 5-10 mins.

@@ -691,3 +691,45 @@ Agent checks: Verified the merged base d96aad3. Blender 5.2.2 LTS with Python 3.
 - Time spent: 15 minutes.
 
 Agent checks: Verified the merged base 0c7a412. All 27 archived PNGs matched the source bytes and SHA-256, totaling 75,637,591 bytes. Checked gallery paths, catalog records and asset IDs. Original prompts, precise creation dates and redistribution terms remain unverified. No Unity tests, asset generation or launcher modeling were performed.
+
+## 2026-12-23 · Session 45 · Grappling launcher blockout and detailed geometry (draft)
+- Goal: Review the size and silhouette of EQP-01 before detailing or generating Token.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “Inspect the actual archived reference before planning.”
+  - “A, let's go with the left forearm. Keep the wristwatch on his right wrist.”
+  - “B, let's go with the balanced proportions. We can adjust them once we have Token's actual model.”
+  - “B with A as fallback”
+  - “Yes, I approve the proportions and silhouette. Let's proceed with the detailed modeling pass and make the leather backing less bulky as you suggested.”
+- What the AI produced: Audited the archive, assignment and project, recorded the spec and plan, scripted a Blender blockout, then added layered panels, recessed vents, slotted screws, buckles, twisted rope strands and a reinforced double claw. Rendered eight detailed review views outside Git.
+- Accepted: The developer approved the CON-001 B blockout proportions and silhouette. Detailed geometry review pending.
+- Changed (and why): Selected a provisional 25 mm setback for clearance. Replaced a flat backing with a tapered underside to fit the arm and reduced its side bulk.
+- Rejected (and why): Kept simplified detailing as a fallback to preserve panel B. Reduced the backing's vertical extent from 21.0 to 11.4 mm at the developer's request. No skill or hook edits.
+- How I verified it: checked the outcome in blender and approved it to proceed with cleanup.
+- Time spent: 5-10 mins.
+
+Agent checks: Fast-forwarded assignment-04 to 5aa7c6f. Blender 5.2.2 LTS passed topology and dimension checks, 100 mm hook travel and return, and file reopening. Measured 290 mm overall and 6.03 mm vertical clearance above the neutral hand proxy. First sampled surface contact with the lower claw at 32° wrist extension. No contact at −10°, 0° or 15°. The detailed study has 18,106 equipment triangles before cleanup. Blender could not write the system thumbnail. Actual rig fit, production exports and Unity tests pending.
+
+## 2026-12-24 · Session 46 · Launcher cleanup, material review and FBX export (draft)
+- Goal: Optimize the approved launcher, review its surfaces and validate separate EQP-01 exports.
+- Model: Codex (GPT-6).
+- Key prompts:
+  - “I inspected the model in Blender. Looks good, I approve the detailed geometry. Let's proceed with the cleanup and material pass. and open it for preview”
+  - “I inspected it in Blender. Looks good, I approve the material finish. Let's proceed with the FBX export and validation stage.”
+  - “A, let's go with baking the approved procedural materials into texture maps for Unity. Proceed with the UV overlap checks and texture baking.”
+  - “Proceed with the launcher Unity import. Verify the baked appearance, materials, scale, orientation and separate hook functionality.”
+  - “Yes, apply them for this import only”
+- What the AI produced: Reduced subdivisions, cleaned and unwrapped the meshes, adjusted normals and scripted gunmetal, worn edges, steel, stitched leather and rope samples. Generated ten review renders outside Git. Preserved the approved source, scripted separate FBX exports and reimport checks, and registered all three files.
+  - Added a combined UV overlap check and baked three shared 1024² maps for the launcher and hook. Checked the saved textures on clean FBX imports and logged each PNG.
+  - Imported the two FBXs and three maps with one-time permission, created M_Grapple and tested both models together in a disposable Unity preview. No scene edits.
+- Accepted: The developer inspected and approved the detailed geometry from Session 45 and the Blender material finish, then chose baking for Unity. Integrated player review pending.
+- Changed (and why): Triangulated before UV projection to fix collapsed bevel UVs. Reduced patina contrast after the first render looked mottled. Centered the exports at the forearm mount and rope attachment for independent positioning.
+- Rejected (and why): Discarded UV trials with collapsed triangles. No changes to skills or hooks.
+- How I verified it: inspected the final outcome in blender and approved for export. then checked the exported file in unity.
+- Time spent: 10 mins.
+
+Agent checks: Blender 5.2.2 LTS exited 0. Equipment dropped from 18,106 to 7,004 triangles. Checked topology, UV area and range, checker and wireframe views, dimensions, hook travel and wrist sweep. First contact remains at 32° on the proxy. Separate clean imports preserved 6,012 launcher and 992 hook triangles, hierarchy, sockets and material slots. Maximum pivot drift was below 0.000014 mm and per-axis size change below 0.000012%. Rotation drift was zero at reported precision. Reassembled at 290 mm and tested 100 mm travel and return. Verified retained copies by SHA-256. The FBX preview uses basic material values. Procedural surface transfer, actual rig fit, Unity import and Unity tests remain pending.
+
+Bake checks: Source and reimported UV layouts matched with zero positive-area overlaps and 53.37% coverage. Six synthetic overlap cases passed. Cycles bake exited 0. Confirmed PNG sizes, metallic and smoothness channels, normal lengths and hashes. The baked preview restores stitching and metal variation in Blender. Unity transfer and gameplay checks remain pending.
+
+Unity checks: All five imported files matched their sources. The URP preview showed stitching, leather, metal variation and the separate hook. All 41 renderers used M_Grapple. The assembled model measured 290 mm, with a 200 × 65 × 40 mm housing, unit scale and aligned sockets facing Unity −X. A 100 mm move and return left the launcher stationary and reseated the hook with zero measured offset. No colliders. Unity recompiled and passed 3/3 Edit Mode tests. No Play Mode tests registered. Console clear. Token fit and live launch/retrieval remain for integration.

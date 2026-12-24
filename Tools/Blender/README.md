@@ -1,5 +1,67 @@
 # Static equipment pipeline check
 
+## HA04-06 launcher material review
+
+Run from the repository root with the same Blender installation as the fixture below.
+
+```powershell
+$blender = if ($env:BLENDER_EXE) { $env:BLENDER_EXE } else { (Get-Command blender -ErrorAction Stop).Source }
+$out = Join-Path ([IO.Path]::GetTempPath()) ("launcher-" + [guid]::NewGuid())
+& $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python Tools/Blender/generate_launcher.py -- $out
+if ($LASTEXITCODE -ne 0) { throw "Launcher review failed. Inspect $out" }
+Get-Content (Join-Path $out report.json) -Raw
+```
+
+Expect Launcher-Finish.blend, ten PNGs and report.json. Compare the detail, profile, reverse, front and three-quarter views with CON-001 B. The distance crop uses 108 px/m. Use housing_mm for the assembled shell dimensions. The 100 mm travel check moves the rigid head only.
+
+Open the new file in Material Preview. The [finish helper](launcher_finish.py) mixes Style K swatches and adds procedural patina, grain and stitching for Blender review. These nodes require baking or reproduction in shared URP materials before Unity acceptance. Keep the proxy, lights and review outputs outside production exports.
+
+The cleanup pass triangulates before UV projection to avoid collapsed bevel UVs, smooths normals and checks UV triangle area and range. Inspect checker.png for stretching and wireframe.png for silhouette density. The cleanup count excludes the proxy. Summed UV area alone does not prove that islands are disjoint.
+
+Inspect wrist-15 and wrist-40 alongside the poses in the report. The rigid hand rotates about the wrist at −10° and from 0° to 40° in 1° steps. Each pose lists equipment surfaces intersecting the hand. Contacts are reported for review even if geometry checks pass. Neutral gap compares vertical bounds. Retest the real SMG grip and animation on Token before accepting fit.
+
+## HA04-06 FBX export and validation
+
+Use the approved [v01 source](../../ArtSource/Equipment/Grapple/Originals/v01/Launcher-Finish.blend) and the Blender executable above. The validator pins the source checksum. Generating a fresh review file does not replace this milestone.
+
+```powershell
+$out = Join-Path ([IO.Path]::GetTempPath()) ("grapple-fbx-" + [guid]::NewGuid())
+& $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python Tools/Blender/validate_launcher.py -- $out
+if ($LASTEXITCODE -ne 0) { throw "Export failed. Inspect $out" }
+Get-Content (Join-Path $out report.json) -Raw
+```
+
+The validator appends only named equipment parts into disposable scenes. It groups loose parts under Housing, centers each export on its functional pivot, and supplies simple material values. It checks each file in a new scene against the prepared hierarchy, including the fixture tolerances below, UV corner counts, noncollapsed UV triangles and face counts per material. Inspect reimport.png for the docked result. The 100 mm motion check verifies that the hook parts follow the head and the launcher stays still.
+
+Retained [v01 exports](../../ArtSource/Equipment/Grapple/Exports/v01/) use metres, -Z forward, Y up. In Blender, Mount is at the Housing origin. RopeExit is (100, 0, 30) mm and HookDock is (137, 0, 30) mm relative to Mount. The Hook pivot coincides with RopeAttachment. Marker local +Z points along Blender +X. Match the two socket positions and align the model axes when seating the hook. Hide SeatedLine_0 to SeatedLine_2 during deployment when EQP-02 takes over.
+
+For later developer import, use Assets/Art/Equipment/Grapple/ with external shared URP materials, imported normals, metre scale and no automatic colliders or animation. Verify actual pivots and scale in Unity. The source keeps the procedural finish. The FBXs contain material slots and basic values only. Check stitching, leather grain and patina against the approved file after baking or recreating them.
+
+## HA04-06 shared texture bake
+
+Use the pinned original and both retained FBXs above. Run with the same Blender executable from the repository root.
+
+```powershell
+$out = Join-Path ([IO.Path]::GetTempPath()) ("grapple-bake-" + [guid]::NewGuid())
+& $blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python Tools/Blender/bake_launcher.py -- $out
+if ($LASTEXITCODE -ne 0) { throw "Bake failed. Inspect $out" }
+Get-Content (Join-Path $out report.json) -Raw
+```
+
+The script checks the combined UV triangles on the source and both imports. Shared edges are allowed. A mismatch, collapsed triangle, overlap or out-of-range UV stops the bake. Cycles samples the original objects separately on a common 2048² canvas to preserve object-space grain and generated stitching. The script averages covered samples to 1024², renormalizes tangent normals and extends colors by up to eight pixels into unused space. Inspect baked.png against the approved source before retaining new versions.
+
+For later developer import, place all three [maps](../../ArtSource/Equipment/Grapple/Textures/v01/) alongside both models. Use mipmaps, bilinear filtering and 1024 max size. Assign one shared opaque URP Lit material to every equipment slot on both models. Use the original UVs, unit tiling, zero offset and imported normals with MikkTSpace tangents.
+
+| Map | Import | URP Lit assignment |
+|---|---|---|
+| T_Grapple_BaseColor | Default, sRGB on | Base Map, white tint |
+| T_Grapple_Normal | Normal map, +Y, no green flip | Normal Map, strength 1 |
+| T_Grapple_Mask | Default, sRGB off, preserve input alpha, Alpha Is Transparency off | Metallic workflow, Metallic Map, smoothness from metallic alpha, multiplier 1 |
+
+Green and blue in the mask are unused. Keep the mask out of the occlusion slot. Inspect seams, stitching, mipmaps, compression and specular response in the actual Unity camera before accepting integration.
+
+## Task 2.1 fixture
+
 Run from the repository root in PowerShell with the existing Blender 5.2 installation connected. Set `BLENDER_EXE` in the current shell to the full executable path if Blender is absent from PATH. The scripts use Blender's bundled Python and no third-party dependencies.
 
 ```powershell

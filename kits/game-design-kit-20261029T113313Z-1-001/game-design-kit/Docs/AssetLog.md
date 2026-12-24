@@ -4,10 +4,22 @@
 
 ## Production register
 
-No HA04 production files have been acquired or integrated in this task. The table is intentionally empty. Add one row when each file is added, including original sources, imports, code-created assets, derivatives and hand work. Reconcile all game assets, including pre-existing files used in the shipped presentation, before submission. An undisclosed AI or third-party asset violates the course rules.
+EQP-01 v01 is retained outside Unity and imported for isolated preview. Token fitting and gameplay integration remain pending. Unity paths start at AI_Driven_CaveOfGold/. Reconcile shipped files before submission.
 
 | File | Made with | Prompt or source | Licence and credit | Your changes | Date |
 |---|---|---|---|---|---|
+| [ArtSource/Equipment/Grapple/Originals/v01/Launcher-Finish.blend](../../../../ArtSource/Equipment/Grapple/Originals/v01/Launcher-Finish.blend) | Codex GPT-6, Blender 5.2.2 LTS, Python | [Generator](../../../../Tools/Blender/generate_launcher.py), [finish](../../../../Tools/Blender/launcher_finish.py), [helpers](../../../../Tools/Blender/blender_common.py). Style v1, CON-001 B visual study only | Original project assets created with AI assistance. No separate licence for third-party redistribution is granted. No third-party mesh, image or texture embedded. | Untouched approved source with temporary arm, lighting and procedural materials | 2026-12-24 |
+| [ArtSource/Equipment/Grapple/Exports/v01/SM_Launcher.fbx](../../../../ArtSource/Equipment/Grapple/Exports/v01/SM_Launcher.fbx) | Codex GPT-6, Blender 5.2.2 LTS, Python | EQP-01 v01 source above, [exporter](../../../../Tools/Blender/validate_launcher.py) | Original project derivative, same terms as source | Housing rooted at Mount, 6,012 triangles, three markers, seated rope, basic materials. Excludes hook and fixtures | 2026-12-24 |
+| [ArtSource/Equipment/Grapple/Exports/v01/SM_Hook.fbx](../../../../ArtSource/Equipment/Grapple/Exports/v01/SM_Hook.fbx) | Codex GPT-6, Blender 5.2.2 LTS, Python | EQP-01 v01 source above, [exporter](../../../../Tools/Blender/validate_launcher.py) | Original project derivative, same terms as source | Separate fixed double claw, 992 triangles, RopeAttachment at pivot, basic materials | 2026-12-24 |
+| [ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_BaseColor.png](../../../../ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_BaseColor.png) | Codex GPT-6, Blender 5.2.2 LTS Cycles | Launcher-Finish.blend v01, [bake script](../../../../Tools/Blender/bake_launcher.py) | Original project derivative, same terms as source | Unlit base color including stitching and patina, shared 1024² sRGB atlas | 2026-12-24 |
+| [ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Normal.png](../../../../ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Normal.png) | Codex GPT-6, Blender 5.2.2 LTS Cycles | Launcher-Finish.blend v01, [bake script](../../../../Tools/Blender/bake_launcher.py) | Original project derivative, same terms as source | Tangent-space bump detail, +Y, normalized after downsampling to 1024² | 2026-12-24 |
+| [ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Mask.png](../../../../ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Mask.png) | Codex GPT-6, Blender 5.2.2 LTS Cycles | Launcher-Finish.blend v01, [bake script](../../../../Tools/Blender/bake_launcher.py) | Original project derivative, same terms as source | Linear RGBA 1024², metallic in red, smoothness from inverted roughness in alpha | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/SM_Launcher.fbx | Unity 6000.3.28f1 via Codex | ArtSource/Equipment/Grapple/Exports/v01/SM_Launcher.fbx | Same as EQP-01 source | Metre scale, M_Grapple on 35 renderers | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/SM_Hook.fbx | Unity 6000.3.28f1 via Codex | ArtSource/Equipment/Grapple/Exports/v01/SM_Hook.fbx | Same as EQP-01 source | Independent pivot, M_Grapple on 6 renderers | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/T_Grapple_BaseColor.png | Unity 6000.3.28f1 via Codex | ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_BaseColor.png | Same as EQP-01 source | 1024 sRGB base color | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/T_Grapple_Normal.png | Unity 6000.3.28f1 via Codex | ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Normal.png | Same as EQP-01 source | 1024 tangent normals, +Y | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/T_Grapple_Mask.png | Unity 6000.3.28f1 via Codex | ArtSource/Equipment/Grapple/Textures/v01/T_Grapple_Mask.png | Same as EQP-01 source | 1024 linear, metallic R and smoothness A | 2026-12-24 |
+| Assets/Art/Equipment/Grapple/M_Grapple.mat | Codex via Unity Editor 6000.3.28f1 | URP Lit, EQP-01 v01 maps | Original project material, same source terms | Shared opaque metallic workflow, white tint, normal strength and smoothness multiplier 1 | 2026-12-24 |
 
 Use the exact path, actual tool and plan, full saved prompt with style version and reference for generated work, or source URL for a pack. Include the actual terms, required credit, source-to-export mapping, modifications and real date. For code, link the generating script or implementation and record the authoring tool. Preserve tool originals in `ArtSource/`. Record unknown fields as `[?]` and resolve them before shipping. Do not invent historical prompts or dates.
 
@@ -59,7 +71,7 @@ These are choices and candidates, separate from acquisition records. IDs match [
 | WPN-01 | [Low-Poly Python Revolver — notcplkerry](https://sketchfab.com/3d-models/low-poly-python-revolver-80be25747ad244e198b889a40e55cec7) | Selected, CC BY 4.0. Planned brushed gunmetal and dark walnut. |
 | WPN-02 | [Mp5 — Long Nguyễn](https://sketchfab.com/3d-models/mp5-fa9b8914fda34acb9a54fa64e99d5608) | Selected, CC BY 4.0. Planned subtle faction markings. |
 | WPN-03 | [Low Poly Firearms Pack — Syntaxes of Play](https://synofplay.itch.io/low-poly-firearms-pack-10-game-ready-weapons-cc0) | Selected M1-style rifle only, CC0. Check exact FBX and textures. |
-| WPN-04/05, EQP-01–03 | Original scripted Blender and Unity work | Planned. Register scripts, source versions and each actual export. Record any third-party input separately. |
+| WPN-04/05, EQP-01–03 | Original scripted Blender and Unity work | EQP-01 v01 source and exports registered above. Remaining work planned. Record any third-party input separately. |
 | WPN-04 | [Low-Poly M134 Minigun — TastyTony](https://sketchfab.com/3d-models/low-poly-m134-minigun-eed0c95de51b4895a48c5729582732cc) | Fallback only, CC BY 4.0 if used. |
 | AN-01 and adapted clips | [Quaternius Universal Animation Library](https://quaternius.itch.io/universal-animation-library) | Standard edition selected, CC0. Verify included clips and record each used file. |
 | MAT-01–03, ENV-14/15 | [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) | CC0 libraries selected. Individual materials pending. Record each asset page and maps used. |
@@ -72,7 +84,7 @@ These are choices and candidates, separate from acquisition records. IDs match [
 
 ## Credits the game must show
 
-No acquired HA04 files in this register yet. Build credits from actual use. Do not credit unused alternatives as shipped assets.
+No third-party pack assets acquired for EQP-01. Build credits from actual use. Do not credit unused alternatives as shipped assets.
 
 - For each [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) item include title, creator, source link, license link, supplied notices and the actual changes. Carry credit forward to derivatives. Include Meshy when its Free output is used.
 - For fonts retain the full [Cormorant Garamond notice](https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/OFL.txt) and [Source Sans 3 notice](https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt). List families, authors and license in the credits.

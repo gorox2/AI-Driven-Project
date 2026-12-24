@@ -88,6 +88,27 @@ Smooth Stylized Realism with natural proportions, clear silhouettes, smooth orga
 Follow the specified framing, output size, background and separation requirements. Keep the subject readable at gameplay scale, with no lettering, watermark, interface or unintended objects. Match the supplied approved reference where applicable.
 ```
 
+#### CHR-01-v01 · Token base mesh · Attempt 1
+
+Developer generated attempt 1 and downloaded the original GLB. After Blender inspection, the developer approved attempt 1 as the production base mesh. Cleanup and retopology are separate work. Meshy web Free · [Image to 3D](https://help.meshy.ai/en/articles/9996860-how-to-use-meshy-image-to-3d) · Style K v1.
+
+- Single front image, REF-01 v02 only, `ArtSource/Characters/Token/Originals/v02/Full-Body Studio Portrait, Corrected Hands-2.png` (1024 × 1536). Keep the full frame and original background. No extra reference or text prompt.
+- Standard · Meshy 6 Lite · one untextured mesh · CC BY 4.0 · no community sharing. Leave Pose override off to retain the supplied A-pose. Disable optional enhancement, multi-view, auto split, forced symmetry and low-poly extras where shown. Leave mesh resolution at the Lite default.
+- Verify 10 credits for one generation and no upgrade before submitting. Record actual charge and review the preview before any retry, texture, remesh, rig or download.
+- Preferred original format GLB if available free. Retain the original filename under `ArtSource/Characters/Token/Meshy/Originals/v01/` after selection. Final Unity target `SK_Token.fbx`, 1.80 m after later Blender fitting.
+
+Review brief only. Leave text fields empty in Meshy.
+
+```text
+Reconstruct one full-body Token in the supplied A-pose. Check the face, swept hair, beard, rolled sleeves, right wristwatch, clear left forearm, separate hands and legs, clothing and boots. No weapons or holster. Evaluate geometry only at this stage.
+
+Smooth Stylized Realism with natural proportions, clear silhouettes, smooth organic forms, restrained bevels and minimal wear, without cartoon outlines. Compose for a side-on adventure in dry late-autumn blue hour, cool shadows and warm highlights, with deep navy #172536, slate #496780, mist #91A8B8, brass #D2A354, ivory #EFE6D2 and crimson #A32E38. Keep the mood suspenseful, melancholic and cinematic.
+
+Follow the specified framing, output size, background and separation requirements. Keep the subject readable at gameplay scale, with no lettering, watermark, interface or unintended objects. Match the supplied approved reference where applicable.
+```
+
+Actual interface for attempt 1 showed High Detail, Meshy 6 Lite, Pose off, CC BY 4.0 and a 10-credit quote. Optional controls absent from the panel were not verified. The developer used the single REF-01 image and downloaded the untextured GLB. Starting balance 110 credits and 10 downloads. The developer reported 130 credits and 9 downloads afterward. The 30-credit first-generation login bonus offsets the 10-credit charge. One of four Token attempts used.
+
 ### Prompt notes
 
 Record tool, source prompt ID, observed drift, one changed element, new prompt ID and observed result per retry. Leave unknowns explicit.

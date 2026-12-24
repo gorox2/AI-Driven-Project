@@ -749,3 +749,17 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Both PNGs measured 1024 × 1536. The retained original matched the download by SHA-256. The watch is on Token’s right and the left forearm is clear. Review hand scale in 3D. Unity recompiled without diagnostics. The collector and TestResults.xml confirmed 3/3 Edit Mode tests passed. No Play Mode tests registered. Console clear. CLI status continued to report running after the results were saved.
 - How I verified it: inspected the generated reference of Token and approved to continue with it.
 - Time spent: 5-10 mins.
+
+## 2026-12-24 · Session 48 · Token base mesh (draft)
+- Goal: Generate and inspect a CHR-01 source from the approved REF-01 anchor.
+- Model: Codex (GPT-6), Meshy 6 Lite Free.
+- Key prompts:
+  - “Approved. Prepare the exact generation settings and walk me through Meshy step by step for the first Token attempt.”
+  - “i downloaded the GLB file to my Downloads folder. Preserve the original and proceed with the Blender inspection.”
+- AI output: Prepared the spec, plan and image-only settings, reviewed the four preview angles and used temporary Blender and Python scripts to inspect a working copy. See [source checks](AssetLog.md#chr-01-source-inspection).
+- Accepted: The developer approved the plan, downloaded attempt 1 and selected it as the production base mesh after Blender inspection.
+- Changed (and why): Recorded High Detail as displayed. The balance rose from 110 to 130 credits and downloads fell from 10 to 9. The developer reported a 30-credit login bonus for first generation, reconciling the 10-credit charge.
+- Rejected (and why): No candidate rejected. No retry, mesh edits, skill changes or hook changes.
+- Agent checks: SHA-256 matched across the downloaded, preserved and working GLBs. Unity recompiled with no diagnostics. TestResults.xml showed 3/3 Edit Mode tests passed, no Play Mode tests registered. Console clear.
+- How I verified it: inspected the generated model and approved it for trying it out as a base model.
+- Time spent: 10 mins.

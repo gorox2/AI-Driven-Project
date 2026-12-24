@@ -87,3 +87,23 @@ The developer copies selected production files into Unity under their inventory 
 - Report the files, scene objects, and assets you changed or that I still need to set up.
 - For each numbered criterion, report what you verified and what I should test in Play Mode. Include any Console errors or warnings you observed.
 - Record significant AI contributions in the Dev Log for the session. The agent may draft the entry. I review it and write “How I verified it” myself.
+
+
+## Usage efficiency — HA04
+
+- Prioritize implementation over additional planning.
+- Reuse approved decisions, specifications and existing assets.
+- Keep specifications and plans concise and proportional to task complexity.
+- Read only relevant documentation sections and source files,
+  while satisfying required project instructions.
+- Avoid repeating previously established information.
+- Keep progress updates and final reports concise.
+- Batch compatible implementation changes within approved tasks.
+- Ask only questions that materially affect design, scope,
+  correctness, cost or required approvals.
+- Render only the views necessary for the current approval.
+- After two unsuccessful approaches, reassess before continuing.
+- Avoid unnecessary tool calls and excessive terminal output.
+- Preserve mandatory testing, reviews, documentation and approvals.
+- Prioritize P0 completion before optional visual refinements.
+- Do not introduce additional paid services.

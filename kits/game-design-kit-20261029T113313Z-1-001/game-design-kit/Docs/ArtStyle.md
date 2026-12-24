@@ -105,7 +105,7 @@ Read each row as a production instruction. Braces expand to individual filenames
 | WPN-03 | P0 | M1-style rifle | `Art/Weapons/BattleRifle/` | `SM_BattleRifle.fbx` | Shoulder fit | pack | Syntaxes of Play | Wood stock, low-ready to aimed pose. |
 | WPN-04 | P0 | Minigun | `Art/Weapons/Minigun/` | `SM_Minigun.fbx` | Rotating barrel pivot | code | Blender | Fit CHR-05. Test two grips and exposed spin. |
 | WPN-05 | P0 | Feed belt | `Art/Weapons/Minigun/` | `SM_FeedBelt.fbx` | Curved deformable strip | code | Blender + Unity | Link pack and weapon across aim arc. |
-| EQP-01 | P0 | Launcher and hook | `Art/Equipment/Grapple/` | `SM_{Launcher,Hook}.fbx` | Hand and rope pivots | code | Blender | Phase 2 launcher trial. Check launch and retrieval. |
+| EQP-01 | P0 | Launcher, hook and shared textures | `Art/Equipment/Grapple/` | `SM_{Launcher,Hook}.fbx`, `T_Grapple_{BaseColor,Normal,Mask}.png`, `M_Grapple.mat` | Forearm and rope pivots, 1024² atlas | code | Blender + Unity | Check launch and retrieval. sRGB base color, tangent normal and linear metallic (R) with smoothness (A). |
 | EQP-02 | P0 | Rope | `Art/Equipment/Grapple/` | `PF_GrappleLine.prefab` | Variable length | code | Unity | Visible rapid extension, stable while shooting. |
 | EQP-03 | P0 | Shield | `Art/Equipment/Shield/` | `SM_Shield.fbx` | 0.85 × 1.45 m | code | Blender | Handle pivot. Pull outward and down to expose torso. |
 | MAT-03 | P0 | Equipment surfaces | `Art/Shared/` | `M_{BrushedMetal,DarkMetal,Walnut,Leather,Visor}.mat` | URP Lit | code | Unity | Reuse across gear. Keep weapon silhouettes distinct. |

@@ -51,7 +51,7 @@ Avoid exaggerated anatomy, visible triangular character facets, cartoon outlines
 
 The [concept catalog](../../../../ArtSource/References/README.md) maps the comparison sheets to inventory IDs. Use CON-001 B for the forearm-mounted launcher (EQP-01), CON-016 for the character lineup and CON-017 for Style K. The approved architecture and skyline are CON-020 A and CON-022 E. CON-002 is an earlier rifle study. WPN-03 retains the approved wooden stock.
 
-The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The official anchor will be one developer-selected full-body Token image, clean neutral background, balanced light, A-pose, arms about 45° out. No production anchor has been selected yet.
+The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The developer selected [REF-01 · Token_Anchor_v02.png](../../../../ArtSource/Characters/Token/Originals/v02/Full-Body%20Studio%20Portrait%2C%20Corrected%20Hands-2.png) on 2026-12-24. Use this full-body A-pose for identity, proportions and materials. Check the slightly large, spread hands during model review. Restore the separate holster during equipment fitting.
 
 ### Style block · v1
 
@@ -63,11 +63,36 @@ The approved lineup and studies are visual references. Text decisions override i
 
 ### Prompts
 
-Before each generation the agent saves the target filename, tool and plan, style version, reference filename, output size and **exact** prompt here. Write the subject and technical requirements first, then append the two blocks verbatim. For the first anchor use approved available references and identify the absence of a production anchor. Thereafter attach the selected anchor and required subject reference. The developer runs the saved prompt unchanged and selects the result. Preserve earlier versions. Raise the style version when palette, lines, view or mood changes. No production prompts have been run or recorded in this task.
+Before each generation the agent saves the target filename, tool and plan, style version, reference filename, output size and **exact** prompt here. Write the subject and technical requirements first, then append the two blocks verbatim. For the first anchor use approved available references and identify the absence of a production anchor. Thereafter attach the selected anchor and required subject reference. The developer runs the saved prompt unchanged and selects the result. Preserve earlier versions. Raise the style version when palette, lines, view or mood changes.
+
+#### REF-01-v01 · Token production anchor
+
+- Target `Token_Anchor_v01.png` · ChatGPT Images on existing Plus · 1024 × 1536 PNG · Style K v1 · Prepared version · partial text submitted
+- CON-016 · `Four-soldier lineup with silver-haired Token.png`
+- CON-017 · `Rainy Rooftop Standoff in the Mist.png`
+- First candidate brief, prepared before an anchor existed. See Prompt notes for the text actually submitted.
+
+```text
+Create one 1024 × 1536 portrait PNG of Token alone, a full-body character reference for a 3D artist. This is the first production anchor. Use only the far-left figure labeled TOKEN in the four-soldier lineup for his identity, proportions and clothing. Use the rainy rooftop image only for Style K’s smooth sculpted forms, restrained surface detail and mood.
+
+Token is a 50–55-year-old retired treasure hunter, 1.80 m tall, athletic with broad shoulders, muscular exposed forearms and bare hands slightly smaller than in the lineup. Give him a serious, weathered face with subtle wrinkles, a small eyebrow scar, swept-back silver-gray hair with darker roots and a short salt-and-pepper beard.
+
+Dress him in an open dark brown leather jacket with worn shoulder patches and sleeves pushed up to the elbows, a slightly open beige shirt, charcoal cargo trousers with reinforced knees, a utility belt with compact pouches and dark boots. Put a single leather wristwatch on his anatomical right wrist, on the viewer’s left. Leave his left forearm completely clear. Both hands are empty. Omit all weapons, holsters, shoulder straps, launcher, rope, hook, scarf and gloves.
+
+Show a single straight-on front view with minimal perspective. Token stands upright facing the camera, shoulders and hips square, feet slightly apart and weight even. In a relaxed symmetrical A-pose, extend both arms about 45 degrees away from his sides, elbows nearly straight. Show open relaxed hands with five naturally separated fingers on each hand and clear space between hands and hips. Center him with a small margin beyond his hair, fingertips and boot soles.
+
+Use a plain neutral gray studio background, balanced soft lighting and dry materials. Keep the face and clothing colors clear. No scenery, rain, other figures, labels or extra views. The front view and studio lighting take priority for this reference. The side-on setting and blue hour below describe the game’s visual style only.
+
+Smooth Stylized Realism with natural proportions, clear silhouettes, smooth organic forms, restrained bevels and minimal wear, without cartoon outlines. Compose for a side-on adventure in dry late-autumn blue hour, cool shadows and warm highlights, with deep navy #172536, slate #496780, mist #91A8B8, brass #D2A354, ivory #EFE6D2 and crimson #A32E38. Keep the mood suspenseful, melancholic and cinematic.
+
+Follow the specified framing, output size, background and separation requirements. Keep the subject readable at gameplay scale, with no lettering, watermark, interface or unintended objects. Match the supplied approved reference where applicable.
+```
 
 ### Prompt notes
 
-Record tool, source prompt ID, observed drift, one changed element, new prompt ID and observed result per retry. Leave unknowns explicit. No correction outcomes yet.
+Record tool, source prompt ID, observed drift, one changed element, new prompt ID and observed result per retry. Leave unknowns explicit.
+
+**REF-01-v01 · ChatGPT Images on Plus.** One submission produced two images. The developer sent only lines 79–88 of the original draft, beginning “Dress him” and omitting the opening framing and identity paragraphs. See the [submitted text](AssetLog.md#ref-01-submission). No follow-up instruction or retry. The file ending in `-1.png` showed overlapping fingers. The developer approved `Full-Body Studio Portrait, Corrected Hands-2.png` for its clearly separated fingers. The v02 inventory suffix identifies the output, not a second prompt.
 
 ## Generation budget
 
@@ -77,7 +102,7 @@ Record tool, source prompt ID, observed drift, one changed element, new prompt I
 | Meshy 6 Lite | Up to 4 Token attempts + 6 emergency reserves = **10 mesh-only attempts** | Planning rate 10 credits each, 40 + 60 = 100 credits. Verify live balance, rates and download rights before use. Reserve use requires a decision. |
 | Remaining outputs | Code, licensed packs or derivatives | No further paid tools, subscriptions or overages. Stop at a satisfactory result. |
 
-The developer reports lecturer permission for the existing Plus subscription. No fixed image quota is assumed. Background layers are derived from selected source paintings. Only one of the four candidates becomes the anchor.
+The developer reports lecturer permission for the existing Plus subscription. No fixed image quota is assumed. Background layers are derived from selected source paintings. REF-01 complete. Two of four candidate slots used, 2 of 17 planned images used, 15 remaining.
 
 ## Whole-game asset inventory
 
@@ -89,7 +114,7 @@ Read each row as a production instruction. Braces expand to individual filenames
 
 | ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
 |---|---|---|---|---|---|---|---|---|
-| REF-01 | P0 | Anchor candidates | `@/Characters/Token/` | `Token_Anchor_v0{1,2,3,4}.png` | 1024 × 1536 | generate | ChatGPT Images | Approved lineup. Select one fully framed A-pose. |
+| REF-01 | P0 | Anchor candidates | `@/Characters/Token/` | `Token_Anchor_v0{1,2,3,4}.png` | 1024 × 1536 | generate | ChatGPT Images | Approved lineup. Selected v02. Two outputs from one submission. |
 | REF-02 | P0 | Reference refinements | `@/Characters/Token/` | `Token_{Front,Side}_v01.png` | 1024 × 1536 | generate | ChatGPT Images | Only as needed. Match anchor proportions. |
 | CHR-01 | P0 | Clothed Token | `Art/Characters/Token/` | `SK_Token.fbx` | 1.80 m | generate | Meshy + Blender | REF-01. Validate hands, silhouette and Humanoid. |
 | CHR-02 | P0 | Hair and holster | `Art/Characters/Token/` | `SM_Token_{Hair,Holster}.fbx` | Head and shoulder fit | code | Blender | CHR-01. Hair separate, no duplicate revolver. |

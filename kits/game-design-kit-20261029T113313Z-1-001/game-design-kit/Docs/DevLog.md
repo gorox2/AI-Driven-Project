@@ -878,3 +878,15 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Zero intersecting triangle pairs for either weapon against 7,004 launcher triangles. Closest sampled vertex-to-surface distances were 654.6 mm for the revolver and 11.7 mm for the MP5. The recompile command timed out. The Editor reported no compilation failure and the Editor log recorded three Edit Mode tests passed, zero failed. The CLI still reported running. No animated clearance check.
 - How I verified it: checked the result in unity.
 - Time spent: 5 mins.
+
+## 2026-12-26 · Session 58 · HA04 T06-A player weapon mechanics (draft)
+- Goal: Revise weapon switching before final fitting.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “Implement outstanding approved player weapon mechanics before final weapon fitting and animation integration.” “transition between weapons should be an animation event that re-enables the firing.”
+- What the AI produced: PlayerWeapons switch state and notifications, TokenAnimation event relay, four Edit Mode tests, revised spec and plan.
+- Accepted: Developer approved the implementation plan with animation-event readiness. Gameplay review pending.
+- Changed (and why): Use the intended 0.25 s duration as fallback until a switch clip is bound. Keep cursor tracking, suppress the aim pose during switching and resume held SMG fire only with valid aim. Shoulder holster deferred to Should by developer.
+- Rejected: A timer overriding a bound animation event would allow early firing.
+- Agent checks: Unity recompile exited 0. Test run and status exited 0. CLI status stayed running, but Editor log and XML confirmed 7 passed, 0 failed. Kroskow Play Mode with simulated inputs and controlled repositioning verified switch lock, trigger modes, aim release, attachment during switch, climb and swing fire, pickup and retry. Run and RunBack both measured 4.88 m/s. Prototype pickup and 0.5 s fallback checked. Corrected a CLI command name error. Final Console 0 errors and 0 warnings. Event relay tested directly, no actual clip yet.
+- How I verified it:
+- Time spent: Pending developer estimate.

@@ -56,6 +56,9 @@ namespace CaveOfGold.Movement
             leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
         }
 
+        // Animation Event on the Animator child, including when the hook owns the left arm.
+        public void OnWeaponSwitchReady() => weapons.CompleteSwitch();
+
         private void Update()
         {
             if (Time.deltaTime <= 0f) return;
@@ -64,7 +67,7 @@ namespace CaveOfGold.Movement
             bool aiming = weapons.IsAiming && !defeated;
             bool grounded = movement.IsGrounded();
             bool attached = hook.IsAttached;
-            float heading = aiming ? weapons.AimDirection.x : speed.x;
+            float heading = weapons.HasAimIntent && !defeated ? weapons.AimDirection.x : speed.x;
             if (Mathf.Abs(heading) > .05f) facing = heading > 0f ? 1 : -1;
             transform.localRotation = Quaternion.Euler(0f, facing * 90f, 0f);
 

@@ -11,6 +11,10 @@ namespace CaveOfGold.Combat
         [SerializeField, Min(0f)] private float shotInterval = 0.25f;
         [SerializeField, Min(0.01f)] private float smgShotInterval = 0.125f;
         [SerializeField, Min(0f)] private float traceDuration = 0.10f;
+        [SerializeField, Min(0.01f)] private float switchAnimationDuration = 0.25f;
+        [Tooltip("Enable when the switch clip sends OnWeaponSwitchReady on TokenAnimation.")]
+        [SerializeField] private bool useSwitchAnimationEvent;
+        private float switchEndTime;
 
         private Vector2 aimScreenPoint;
         private bool isAiming;
@@ -20,7 +24,13 @@ namespace CaveOfGold.Combat
         private float traceUntil;
 
         internal bool HasSmg { get; private set; }
-        internal bool IsAiming => isAiming;
+        internal bool HasAimIntent => isAiming;
+        internal bool IsAiming => isAiming && !IsSwitching;
+        internal bool SmgSelected => smgEquipped;
+        internal bool IsSwitching { get; private set; }
+        internal float SwitchAnimationDuration => switchAnimationDuration;
+        internal event System.Action SwitchStarted;
+        internal event System.Action WeaponReady;
         internal LineRenderer ShotTrace => shotTrace;
         internal Vector3 AimDirection { get; private set; }
         internal float LastShotTime { get; private set; } = float.NegativeInfinity;
@@ -34,24 +44,53 @@ namespace CaveOfGold.Combat
             shotTrace.enabled = false;
         }
 
+        private void SelectWeapon(bool selectSmg, float now)
+        {
+            if (IsSwitching || selectSmg == smgEquipped || (selectSmg && !HasSmg)) return;
+
+            smgEquipped = selectSmg;
+            IsSwitching = true;
+            switchEndTime = now + switchAnimationDuration;
+            SwitchStarted?.Invoke();
+        }
+
+        internal void CompleteSwitch()
+        {
+            if (!IsSwitching) return;
+            IsSwitching = false;
+            WeaponReady?.Invoke();
+        }
+
+        private void UpdateSwitch(float now)
+        {
+            // Existing scenes have no switch clip. Never race a bound animation event.
+            if (IsSwitching && !useSwitchAnimationEvent && now >= switchEndTime)
+                CompleteSwitch();
+        }
+
+        private bool WantsShot(bool pressed, bool held)
+        {
+            smgTriggerHeld = smgEquipped && held && (pressed || smgTriggerHeld || IsSwitching);
+            return !IsSwitching && (smgEquipped ? smgTriggerHeld : pressed);
+        }
+
         private void Update()
         {
             Mouse mouse = Mouse.current;
             Keyboard keyboard = Keyboard.current;
-            bool wasSmgEquipped = smgEquipped;
+            UpdateSwitch(Time.time);
             if (keyboard != null)
             {
                 if (keyboard.digit1Key.wasPressedThisFrame)
                 {
-                    smgEquipped = false;
+                    SelectWeapon(false, Time.time);
                 }
-                else if (HasSmg && keyboard.digit2Key.wasPressedThisFrame)
+                else if (keyboard.digit2Key.wasPressedThisFrame)
                 {
-                    smgEquipped = true;
+                    SelectWeapon(true, Time.time);
                 }
             }
 
-            bool weaponChanged = smgEquipped != wasSmgEquipped;
             isAiming = false;
             if (mouse == null || keyboard?.leftCtrlKey.isPressed != true)
             {
@@ -76,10 +115,7 @@ namespace CaveOfGold.Combat
             }
 
             isAiming = true;
-            bool freshPress = !weaponChanged && mouse.leftButton.wasPressedThisFrame;
-            smgTriggerHeld = smgEquipped && !weaponChanged && mouse.leftButton.isPressed
-                && (freshPress || smgTriggerHeld);
-            bool wantsShot = smgEquipped ? smgTriggerHeld : freshPress;
+            bool wantsShot = WantsShot(mouse.leftButton.wasPressedThisFrame, mouse.leftButton.isPressed);
             Vector3 direction = cursorRay.GetPoint(distance) - origin;
             AimDirection = direction.normalized;
             if (wantsShot && Time.time >= nextShotTime
@@ -137,6 +173,7 @@ namespace CaveOfGold.Combat
 
         private void OnDisable()
         {
+            IsSwitching = false;
             isAiming = false;
             smgTriggerHeld = false;
             shotTrace.enabled = false;

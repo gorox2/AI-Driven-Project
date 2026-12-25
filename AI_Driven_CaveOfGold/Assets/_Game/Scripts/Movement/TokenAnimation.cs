@@ -9,6 +9,21 @@ namespace CaveOfGold.Movement
     [RequireComponent(typeof(Animator))]
     public sealed class TokenAnimation : MonoBehaviour
     {
+        private const float HookTravelSeconds = .10f;
+
+        [SerializeField] private Transform launcher;
+        [SerializeField] private Transform ropeExit;
+        [SerializeField] private Transform hookDock;
+        [SerializeField] private Transform hookHead;
+
+        private bool deployed;
+        private Renderer coveredMarker;
+        private float travelTime;
+        private Vector3 travelStart;
+        private Quaternion posedChest, posedArm, posedElbow;
+        private Vector3 posedHookPosition;
+        private Quaternion posedHookRotation;
+        private bool hasPose;
         private Animator animator;
         private PlayerMovement movement;
         private PlayerWeapons weapons;
@@ -31,6 +46,9 @@ namespace CaveOfGold.Movement
             weapons = GetComponentInParent<PlayerWeapons>();
             hook = GetComponentInParent<HookSwing>();
             rope = hook.GetComponent<LineRenderer>();
+            launcher.gameObject.SetActive(hook.HasHook);
+            hookHead.SetPositionAndRotation(hookDock.position, launcher.rotation);
+            travelTime = HookTravelSeconds;
             rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             chest = animator.GetBoneTransform(HumanBodyBones.Chest);
             leftArm = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
@@ -85,7 +103,17 @@ namespace CaveOfGold.Movement
 
         private void LateUpdate()
         {
-            if (Time.deltaTime <= 0f) return;
+            if (Time.deltaTime <= 0f)
+            {
+                // Animator can resample the clip at zero time scale. Preserve the last procedural pose.
+                if (!hasPose) return;
+                chest.localRotation = posedChest;
+                leftArm.localRotation = posedArm;
+                leftElbow.localRotation = posedElbow;
+                hookHead.SetPositionAndRotation(posedHookPosition, posedHookRotation);
+                if (rope.enabled) DrawRope();
+                return;
+            }
             if (aimWeight > 0f)
             {
                 float pitch = Mathf.Asin(Mathf.Clamp(weapons.AimDirection.y, -1f, 1f)) * Mathf.Rad2Deg;
@@ -95,10 +123,83 @@ namespace CaveOfGold.Movement
             // Move only the visible line ends. Physics continues to use the original origins.
             if (weapons.ShotTrace.enabled)
                 weapons.ShotTrace.SetPosition(0, rightHand.position + weapons.AimDirection * .09f);
-            if (ropeWeight <= 0f || ropeDirection.sqrMagnitude < .001f) return;
-            Reach(leftArm, leftElbow);
-            Reach(leftElbow, leftHand);
-            if (rope.enabled) rope.SetPosition(0, leftHand.position);
+            if (ropeWeight > 0f && ropeDirection.sqrMagnitude >= .001f)
+            {
+                Reach(leftArm, leftElbow);
+                Reach(leftElbow, leftHand);
+            }
+            UpdateGrapple();
+            posedChest = chest.localRotation;
+            posedArm = leftArm.localRotation;
+            posedElbow = leftElbow.localRotation;
+            posedHookPosition = hookHead.position;
+            posedHookRotation = hookHead.rotation;
+            hasPose = true;
+        }
+
+        private void UpdateGrapple()
+        {
+            if (launcher.gameObject.activeSelf != hook.HasHook)
+                launcher.gameObject.SetActive(hook.HasHook);
+
+            if (!hook.HasHook || !hook.isActiveAndEnabled)
+            {
+                RestoreMarker();
+                deployed = false;
+                travelTime = HookTravelSeconds;
+                rope.enabled = false;
+                hookHead.SetPositionAndRotation(hookDock.position, launcher.rotation);
+                return;
+            }
+
+            if (deployed != hook.IsAttached)
+            {
+                RestoreMarker();
+                deployed = hook.IsAttached;
+                travelStart = hookHead.position;
+                travelTime = 0f;
+                // The temporary sphere encloses the entire hook. Keep the crossbar visible.
+                if (hook.AttachedAnchor &&
+                    hook.AttachedAnchor.Find("Anchor marker") is Transform marker &&
+                    marker.TryGetComponent(out Renderer sphere) && sphere.enabled)
+                {
+                    coveredMarker = sphere;
+                    coveredMarker.enabled = false;
+                }
+            }
+
+            Vector3 destination = deployed ? hook.RopePoint : hookDock.position;
+            float progress = Mathf.Clamp01(travelTime / HookTravelSeconds);
+            hookHead.position = Vector3.Lerp(travelStart, destination, progress);
+            travelTime += Time.deltaTime;
+            rope.enabled = deployed || progress < 1f;
+            if (!rope.enabled)
+            {
+                hookHead.rotation = launcher.rotation;
+                return;
+            }
+
+            Vector3 direction = destination - ropeExit.position;
+            if (direction.sqrMagnitude > .000001f)
+                hookHead.rotation = Quaternion.FromToRotation(-launcher.right, direction) * launcher.rotation;
+            DrawRope();
+        }
+
+        private void DrawRope()
+        {
+            rope.SetPosition(0, ropeExit.position);
+            rope.SetPosition(1, hookHead.position);
+        }
+
+        private void OnDisable()
+        {
+            RestoreMarker();
+        }
+
+        private void RestoreMarker()
+        {
+            if (coveredMarker) coveredMarker.enabled = true;
+            coveredMarker = null;
         }
 
         private void Reach(Transform joint, Transform child)

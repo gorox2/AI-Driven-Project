@@ -817,3 +817,28 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Original GLB hash matched AssetLog. Unity recompiled successfully. The combined run stayed at running after the three wiring tests passed. No Play Mode tests were registered. The direct Edit Mode run completed with three passed and zero failed. Recorded an Input System assertion and invalid CLI command errors, then cleared the Console. A fresh Kroskow Play Mode entry and exit ended with zero errors and warnings. The assertion did not recur. Git reported trailing spaces on two empty Unity scene fields.
 - How I verified it: read the docs and approved proceeding
 - Time spent: 10 mins.
+
+## 2026-12-25 · Session 52 · HA04-09 T03 grapple integration (draft)
+- Goal: Fit the left forearm launcher and show the rope under the Kroskow gameplay camera.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “merged PR #18. sync assignment-04 and start T03 on art/ha04-token-grapple. fit the launcher to Token’s left forearm and integrate the hook and rope visuals in Kroskow. show me the results at gameplay distance.”
+- AI output: Synced assignment-04 to d453637 and created art/ha04-token-grapple. Mounted the existing launcher and hook in Kroskow through Unity CLI. TokenAnimation now samples the sockets after posing and animates extension and return over 0.10 s. HookSwing exposes the active anchor.
+- Accepted: Used the approved T02 timing and independent aim rules. Gameplay camera review pending.
+- Changed (and why): Rotated the mount after the first fit left the bands hanging below the arm. Temporarily hide the oversized anchor sphere while attached so the hook is visible against the crossbar. Restore the sphere on release.
+- Rejected: Discarded the first mounting angle and an earlier capture from a stale assembly.
+- Agent checks: Forced Unity script import after CLI timeouts and confirmed the updated assembly. Three Edit Mode tests passed. Staged Play Mode positions and inputs verified the dead-end gate, E pickup, dock, anchor hold through turning and revolver and SMG fire, W/S climb, release, enemy yank and retry. Measured zero separation at both rope endpoints. Used temporary gravity and damage overrides for directed checks. The current Console showed zero errors and warnings. The Editor log contained an Input System assertion during a Play Mode transition. Captured 1920 × 1080 gameplay views. Full route, rapid reattachment and object pulling remain unverified. Kroskow has only enemy pull targets.
+- How I verified it: play tested and confirmed that the grapple position and aquisition is intact and working well.
+- Time spent: 23 mins.
+
+## 2026-12-25 · Session 53 · T03 gravity and reattachment review (draft)
+- Goal: Verify the grapple under gravity and prepare the task for review.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “i approve the launcher fit. finish the remaining T03 checks with gravity on, test rapid reattachment and investigate the input system assertion, then prepare the PR for my review.”
+- AI output: Ran staged Play Mode checks with gravity enabled and sampled rope endpoints at the end of each frame. Prepared the PR description.
+- Accepted: Developer approved the launcher fit.
+- Changed (and why): At zero time scale the Animator resampled the arm and displaced the hook. Cached the last posed chest, arm, elbow and hook transforms in TokenAnimation for paused frames.
+- Rejected: Discarded measurements taken before LateUpdate because the arm had not finished posing.
+- Agent checks: Three Edit Mode tests passed. During a 1.1 s swing, rope length varied by less than 0.001 m and both endpoints stayed aligned. Revolver fired while swinging. The SMG fired nine times in 1.1 s. Reattachment after 42 ms redirected one returning hook. Across 12 paused frames the hook moved less than 0.004 mm after the fix. Verified checkpoint retry, menu restart, locked pickup state and prototype swing and shoot. Tested object pull with a temporary copy of a prototype crate in Kroskow and in the original prototype. No fixture was saved.
+- Input System: The earlier assertion came from InputManager.ApplySettings during restoration of temporary settings on returning to Edit Mode. The project uses transient settings. The assertion did not recur on the final exit. Console showed zero current errors and warnings. No package or settings changes.
+- How I verified it: play tested again and checked.
+- Time spent: 8 mins.

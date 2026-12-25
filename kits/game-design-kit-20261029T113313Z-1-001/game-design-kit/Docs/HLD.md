@@ -1,6 +1,6 @@
 # Cave of Gold · One-page HLD
 
-**HA04 target** · Single-player action shooter/platformer for Windows · Unity 6.3 · 3D world, side-on orthographic camera, movement on a plane. See [Backlog](Backlog.md) for current status.
+**HA04 target** · Single-player action shooter/platformer for Windows · Unity 6.3 · 3D world, side-on orthographic camera, movement on a plane. See [Backlog](Backlog.md) for current status and [Phase 1 decisions](Phase1Decisions.md) for changes from the playable baseline.
 
 ## Target experience and core loop
 

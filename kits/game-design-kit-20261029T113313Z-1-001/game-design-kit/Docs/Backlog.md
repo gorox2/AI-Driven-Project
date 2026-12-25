@@ -14,7 +14,7 @@
 | 2.5D movement, jump and side-on camera | Must | Keep traversal readable on one plane | M | Implemented |
 | Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | Implemented |
 | Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
-| Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | Implemented |
+| Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | T06-A revision in progress |
 | Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | Implemented |
 | Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | Implemented |
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
@@ -23,6 +23,7 @@
 | The Iron Warden and bridge finale | Must | Replace the two-opening minimum with higher HP. Keep pull immunity and allow either gun to win | L | Revision planned |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
+| Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
 | Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | Revision planned |
 | Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
 | HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | Revision planned |
@@ -64,7 +65,7 @@ Use the [production handbook](AssetProduction.md) for detailed checks. Phase 1.1
 | 2 | Test Token and the grappling launcher against approved references | At 1 Unity unit per metre, verify scale, rig, hand fit, aim and swing in the gameplay camera. Decide vehicle sourcing after this trial. |
 | 3 | Reuse the validated rig workflow for soldiers and the Warden. Fit equipment and revise combat | Test both guns, shield pulls, rifle warnings and minigun tracking. At low HP all three plates detach once with sparks and smoke. Fire continues. Use metallic impacts and sound without a separate armor meter. |
 | 4 | Fit modular 3D streets and interiors to the existing route | Check three painted layers per environment, parallax, baked light and selective real-time lights. Verify cover, both checkpoints, tunnel rejoin and bridge swings. |
-| 5 | Connect the menu, HUD and tutorials to gameplay states | Check first-use prompts, automatic saves, return confirmation and scrollable credits. Unconfirmed display changes revert after 15 real-time seconds even while paused. |
+| 5 | Connect the menu, HUD and tutorials to gameplay states | Replace the forced pull tutorial with first-use prompts that dismiss on success and stay dismissed through retries. Check automatic saves, return confirmation and scrollable credits. Unconfirmed display changes revert after 15 real-time seconds even while paused. |
 | 6 | Add procedural and licensed audio to game events | Hear each action and key event, shared ambience, one publishable gameplay track and distinct coded win and loss jingles. Menu music is optional. |
 | 7 | Apply shared impact effects and bounded procedural variants | Check surface responses and demonstrate two code-generated variations, color and weathering, without obscuring gold hooks. |
 | 8 | Validate the integrated Windows demo | Play from MainMenu to escape, including death, retry and both routes. Check for visible placeholders and Console errors. Profile 1080p against the 60 FPS target on documented mid-range hardware. |
@@ -82,4 +83,4 @@ Character production can stall if clothing deforms or a shared clip misses the g
 
 Retest designated anchors, ascent, descent, aiming and firing while swinging, controlled enemy pulls and boss immunity after every rig change. Keep gameplay colliders independent of animation.
 
-**Before combat implementation** — Confirm the balance table, armor threshold and which parameter the earlier 15 HP choice belongs to. Keep the separate 25 HP warning. Tune with playtesting.
+**Before combat implementation** — Use the [recovered Phase 1 values](Phase1Decisions.md#combat-values-recovered-from-phase-17). Test 15 HP falls, the separate 25 HP warning and a one-time armor break at or below 30%. Remove the minimum-opening requirement. Tune with playtesting.

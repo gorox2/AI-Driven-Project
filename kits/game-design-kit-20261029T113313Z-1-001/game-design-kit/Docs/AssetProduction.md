@@ -6,7 +6,7 @@ These are production instructions and future checks. They do not claim a model, 
 
 ## 1. Production principles
 
-Finish a coherent P0 run from menu to escape first. Then refine P1 and add P2 only if time permits. Preserve the approved identity when simplifying. Get developer approval for replacements. Evaluate defects at gameplay distance, including wide shots, the shield cutscene and both facing directions.
+Finish a coherent P0 run from menu to escape first. Then refine P1 and add P2 only if time permits. Preserve the approved identity when simplifying. Get developer approval for replacements. Evaluate defects at gameplay distance, including wide shots, the shield approach and both facing directions.
 
 1. Developer approves the concept before 3D credits are spent.
 2. Developer approves the model before substantial cleanup and rigging.
@@ -72,18 +72,18 @@ Inspect Quaternius Standard first. Retarget compatible motions to Unity Humanoid
 
 ### Targets for later combat specs
 
-Preserve [checkpoint ownership](Specs/health-death-and-checkpoint-retry.md), unlocks, shield guard, boss pull immunity and exit conditions. Current prototype values are not production tuning. Replace uniform one-point hits with configurable damage per weapon. Keep a separate hazard value. Recover the approved balance table and armor threshold before implementation. The 100 HP / 20 damage illustration is not a universal rule.
+Preserve [checkpoint ownership](Specs/health-death-and-checkpoint-retry.md), unlocks, shield guard, boss pull immunity and exit conditions. Current prototype values are not production tuning. Replace uniform one-point hits with configurable damage per weapon. Keep a separate hazard value. Use the [Phase 1 playtest table](Phase1Decisions.md#combat-values-recovered-from-phase-17) as the starting point. Tune after playtesting.
 
-- An earlier 15 HP tuning choice lacks its original question in the available record. Confirm which parameter it belongs to before assigning it. The 25 HP low-health warning is a separate decision.
+- A missed swing or fall costs 15 HP. Configure this independently of the rifle, which also starts at 15 damage. The low-health warning starts at 25 HP or below.
 - Soldier raises the rifle from low ready. Track, then lock for about 0.15 s. Lost sight cancels before lock. A hit before lock cancels preparation unless within the configurable 1.5 s interruption immunity. After lock, fire at the committed point unless defeated. Cover intercepts shots.
-- Warden uses higher health in place of the prototype's minimum two openings. Use 1.5 s spin-up, 4 s sustained fire and 2.5 s recovery. Commit at spin-up, track with limited turn speed, target the last visible point while hidden, and reacquire when exposed. Wait for contact after recovery. No interruption on armor break. At the low-health threshold release all three plates once with sparks and smoke. No extra armor meter.
+- Warden uses higher health in place of the prototype's minimum two openings. Use 1.5 s spin-up, 4 s sustained fire and 2.5 s recovery. Commit at spin-up, track with limited turn speed, target the last visible point while hidden, and reacquire when exposed. Wait for contact after recovery. No interruption on armor break. On first reaching or crossing below 30% HP (300 of 1,000), release all three plates once with sparks and smoke. No extra armor meter.
 - Reconcile these targets with [boss](Specs/minigun-boss-and-escape.md), [rifle](Specs/firearm-soldier.md) and [switching](Specs/smg-unlock-and-switching.md) specs before implementing. Verify both weapons can finish the fight and reset restores plates and state.
 
 ## 7. Weapons and equipment
 
 **Phase 2 launcher test** — Script a usable launcher with curved housing, bevels, materials and attachment points. Check hand alignment, rope origin, orientation, FBX round trip and side-camera readability. Review the result before choosing how to make the vehicles.
 
-Use separate equipment sockets and configurable offsets. Fit both hands for long weapons. Keep the Python holster and MP5 faction marks legible. Set a cylinder pivot if the mesh permits. The M1-style rifle uses semi-automatic gameplay. Build the Warden's minigun procedurally with rotating exposed barrels, industrial housing and a curved belt between pack and weapon. Test clearance across aiming and death poses. The licensed TastyTony model is the fallback. No casing or ammunition system.
+Use separate equipment sockets and configurable offsets. Fit both hands for long weapons. Keep MP5 faction marks legible. The developer deferred left shoulder holster production to Should. It does not block weapon fitting. Set a cylinder pivot if the mesh permits. The M1-style rifle uses semi-automatic gameplay. Build the Warden's minigun procedurally with rotating exposed barrels, industrial housing and a curved belt between pack and weapon. Test clearance across aiming and death poses. The licensed TastyTony model is the fallback. No casing or ammunition system.
 
 ## 8. Environment production
 
@@ -97,7 +97,7 @@ Use the Minimalist Explorer treatment with thin borders and restrained brass. Co
 
 - Bind presentational UI to existing state owners. Replace legacy OnGUI output in TokenHealth, PlayerWeapons, MinigunBoss, EscapeExit, SmgPickup, HookPickup, DeadEndHookReminder and EnemyPullTutorial without duplicating state.
 - Top left continuous crimson health with brass border, no numbers or segments. Immediate reduction with delayed trail. At 25 HP or below, pulse a subtle red vignette and faint heartbeat. One weapon icon beneath health changes on input. Circular ivory crosshair with center dot and dark outline dims to about 40% during switching. No permanent hook icon.
-- Damage shows overhead enemy bars for three seconds from the last hit. Bottom-center boss bar carries the Warden name and emblem. Show unlocks and pickups top center for about two seconds. Show contextual key prompts when each core mechanic is first needed. Dismiss on success and avoid overlap with boss UI.
+- Damage shows overhead enemy bars for three seconds from the last hit. Bottom-center boss bar carries the Warden name and emblem. Show unlocks and pickups top center for about two seconds. Show contextual key prompts when each core mechanic is first needed. Replace the forced enemy-pull camera sequence and confirmation with a prompt during uninterrupted play. Dismiss on success, remember completion through retries and avoid overlap with boss UI.
 - Play, Settings, Credits, Quit. Escape freezes gameplay and offers Resume, Settings and Main Menu. Confirm return. Restore time and input correctly. Persist master, music and SFX volumes, resolution and fullscreen. Revert unconfirmed display changes after 15 real-time seconds even while paused.
 - Scroll credits manually over darkened menu artwork. Resolve every required credit from the log. Coordinate defeat cue and one-second fade with the existing retry timer. Victory fades to Kroskow with “Escape from Kroskow — Mission Complete” and Return to Main Menu.
 

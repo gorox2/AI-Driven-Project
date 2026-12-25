@@ -51,7 +51,7 @@ Avoid exaggerated anatomy, visible triangular character facets, cartoon outlines
 
 The [concept catalog](../../../../ArtSource/References/README.md) maps the comparison sheets to inventory IDs. Use CON-001 B for the forearm-mounted launcher (EQP-01), CON-016 for the character lineup and CON-017 for Style K. The approved architecture and skyline are CON-020 A and CON-022 E. CON-002 is an earlier rifle study. WPN-03 retains the approved wooden stock.
 
-The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The developer selected [REF-01 · Token_Anchor_v02.png](../../../../ArtSource/Characters/Token/Originals/v02/Full-Body%20Studio%20Portrait%2C%20Corrected%20Hands-2.png) on 2026-12-24. Use this full-body A-pose for identity, proportions and materials. Check the slightly large, spread hands during model review. Restore the separate holster during equipment fitting.
+The approved lineup and studies are visual references. Text decisions override incidental details. Obtain accessible originals and provenance before reuse. The developer selected [REF-01 · Token_Anchor_v02.png](../../../../ArtSource/Characters/Token/Originals/v02/Full-Body%20Studio%20Portrait%2C%20Corrected%20Hands-2.png) on 2026-12-24. Use this full-body A-pose for identity, proportions and materials. Check the slightly large, spread hands during model review. The developer deferred the separate shoulder holster to Should.
 
 ### Style block · v1
 
@@ -138,7 +138,7 @@ Read each row as a production instruction. Braces expand to individual filenames
 | REF-01 | P0 | Anchor candidates | `@/Characters/Token/` | `Token_Anchor_v0{1,2,3,4}.png` | 1024 × 1536 | generate | ChatGPT Images | Approved lineup. Selected v02. Two outputs from one submission. |
 | REF-02 | P0 | Reference refinements | `@/Characters/Token/` | `Token_{Front,Side}_v01.png` | 1024 × 1536 | generate | ChatGPT Images | Only as needed. Match anchor proportions. |
 | CHR-01 | P0 | Clothed Token | `Art/Characters/Token/` | `SK_Token.fbx` | 1.80 m | generate | Meshy + Blender | REF-01. Validate hands, silhouette and Humanoid. |
-| CHR-02 | P0 | Hair and holster | `Art/Characters/Token/` | `SM_Token_{Hair,Holster}.fbx` | Head and shoulder fit | code | Blender | CHR-01. Hair separate, no duplicate revolver. |
+| CHR-02 | P0 hair / Should holster | Hair and holster | `Art/Characters/Token/` | `SM_Token_{Hair,Holster}.fbx` | Head and shoulder fit | code | Blender | CHR-01. Hair separate, no duplicate revolver. |
 | CHR-03 | P0 | Shared uniformed body | `Art/Characters/Soldier/` | `SK_Soldier.fbx` | 1.80 m equipped | pack | Tactical_Beard | Rig first. Remove historical symbols and check rifle and shield poses. |
 | CHR-04 | P0 | Modular helmet and visor | `Art/Characters/Soldier/` | `SM_Soldier_{Helmet,Visor}.fbx` | Fit CHR-03 | code | Blender | Reuse helmet, visor only for shield variant. |
 | CHR-05 | P0 | Armored Warden | `Art/Characters/IronWarden/` | `SK_IronWarden.fbx` | 2.10 m equipped | pack | CHR-03 + Blender | Adapt body and rig. Check stance and braced grip. |
@@ -146,7 +146,7 @@ Read each row as a production instruction. Braces expand to individual filenames
 | CHR-07 | P0 | Actor assemblies | `Art/Characters/Shared/` | `PF_{Token,RifleSoldier,ShieldSoldier,IronWarden}.prefab` | Four roles | code | Unity | Reuse bodies, maintain collider and reset ownership. |
 | MAT-01 | P0 | Actor surfaces | `Art/Characters/Shared/` | `M_{Token,Soldier,IronWarden}.mat` | URP Lit | code | Blender + Unity | Match skin, clothing, beard and metal in side view. |
 | MAT-02 | P0 | Baked actor maps | `Art/Characters/Shared/` | `T_{Token,Soldier,IronWarden}_{BaseColor,Normal,Mask}.png` | Up to 2048² | code | Blender | Use approved inputs. Export optional maps only where visible. |
-| WPN-01 | P0 | Python revolver | `Art/Weapons/Revolver/` | `SM_Revolver.fbx` | Grip pivot | pack | notcplkerry | Check cylinder, holster, walnut and brushed metal. Omit speedloader. |
+| WPN-01 | P0 | Python revolver | `Art/Weapons/Revolver/` | `SM_Revolver.fbx` | Grip pivot | pack | notcplkerry | Check cylinder, optional holster fit, walnut and brushed metal. Omit speedloader. |
 | WPN-02 | P0 | MP5 | `Art/Weapons/SMG/` | `SM_SMG.fbx` | Two grips | pack | Long Nguyễn | Apply UI-01 faction mark. Check support hand. |
 | WPN-03 | P0 | M1-style rifle | `Art/Weapons/BattleRifle/` | `SM_BattleRifle.fbx` | Shoulder fit | pack | Syntaxes of Play | Wood stock, low-ready to aimed pose. |
 | WPN-04 | P0 | Minigun | `Art/Weapons/Minigun/` | `SM_Minigun.fbx` | Rotating barrel pivot | code | Blender | Fit CHR-05. Test two grips and exposed spin. |
@@ -247,7 +247,7 @@ Read each row as a production instruction. Braces expand to individual filenames
 | Opening street → dead end → car | Token, rifle soldier, cover, reminder and trunk case. Preserve pickup order. |
 | First and second rooftop swings | Gold supports, aiming, shooting while attached, release, landing and missed-swing recovery. |
 | Street checkpoint → interior climb | Lantern, street cover, foreground visibility, vertical rope and retry feedback. |
-| Shield approach → passage | Preserve cutscene framing, first pull tutorial, guard opening, gate and SMG reward. |
+| Shield approach → passage | Teach the first pull during play without a camera takeover or confirmation. Preserve guard opening, gate and SMG reward. |
 | Upper streets → optional service tunnel | Combined shooting and traversal. Both routes rejoin with no grenade reward in HA04. |
 | Boss checkpoint → fortified bridge | Warden, boss bar, cover, ledge, swing anchors, spin-up, tracers, armor break, death and locked exit. |
 | Escape → MainMenu | Confirmation, victory illustration and cue, manual return. Verify pause, settings, death and retry at applicable stages. |

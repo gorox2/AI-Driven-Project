@@ -842,3 +842,39 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Input System: The earlier assertion came from InputManager.ApplySettings during restoration of temporary settings on returning to Edit Mode. The project uses transient settings. The assertion did not recur on the final exit. Console showed zero current errors and warnings. No package or settings changes.
 - How I verified it: play tested again and checked.
 - Time spent: 8 mins.
+
+## 2026-12-25 · Session 54 · HA04-09 T04 weapon production (draft)
+- Goal: Prepare the approved Python and MP5 for visual review.
+- Model: Codex GPT-6, Blender 5.2.2 LTS, Unity 6000.3.28f1.
+- Key prompt: “I approve both meshes. Proceed with cleanup and Style K finishing, then show me both weapons beside Token at the actual gameplay camera distance for approval.”
+- AI output: Prepared v01 Blender files, textures and static FBXs. Recorded credits, source hashes and import settings in AssetLog.
+- Accepted: Developer downloaded both originals and approved the source meshes. Finished visual approval pending.
+- Changed (and why): Removed the speedloader, darkened the walnut, set gunmetal values and rebuilt the MP5 material from its PNG because the referenced MTL was absent. Added the faction insignia and grip and muzzle references.
+- Rejected: Discarded the first preview because the coordinate conversion reversed triangle winding.
+- Agent checks: Reopened both Blender files and verified texture paths. FBX reimport preserved bounds and reference hierarchy. Captured temporary meshes beside Token using Kroskow’s main camera at orthographic size 5 and 1920 × 1080. The preview used direct mesh data and temporary URP materials. Unity import, hand fit and Play Mode checks remain pending.
+- How I verified it: checked that these are the approved weapons i choose to proceed with.
+- Time spent: 5 mins.
+
+## 2026-12-25 · Session 55 · T04 Unity import and grip review (draft)
+- Goal: Verify the imported weapons and inspect grip placement.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “I imported both weapons and applied the material settings. Verify the imports and hand fit in Unity and show me both weapons in Token’s hands at gameplay distance.”
+- AI output: Checked both imported models and captured temporary right-facing poses in Kroskow at 1920 × 1080, orthographic size 5.
+- Accepted: Developer approved the earlier gameplay-distance comparison and imported the assets. Held views await review.
+- Changed (and why): Corrected the documented barrel direction to −X. Used a temporary 180° Y rotation and a 55° torso turn for the MP5 to bring its fore-end within reach.
+- Rejected: The initial MP5 placement left the support wrist 0.204 m short of its target.
+- Agent checks: Verified unit scale, reference positions, URP material remaps, texture dimensions, mipmaps and filtering. All three wrist targets were reached in the final static poses. The current Console showed zero errors and warnings. The launcher was inactive during capture. Finger clearance in motion and launcher clearance remain unverified.
+- How I verified it: checked that the weapons imported successfully with their right textures.
+- Time spent: 10 mins.
+
+## 2026-12-25 · Session 56 · T04 launcher clearance and review (draft)
+- Goal: Check the approved poses with the launcher active and review the task.
+- Model: Codex GPT-6, Unity 6000.3.28f1, Blender 5.2.2 LTS.
+- Key prompt: “I approve both hand fits. Check clearance with the launcher active, then complete the T04 review and prepare the proposed commit for my approval.”
+- AI output: Activated the launcher on the temporary Token copy and compared the posed Unity mesh triangles in Blender.
+- Accepted: Developer approved both hand fits.
+- Changed (and why): Recorded clearance and review evidence for the static poses.
+- Rejected: None.
+- Agent checks: Zero intersecting triangle pairs for either weapon against 7,004 launcher triangles. Closest sampled vertex-to-surface distances were 654.6 mm for the revolver and 11.7 mm for the MP5. The recompile command timed out. The Editor reported no compilation failure and the Editor log recorded three Edit Mode tests passed, zero failed. The CLI still reported running. No animated clearance check.
+- How I verified it: checked the result in unity.
+- Time spent: 5 mins.

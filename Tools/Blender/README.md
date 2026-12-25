@@ -93,3 +93,37 @@ Blender 5.2.2 LTS and bundled Python 3.13.13 ran on the existing external instal
 The final run preserved dimensions and rotation at reported precision. Maximum origin drift was below 0.00002 mm. The grip and marker survived. The validator rejected simulated scale, pivot, orientation, missing marker and missing material errors.
 
 A beveled cutter failed the first topology check. Use a simple cutter with the receiving material and bevel the result. The cylinder shows some faceting up close. Inspect the launcher at gameplay distance before increasing subdivisions. Separate closed parts can overlap by design. These checks do not certify self-intersection freedom, textured assets, rigging or Unity import. Verify pivots, materials and scale again in Unity during integration.
+
+## HA04-09 Token shape review
+
+Run from the repository root. The script is specific to the approved Meshy GLB and Blender 5.2.2 LTS vertex order. It checks the source hash before importing. Use an empty temporary location outside Git.
+
+```powershell
+$work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
+New-Item -ItemType Directory -Path $work | Out-Null
+$source = 'ArtSource/Characters/Token/Meshy/Originals/v01/Meshy_AI_Rugged_Veteran_20261224_generate.glb'
+Copy-Item -LiteralPath $source -Destination "$work/source.glb"
+& 'D:/Blender/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 --python Tools/Blender/clean_token.py -- "$work/source.glb" "$work/review"
+```
+
+Open `Token-review.blend` in the review directory. The matched front, portrait and profile renders put the original on the left. Both use the same display scale. The original head and fused hair are retained. The script verifies normalized vertex positions and triangle connectivity above the shoulder transition against the source. Only the 11 body cycles are repaired. No rig, retopology or export is produced.
+
+### Stage C hair separation
+
+Run after the shape review command above in a fresh Blender background process. Use a new output directory. The script reads the working GLB and restored preview. The approved 141-edge path and twelve diagnostic cycles use the GLB vertex order.
+
+```powershell
+& 'D:/Blender/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 --python Tools/Blender/separate_token_hair.py -- "$work/source.glb" "$work/review/Token-review.blend" "$work/stage-c"
+```
+
+Open `Token-Stage-C.blend` and toggle Token_Hair. The Approved hairline group identifies the coincident rims on both objects. Hidden interior selects only newly added vertices. The script reopens the output to check unchanged exterior positions and triangles, six surviving cycles per object and no detected contacts away from the rim. Require exit code 0 and checks.json before using the preview. No rig or retopology.
+
+### HA04-09 retopology review
+
+Use a saved copy of the reviewed sculpt as the comparison source. The later working model has a shared 141-point hairline, reduced interior surfaces and separate closed meshes. The body uses triangular surfaces with quad bands sampled from cross-sections at both shoulders, elbows, wrists, digit bases, hips and knees. The sculpt and topology work are separate authoring steps. The following check reads the resulting blend in a fresh background process. Set `$candidate` to its path and `$checks` to a new directory outside the repository.
+
+```powershell
+& 'D:/Blender/blender.exe' -b $candidate --disable-autoexec --python-exit-code 1 -P Tools/Blender/check_token.py -- $checks
+```
+
+Require exit code 0. Inspect the three quad overlays and four temporary left-side pose renders. Review shoulder volume and pocket distortion in particular. The intersection test excludes triangle pairs sharing vertices and allows contacts at the shared rim. The synthetic bends use positional falloffs in millimetres. They cannot verify rig weights, launcher clearance or final animation.

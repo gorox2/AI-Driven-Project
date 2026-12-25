@@ -763,3 +763,57 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: SHA-256 matched across the downloaded, preserved and working GLBs. Unity recompiled with no diagnostics. TestResults.xml showed 3/3 Edit Mode tests passed, no Play Mode tests registered. Console clear.
 - How I verified it: inspected the generated model and approved it for trying it out as a base model.
 - Time spent: 10 mins.
+
+## 2026-12-24 · Session 49 · Token shape cleanup (draft)
+- Goal: Review corrected geometry and prepare the retopology candidate.
+- Model: Codex (GPT-6), Blender 5.2.2 LTS.
+- Key prompts:
+  - “Approved, including the provisional 30,000–45,000 triangle target. Proceed with Blender cleanup and show me the corrected geometry for review before starting retopology.”
+- AI output: Drafted the spec and plan. Wrote Tools/Blender/clean_token.py for a working copy, body repairs, adjusted forearms and hands, scale and matched previews.
+- Accepted: Developer approved the plan and provisional triangle range. Developer approved hair separation, inspected the result and smoothed the rear hair in Blender.
+- Changed (and why): Restored the approved GLB head and fused hair after the developer rejected the replacement. Left the face, hair and upper neck out of cleanup. The restored mesh became the input for the approved Stage C separation.
+- Rejected (and why): Rebuilding the upper face and replacing the locks with regular swept ridges changed Token’s identity. Removed that approach from the script.
+- Agent checks: Original GLB hash unchanged. The revised 1.80 m preview has 122,936 triangles. All 15,882 vertex positions and 31,588 triangle connections above the shoulder transition match the uniformly scaled and grounded GLB. Repaired 11 body handles and retained 12 in the original head region. Both soles at Z = 0. No non-manifold edges, winding errors, zero-area faces or nonadjacent triangle intersections detected. Unity checks pending.
+- Follow-up prompt: “Approved. Proceed with Stage C only. Separate the hair along the approved boundary, preserve all external vertex positions and leave the 12 handles untouched. Show me the result for review before retopology.”
+- Stage C: Mapped 12 handles, then split the approved 141-edge path using Tools/Blender/separate_token_hair.py. Reconstructed only hidden surfaces. Adjusted the interior near the nape and the clearance at sharp turns after early trials intersected. The temporary review file is outside Git.
+- Blender 5.2.2 LTS reopened the result and confirmed exact positions and connectivity for all 122,936 source triangles. Six marked cycles remain in each closed part. No detected self-intersections or contacts away from the shared rim. The GLB and restored blend hashes remain unchanged.
+- Follow-up prompt: “ok i inspected it and sculpted the back of the hair to look smoother in my open blender scene. im satisfied with how it looks for now. let us continue”
+- Stage D confirmed unchanged exterior triangles before the manual sculpt. Preserved the saved sculpt outside Git. Its body matched Stage C. Hair had 1,470 intersecting triangle pairs and 17 shifted rim points. Restored the underside and rim on a copy, repaired the remaining six cycles per part and refitted the rear patch after an early repair exposed a crease.
+- Retopology candidate: Reduced both surfaces and rebuilt quad bands from limb and digit cross-sections. Added Tools/Blender/check_token.py. Reopened at 1.800 m, both feet grounded, 37,276 body and 7,588 hair triangles. Both parts connected with Euler characteristic 2, matching 141-point rim and no detected self-intersections or off-rim collisions.
+- Temporary left-side tests: Adjusted the reach falloff after jacket distortion and limited finger influence to individual digits. No detected intersections at the final 90° elbow and knee, overhead reach or loose grasp. Raised shoulder still looks bulky and the jacket pocket stretches. Synthetic tests only. Neutral approval, milestone retention and Unity checks pending.
+- Rejected: The developer rejected the 44,864-triangle candidate's deformation. Preserved it and the manual sculpt.
+- Follow-up prompt: "Investigate converting a working copy to a 75° near-T-pose or full T-pose to improve shoulder and armpit accessibility. Rebuild anatomical shoulder topology extending into the chest and back. Test using a temporary armature and adjustable weights."
+- Shoulder trial outside Git in Token49: Rotated the arms 41 degrees on a copy and rebuilt each shoulder with 11 rings of 36 vertices spanning the sleeve, outer chest and back. Saved Token75.blend unrigged and Token75-Test.blend with editable chest, clavicle and upper-arm weights. Narrow weights gave 146 intersecting pairs on lowering. Broader weights and corrected limb masks cleared the sampled poses.
+- Agent checks: Blender 5.2.2 reopened both files. Height 1.800 m, body 37,890 and hair 7,588 triangles (45,478 combined, 478 over target). Both parts closed with Euler characteristic 2. No detected self-intersections or off-rim hair contacts in 11 sampled frames from 1 to 91. Original GLB and both input blend hashes unchanged. No generation or spending.
+- Pending review: Overhead cap bulk and pocket lift remain. The 75-degree trial does not replace the approved A-pose. Other joint retests, approval, retention and Unity checks pending.
+- Developer rejected the first bend previews despite clean intersection checks. Follow-up prompt excerpt: “ok i want you to prioritize visual tests over mathematical ones.” Used the four marked joint references and kept the original sculpt and rejected candidate.
+- Created a T-pose on the repaired sculpt copy. Front and top renders caught stretched fingers and a shoulder notch before retopology. Rebuilt shoulder loops into chest, back and underarm, moved elbows below cuffs and aligned wrist, palm, digit and knee bands. Neutral Token-Tpose.blend has 37,396 body and 7,588 hair triangles. Both review files remain outside Git.
+- Token-Tpose-Review.blend uses an editable temporary armature including elbow and knee support bones. Reviewed six static frames, adjusted shoulder and pocket weights, and compared the lowered pose against the sculpt. Hands sit slightly wider. The raised shoulder remains full with some pocket movement. No detected body self-intersections on the six samples. Reopened the rig and checked all 141 hairline points per pose. Visual acceptance pending. The original A-pose check script is unsuitable for this T-pose.
+- How I verified it: after much inspection and fixing the topology i inspected the final outcome tested it in mixamo animations and approved it for import
+- Time spent: 1 - 1.5 days total.
+
+## 2026-12-25 · Session 50 · Token production and Kroskow animation (draft)
+- Goal: Integrate the approved v08 character and test the animated visual at gameplay scale.
+- Model: Codex (GPT-6), Blender 5.2.2 LTS, Unity 6000.3.28f1.
+- Key prompts:
+  - “Approved. Proceed with Unity import using v08. Preserve the rig, weights, UVs and baked textures. Configure URP Lit materials, verify Humanoid compatibility and show me Token at gameplay distance before proceeding further.”
+  - “Approved. Proceed with Token integration and animation testing in Unity. Preserve the existing gameplay mechanics and colliders. Show me the results at gameplay distance before proceeding further.”
+- What the AI produced: Built and baked materials on copies of the developer’s QuadriFlow, Mixamo and UV work. Imported v08 and retained all source influences on a separate Unity body mesh. Reused the developer’s PF_Token instance as the visual child. Extracted eight CC0 Quaternius Standard clips into Humanoid .anim assets, built a layered controller and added procedural left-arm reach. Kept the ray and rope physics origins on the original player.
+- Accepted: Developer approved v07, the v08 bake, Unity import and 1.0 scale. Animated gameplay review pending.
+- Changed (and why): Packed masks to repair the pink Eevee shader. Corrected facial hair and scalp colors after rejection. Reoriented the clips for forward movement. Moved visual line starts to the hands. Used native clips to avoid duplicating the source skeleton. Retained the 82,980-triangle model after developer deformation approval.
+- Rejected (and why): Discarded pre-LateUpdate capture timing because the hand and rope were sampled out of sync.
+- Agent checks: Three wiring tests passed. Play Mode exercised running both ways, jump and landing, aim/fire, a staged hook attach, climb input, simultaneous aim, directional release and defeat/retry. All 25 captured attached frames had zero endpoint separation after LateUpdate. A temporary input settings substitution caused an Editor assertion on the first test exit. Subsequent tests restored focus settings and finished with zero current errors and warnings. No full-route playthrough or weapon prop fitting.
+- How I verified it: play tested and inpected the model in unity after import and test animations
+- Time spent: 1 hr.
+
+## 2026-12-25 · Session 51 · HA04-09 integration review (draft)
+- Goal: Prepare Token v08 for review and plan the forearm launcher fit.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “HA04-09 Phase 2, T02. Draft a concise spec and task plan for fitting EQP-01 to Token’s left forearm and integrating the hook and rope visuals in Kroskow. Preserve independent aiming and swinging. Wait for approval before implementation.” “Approved. Update the spec and plan to match v08, resolve the Unity test and Console issues, then prepare the PR for me to merge.”
+- AI output: Drafted the grapple spec and plan. Revised the cleanup documents for the delivered v08 character, animation and Kroskow integration.
+- Accepted: Developer approved the grapple plan and 0.10 s visual travel in each direction, then approved the v08 documentation revision.
+- Changed (and why): Replaced the temporary unrigged milestone in the plan with the approved rigged delivery. Cancelled a stalled combined test run and ran the registered Edit Mode tests directly.
+- Rejected: No new production rejections.
+- Agent checks: Original GLB hash matched AssetLog. Unity recompiled successfully. The combined run stayed at running after the three wiring tests passed. No Play Mode tests were registered. The direct Edit Mode run completed with three passed and zero failed. Recorded an Input System assertion and invalid CLI command errors, then cleared the Console. A fresh Kroskow Play Mode entry and exit ended with zero errors and warnings. The assertion did not recur. Git reported trailing spaces on two empty Unity scene fields.
+- How I verified it: read the docs and approved proceeding
+- Time spent: 10 mins.

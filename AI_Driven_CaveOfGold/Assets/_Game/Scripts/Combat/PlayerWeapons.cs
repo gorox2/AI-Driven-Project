@@ -20,6 +20,10 @@ namespace CaveOfGold.Combat
         private float traceUntil;
 
         internal bool HasSmg { get; private set; }
+        internal bool IsAiming => isAiming;
+        internal LineRenderer ShotTrace => shotTrace;
+        internal Vector3 AimDirection { get; private set; }
+        internal float LastShotTime { get; private set; } = float.NegativeInfinity;
 
         internal void UnlockSmg() => HasSmg = true;
 
@@ -77,6 +81,7 @@ namespace CaveOfGold.Combat
                 && (freshPress || smgTriggerHeld);
             bool wantsShot = smgEquipped ? smgTriggerHeld : freshPress;
             Vector3 direction = cursorRay.GetPoint(distance) - origin;
+            AimDirection = direction.normalized;
             if (wantsShot && Time.time >= nextShotTime
                 && direction.sqrMagnitude > 0.000001f)
             {
@@ -86,6 +91,7 @@ namespace CaveOfGold.Combat
 
         private void Fire(Vector3 origin, Vector3 direction)
         {
+            LastShotTime = Time.time;
             float endDistance = shotRange;
             ShotTarget hitTarget = null;
             // Practice targets use triggers so they do not interfere with traversal.

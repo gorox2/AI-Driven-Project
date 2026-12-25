@@ -8057,7 +8057,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 634427239}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -8145,6 +8145,7 @@ Transform:
   m_Children:
   - {fileID: 1549345041}
   - {fileID: 1460706315}
+  - {fileID: 1722008384}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &634427246
@@ -8368,7 +8369,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7e7ceaf4585d82742ab4b0b13da8f1d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Combat.ShotTarget
-  flashRenderer: {fileID: 634427242}
+  flashRenderer: {fileID: 1722008385}
   flashDuration: 0.25
   flashColor: {r: 1, g: 0.18, b: 0.14, a: 1}
 --- !u!114 &634427251
@@ -18276,6 +18277,129 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1715895743}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1722008383
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 634427245}
+    m_Modifications:
+    - target: {fileID: 2948638269194949933, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: c297e7c6b36d2a24593c456b0867bbd2, type: 2}
+    - target: {fileID: 2948638269194949933, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_CullingMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948638269194949933, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322993391646130192, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.040954787
+      objectReference: {fileID: 0}
+    - target: {fileID: 5322993391646130192, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.019732388
+      objectReference: {fileID: 0}
+    - target: {fileID: 8448848120400401901, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_Name
+      value: PF_Token
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8448848120400401901, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1722008387}
+  m_SourcePrefab: {fileID: 100100000, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+--- !u!4 &1722008384 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9082500642609631063, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+  m_PrefabInstance: {fileID: 1722008383}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1722008385 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1273533836853365939, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+  m_PrefabInstance: {fileID: 1722008383}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1722008386 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8448848120400401901, guid: 22f6dfc45ebe94e4d8f644e90885f0e2, type: 3}
+  m_PrefabInstance: {fileID: 1722008383}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1722008387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1722008386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f2974f2e8c2f9949b25ee51ed53e595, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Movement.TokenAnimation
 --- !u!1 &1730791167
 GameObject:
   m_ObjectHideFlags: 0

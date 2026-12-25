@@ -54,6 +54,8 @@ namespace CaveOfGold.Hook
         private float DownwardGravity => body.useGravity ? -Physics.gravity.y : 0f;
 
         internal bool HasHook { get; private set; }
+        internal bool IsAttached => attachedAnchor || attachedPullTarget;
+        internal Vector3 RopePoint => attachedAnchor ? attachedAnchor.position : attachedPullTarget.Point;
         internal bool HasEnemyPull { get; private set; }
 
         internal void UnlockEnemyPull() => HasEnemyPull = true;

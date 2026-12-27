@@ -888,5 +888,65 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Changed (and why): Use the intended 0.25 s duration as fallback until a switch clip is bound. Keep cursor tracking, suppress the aim pose during switching and resume held SMG fire only with valid aim. Shoulder holster deferred to Should by developer.
 - Rejected: A timer overriding a bound animation event would allow early firing.
 - Agent checks: Unity recompile exited 0. Test run and status exited 0. CLI status stayed running, but Editor log and XML confirmed 7 passed, 0 failed. Kroskow Play Mode with simulated inputs and controlled repositioning verified switch lock, trigger modes, aim release, attachment during switch, climb and swing fire, pickup and retry. Run and RunBack both measured 4.88 m/s. Prototype pickup and 0.5 s fallback checked. Corrected a CLI command name error. Final Console 0 errors and 0 warnings. Event relay tested directly, no actual clip yet.
-- How I verified it:
-- Time spent: Pending developer estimate.
+- How I verified it: checked it through play test.
+- Time spent: 10 mins.
+
+## 2026-12-26 · Session 59 · HA04 T06-B weapon fitting and animation (draft)
+- Goal: Fit the approved Python and MP5 to Token v08 in Kroskow and connect T06-A readiness.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “Approved. Begin T06-B implementation. Preserve DevLog Session 57 locally and show me the weapon fitting and animation captures for approval before committing. Do not commit or push yet.”
+- What the AI produced: Grip and arm poses, launcher priority, visual turning, muzzle alignment, weapon recoil, switch animation and events, wiring test, task documents and Play Mode captures.
+- Accepted: Developer approved the plan. Integrated fitting and animation review pending.
+- Changed (and why): Isolated the switch curve from the Humanoid root. Adjusted the MP5 stock and support wrist after angled aim and docked hook checks.
+- Rejected: An unmasked switch layer displaced the hips. An earlier support grip intersected the hook.
+- Agent checks: Compile exited 0. All 8 Edit Mode tests passed. Simulated input and controlled repositioning in Kroskow verified both switch directions, held triggers, backward movement at 4.88 m/s, pause, checkpoint retry, climbing and switching on the rope. No weapon-to-launcher intersections in 13 sampled MP5 poses or 132 sampled traversal frames. Final Console 0 errors and 0 warnings. Exact finger clearance across all poses remains unverified.
+- How I verified it: checked and verified that the animations work in unity.
+- Time spent: 15 mins.
+
+## 2026-12-26 · Session 60 · T06-B cursor accuracy and supported aiming (draft)
+- Goal: Align fire with the cursor, preserve real cover and revise one- and two-handed movement.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “just let the fire line hit exactly where the aiming is at.” “while equipped with the revolver make his left hand hold his right hand, make it look natural.”
+- What the AI produced: Muzzle projection, shared hit and trace line, two camera tests, supported revolver grip, MP5 arm and torso motion, carry blended with stride and new captures. Motion references linked in the fitting spec. No external assets imported.
+- Accepted: Developer requested revisions to the first fitting. Visual approval pending.
+- Changed (and why): The old root ray, fixed depth shift and moving trace origin disagreed under the tilted camera. Use the posed muzzle before recoil and freeze the shot. Keep the hook arm independent.
+- Rejected: No cover magnetism was found. Kept solid cover and the original colliders.
+- Agent checks: Compile exit 0. Corrected a camera parenting mistake in the first test fixture. Final Unity XML 10/10 passed, CLI status still running. Kroskow controlled input, 14 shots within 0.002 px of the cursor line, six close-cover checks, 26 sampled weapon poses clear of launcher and hook. Captured running, aim sweeps, switch and swing fire. Final Console 0 errors and 0 warnings. Finger contact needs developer review.
+- How I verified it: checked that the aiming is working as intended.
+- Time spent: 10 mins.
+
+## 2026-12-26 · Session 61 · T06-B side-on running (draft)
+- Goal: Correct diagonal facing on both weapons.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “make sure he faces 9 o'clock when moving left and 3 o'clock when moving right with both weapons. show me the updated animations before committing.”
+- What the AI produced: Chest and gaze alignment, support shoulder and wrist corrections, side-by-side Kroskow captures.
+- Accepted: Developer approved the updated left- and right-facing running captures for both weapons.
+- Changed (and why): Removed chest twist from the clips and weapon stance so upper-body heading follows the turning visual. Kept vertical aim and cursor-directed backpedaling.
+- Rejected: The initial running wrist position let the docked hook touch the MP5.
+- Agent checks: Recompile exit 0. Unity XML 10 passed, 0 failed. CLI status still running. Controlled runs in Kroskow measured 0.000 degrees horizontal heading error to reported precision after turning at 4.88 m/s in both directions. No weapon-to-launcher intersections in 232 run frames, 26 aim poses or 132 traversal frames. Console 0 errors and 0 warnings.
+- How I verified it: checked that the animation is adjusted in play test.
+- Time spent: 5 mins.
+
+## 2026-12-27 · Session 62 · T06-B close-range aiming and repeat review (draft)
+- Goal: Prevent shots reversing through Token when the cursor is inside the muzzle's reach.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “Fix the close-range aiming issue, rerun the focused regression tests and repeat the local review. Prepare the updated proposed commit with the same exclusions. Do not commit or push yet.”
+- What the AI produced: Close-range shot origin correction, five regression cases, updated acceptance criteria and plan.
+- Accepted: Developer requested the review correction. Commit approval pending.
+- Changed (and why): Use the player center for shots at or inside the projected muzzle distance so the ray passes through the cursor in the intended direction. Retain muzzle-based shots beyond that distance.
+- Rejected: Starting every close shot at the muzzle reversed all eight simulated close shots before the fix.
+- Agent checks: Recompile exited 0. Test launch and status exited 0. CLI status stayed running, but XML and Editor log confirmed 15 passed, 0 failed. Both weapons passed eight close shots, fourteen standard shots and six close-cover checks in Kroskow. Pause, resume, backpedal and checkpoint retry passed. Three existing Unity Inspector errors recurred during Play Mode transitions. No gameplay stack frames or warnings.
+- How I verified it: checked that the found bug is fixed and suggested an additional fix in the next session.
+- Time spent: 10 mins.
+
+## 2026-12-27 · Session 63 · T06-B crosshair lock (draft)
+- Goal: Keep close aim steady while moving the mouse across Token.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “implement it with the 1 metre radius, test it with both weapons and while swinging, and show me the results before committing. dont commit or push yet.”
+- What the AI produced: Configurable 1 m crosshair lock, grip clearance adjustment, Edit Mode tests, revised fitting criteria and a local Play Mode replay.
+- Accepted: Developer approved the behavior. Replay review and commit approval pending.
+- Changed (and why): Store the entry point relative to Token so Ctrl re-entry and swinging preserve aim. Pull the grip back when the raised muzzle would pass the crosshair. The first MP5 sweep exposed a reversed shot at 120 degrees.
+- Rejected: Rotating with the mouse inside the radius. The lock supersedes Session 62's center-origin workaround.
+- Agent checks: Unity CLI recompile status failed during reload. Editor log and XML confirmed 18 passed, 0 failed after the change. Simulated Kroskow inputs checked 36 directions per gun, Ctrl release and re-entry, exit and firing with both guns on a swing. All 72 directional shots traveled forward. Seven replay shots aligned within 0.001 px at firing. Maximum locked offset drift was 0.000002 m. Final Console showed 0 errors and 0 warnings.
+- How I verified it: checked that the lock is working as intended in play test.
+- Time spent: 5 mins.

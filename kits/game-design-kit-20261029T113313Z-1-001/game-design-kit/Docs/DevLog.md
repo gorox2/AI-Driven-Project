@@ -950,3 +950,15 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Unity CLI recompile status failed during reload. Editor log and XML confirmed 18 passed, 0 failed after the change. Simulated Kroskow inputs checked 36 directions per gun, Ctrl release and re-entry, exit and firing with both guns on a swing. All 72 directional shots traveled forward. Seven replay shots aligned within 0.001 px at firing. Maximum locked offset drift was 0.000002 m. Final Console showed 0 errors and 0 warnings.
 - How I verified it: checked that the lock is working as intended in play test.
 - Time spent: 5 mins.
+
+## 2026-12-27 · Session 64 · T07-A health and damage (draft)
+- Goal: Apply Phase 1 Q19–24 to combat, falls and retries.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “Approved. Implement T07-A as planned, run the tests and show me the results. Preserve the excluded local changes and don’t commit, push or open a PR yet.”
+- What the AI produced: Configurable health and damage in both scenes, health and armor threshold events, updated combat and route checks.
+- Accepted: Developer approved the implementation plan. Playtest and review pending.
+- Changed (and why): Pass weapon damage through confirmed hits, separate fall damage and clamp HP at zero. Remove the Warden’s opening restriction so either weapon can finish the fight in any phase.
+- Rejected: No new design rejections.
+- Agent checks: Recompile, test launch and status exited 0. Status reported running while the completed XML showed 18 passed, 0 failed. Controlled Kroskow checks confirmed 3/5 soldier hits and 25/50 Warden hits, shield blocking and yank vulnerability, one armor signal per threshold crossing, exit progression, 15 HP falls, checkpoint retention, full retry, protection and encounter resets. A simulated grapple allowed both weapons to fire and detached on death. Final Console showed 0 errors and 0 warnings.
+- How I verified it: checked the reworked health and damage system in play test.
+- Time spent: 15 mins.

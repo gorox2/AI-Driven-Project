@@ -21,12 +21,12 @@ namespace CaveOfGold.Combat
             flash = new MaterialPropertyBlock();
         }
 
-        internal event System.Action Hit;
+        internal event System.Action<int> Hit;
 
-        internal void ReceiveHit()
+        internal void ReceiveHit(int damage)
         {
             Flash(flashColor);
-            Hit?.Invoke();
+            Hit?.Invoke(damage);
         }
 
         internal void Flash(Color color)

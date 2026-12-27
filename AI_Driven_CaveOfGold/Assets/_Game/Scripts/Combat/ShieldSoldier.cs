@@ -8,7 +8,7 @@ namespace CaveOfGold.Combat
     {
         [SerializeField] private GameObject raisedShield;
         [SerializeField] private GameObject loweredShield;
-        [SerializeField, Min(1)] private int hitPoints = 3;
+        [SerializeField, Min(1)] private int hitPoints = 100;
         [SerializeField, Min(0.01f)] private float guardBreakDuration = 2f;
 
         private HookPullTarget pullTarget;
@@ -18,6 +18,11 @@ namespace CaveOfGold.Combat
         private bool guardBroken;
 
         internal bool IsDefeated => remainingHitPoints <= 0;
+
+        public int CurrentHealth => remainingHitPoints;
+        public int MaxHealth => hitPoints;
+        public event System.Action<int> HealthChanged;
+        public event System.Action HealthReset;
 
         private void Awake()
         {
@@ -55,6 +60,7 @@ namespace CaveOfGold.Combat
             bodyTarget.ClearFlash();
             pullTarget.ResetPosition();
             gameObject.SetActive(true);
+            HealthReset?.Invoke();
         }
 
         private void BreakGuard()
@@ -70,9 +76,10 @@ namespace CaveOfGold.Combat
             loweredShield.SetActive(broken);
         }
 
-        private void TakeHit()
+        private void TakeHit(int damage)
         {
-            remainingHitPoints--;
+            remainingHitPoints = Mathf.Max(0, remainingHitPoints - damage);
+            HealthChanged?.Invoke(remainingHitPoints);
             if (IsDefeated)
             {
                 gameObject.SetActive(false);

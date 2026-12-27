@@ -811,7 +811,9 @@ MonoBehaviour:
   shotOrigin: {fileID: 90941165}
   minigun: {fileID: 90941165}
   attackLine: {fileID: 884637743}
-  maxHealth: 6
+  maxHealth: 1000
+  minigunDamage: 10
+  armorBreakFraction: 0.3
   attackRange: 9
   warningDuration: 0.75
   burstDuration: 1.5
@@ -1483,7 +1485,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 325070129}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5
@@ -4126,7 +4129,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 259795883}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5
@@ -7688,7 +7692,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 361031927}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5
@@ -8352,6 +8357,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Combat.Revolver
   aimCamera: {fileID: 1171736043}
+  minimumAimRadius: 1
   shotTrace: {fileID: 1460706316}
   shotRange: 20
   shotInterval: 0.25
@@ -8359,6 +8365,8 @@ MonoBehaviour:
   traceDuration: 0.1
   switchAnimationDuration: 0.25
   useSwitchAnimationEvent: 1
+  revolverDamage: 40
+  smgDamage: 20
 --- !u!114 &634427250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8386,7 +8394,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55c52e268affc2748ade0de56cb9a159, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Combat.TokenHealth
-  maxHealth: 6
+  maxHealth: 100
+  fallDamage: 15
   retryDelay: 1
   respawnGrace: 1
   gameplayControls:
@@ -10549,7 +10558,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 170014326}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5
@@ -10657,7 +10667,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Combat.ShieldSoldier
   raisedShield: {fileID: 790680990}
   loweredShield: {fileID: 1616252898}
-  hitPoints: 3
+  hitPoints: 100
   guardBreakDuration: 2
 --- !u!114 &837523394
 MonoBehaviour:
@@ -10776,7 +10786,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 773273161}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5
@@ -14677,7 +14688,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CaveOfGold.Combat.ShieldSoldier
   raisedShield: {fileID: 1140440994}
   loweredShield: {fileID: 1783530026}
-  hitPoints: 3
+  hitPoints: 100
   guardBreakDuration: 2
 --- !u!114 &1375003277
 MonoBehaviour:
@@ -16784,7 +16795,8 @@ MonoBehaviour:
   playerCollider: {fileID: 634427243}
   playerTarget: {fileID: 634427250}
   attackLine: {fileID: 674707113}
-  hitPoints: 3
+  hitPoints: 100
+  rifleDamage: 15
   attackRange: 12
   warningDuration: 0.6
   shotInterval: 1.5

@@ -23,6 +23,9 @@ namespace CaveOfGold.Combat
         private float facing = 1f;
         internal bool AimLocked { get; private set; }
         private bool isAiming;
+        [SerializeField, Min(1)] private int revolverDamage = 40;
+        [SerializeField, Min(1)] private int smgDamage = 20;
+
         private bool smgEquipped;
         private bool smgTriggerHeld;
         private float nextShotTime;
@@ -212,7 +215,7 @@ namespace CaveOfGold.Combat
 
             if (hitTarget)
             {
-                hitTarget.ReceiveHit();
+                hitTarget.ReceiveHit(smgEquipped ? smgDamage : revolverDamage);
             }
 
             // Render toward the camera so the trace remains visible over the graybox props.

@@ -37,7 +37,7 @@
 - **Branch** `feature/kr-05-boss-and-escape`. **Depends on** KR-04.
 - **Expected changes** Kroskow arena with cover, usable climb positions and swing anchors, the boss checkpoint and destination, and the boss-linked exit gate and trigger. Reuse the [prototype boss rules](../Specs/minigun-boss-and-escape.md).
 - **Manual check, spec 11** — Use cover and movement against the burst, climb into a useful position, and land a shot while swinging. Confirm the boss is immune to enemy pull. Die after a pause, retry, and verify that the boss resets while earlier encounters stay cleared.
-- **Manual check, spec 12** — Confirm damage in a burst and a pause. Reach 1 HP before the second pause and verify the floor holds and the gate stays closed. Finish the boss during the second pause, then repeat with the finishing hit in a later burst. Cross the unlocked exit and verify one escape confirmation in either case.
+- **Manual check, spec 12** — Confirm damage in a burst and a pause. Verify the gate stays closed above zero HP. Finish the boss during a pause, then repeat with a finishing hit during a burst. Use reduced maximum HP to test defeat before the first pause. Cross the unlocked exit and verify one escape confirmation in either case.
 
 ## KR-06 · Menu entry and full-route acceptance
 

@@ -27,9 +27,10 @@ namespace CaveOfGold.Movement
         private Animator animator;
         private PlayerMovement movement;
         private PlayerWeapons weapons;
+        private WeaponPose weaponPose;
         private HookSwing hook;
         private Rigidbody body;
-        private Transform chest, leftArm, leftElbow, leftHand, rightHand;
+        private Transform chest, leftArm, leftElbow, leftHand;
         private LineRenderer rope;
         private int facing = 1;
         private string motion;
@@ -44,12 +45,12 @@ namespace CaveOfGold.Movement
             movement = GetComponentInParent<PlayerMovement>();
             body = GetComponentInParent<Rigidbody>();
             weapons = GetComponentInParent<PlayerWeapons>();
+            weaponPose = GetComponent<WeaponPose>();
             hook = GetComponentInParent<HookSwing>();
             rope = hook.GetComponent<LineRenderer>();
             launcher.gameObject.SetActive(hook.HasHook);
             hookHead.SetPositionAndRotation(hookDock.position, launcher.rotation);
             travelTime = HookTravelSeconds;
-            rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
             chest = animator.GetBoneTransform(HumanBodyBones.Chest);
             leftArm = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
             leftElbow = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
@@ -64,12 +65,13 @@ namespace CaveOfGold.Movement
             if (Time.deltaTime <= 0f) return;
             Vector3 speed = body.linearVelocity;
             bool defeated = !movement.enabled && body.isKinematic;
-            bool aiming = weapons.IsAiming && !defeated;
+            bool aiming = (weaponPose ? weapons.HasAimIntent : weapons.IsAiming) && !defeated;
             bool grounded = movement.IsGrounded();
             bool attached = hook.IsAttached;
             float heading = weapons.HasAimIntent && !defeated ? weapons.AimDirection.x : speed.x;
             if (Mathf.Abs(heading) > .05f) facing = heading > 0f ? 1 : -1;
-            transform.localRotation = Quaternion.Euler(0f, facing * 90f, 0f);
+            if (weaponPose) weaponPose.Turn(facing);
+            else transform.localRotation = Quaternion.Euler(0f, facing * 90f, 0f);
 
             if (!grounded && wasGrounded && speed.y > 1f) takeoffUntil = Time.time + .16f;
             if (grounded && !wasGrounded && motion == "Airborne") landUntil = Time.time + .19f;
@@ -89,12 +91,12 @@ namespace CaveOfGold.Movement
 
             aimWeight = Mathf.MoveTowards(aimWeight, aiming ? 1f : 0f, 10f * Time.deltaTime);
             animator.SetLayerWeight(1, aimWeight);
-            if (weapons.LastShotTime != lastShot)
+            if (!weaponPose && weapons.LastShotTime != lastShot)
             {
                 lastShot = weapons.LastShotTime;
                 animator.Play("Fire", 1, 0f);
             }
-            else if (animator.GetCurrentAnimatorStateInfo(1).IsName("Fire") &&
+            else if (!weaponPose && animator.GetCurrentAnimatorStateInfo(1).IsName("Fire") &&
                      Time.time - lastShot > .22f && !animator.IsInTransition(1))
             {
                 animator.CrossFadeInFixedTime("Aim", .08f, 1, 0f);
@@ -111,21 +113,24 @@ namespace CaveOfGold.Movement
                 // Animator can resample the clip at zero time scale. Preserve the last procedural pose.
                 if (!hasPose) return;
                 chest.localRotation = posedChest;
+                if (weaponPose) weaponPose.Pose(aimWeight, ropeWeight, false);
                 leftArm.localRotation = posedArm;
                 leftElbow.localRotation = posedElbow;
                 hookHead.SetPositionAndRotation(posedHookPosition, posedHookRotation);
                 if (rope.enabled) DrawRope();
                 return;
             }
+            if (weaponPose && movement.enabled)
+                weaponPose.AlignUpperBody(chest, ropeWeight);
             if (aimWeight > 0f)
             {
                 float pitch = Mathf.Asin(Mathf.Clamp(weapons.AimDirection.y, -1f, 1f)) * Mathf.Rad2Deg;
-                chest.rotation = Quaternion.AngleAxis(facing * pitch * aimWeight, Vector3.forward) * chest.rotation;
+                Vector3 axis = weaponPose ? -transform.right : facing * Vector3.forward;
+                chest.rotation = Quaternion.AngleAxis(pitch * aimWeight * (weaponPose ? .44f : 1f), axis) * chest.rotation;
             }
 
             // Move only the visible line ends. Physics continues to use the original origins.
-            if (weapons.ShotTrace.enabled)
-                weapons.ShotTrace.SetPosition(0, rightHand.position + weapons.AimDirection * .09f);
+            if (weaponPose) weaponPose.Pose(aimWeight, ropeWeight, !movement.enabled && body.isKinematic);
             if (ropeWeight > 0f && ropeDirection.sqrMagnitude >= .001f)
             {
                 Reach(leftArm, leftElbow);

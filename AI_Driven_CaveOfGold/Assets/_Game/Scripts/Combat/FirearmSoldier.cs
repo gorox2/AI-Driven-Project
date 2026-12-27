@@ -13,7 +13,8 @@ namespace CaveOfGold.Combat
         [SerializeField] private Collider playerCollider;
         [SerializeField] private ShotTarget playerTarget;
         [SerializeField] private LineRenderer attackLine;
-        [SerializeField, Min(1)] private int hitPoints = 3;
+        [SerializeField, Min(1)] private int hitPoints = 100;
+        [SerializeField, Min(1)] private int rifleDamage = 15;
         [SerializeField, Min(0.01f)] private float attackRange = 12f;
         [SerializeField, Min(0.01f)] private float warningDuration = 0.6f;
         [SerializeField, Min(0f)] private float shotInterval = 1.5f;
@@ -29,6 +30,11 @@ namespace CaveOfGold.Combat
         private float fireAt;
         private float nextWarningAt;
         private float hideTraceAt;
+
+        public int CurrentHealth => remainingHitPoints;
+        public int MaxHealth => hitPoints;
+        public event System.Action<int> HealthChanged;
+        public event System.Action HealthReset;
 
         private void Awake()
         {
@@ -66,11 +72,13 @@ namespace CaveOfGold.Combat
                 pullTarget.ResetPosition();
             }
             gameObject.SetActive(true);
+            HealthReset?.Invoke();
         }
 
-        private void TakeHit()
+        private void TakeHit(int damage)
         {
-            remainingHitPoints--;
+            remainingHitPoints = Mathf.Max(0, remainingHitPoints - damage);
+            HealthChanged?.Invoke(remainingHitPoints);
             if (remainingHitPoints == 0)
             {
                 gameObject.SetActive(false);
@@ -139,11 +147,11 @@ namespace CaveOfGold.Combat
                 {
                     if (playerHealth)
                     {
-                        playerHealth.ReceiveSoldierShot();
+                        playerHealth.ReceiveWeaponShot(rifleDamage);
                     }
                     else
                     {
-                        playerTarget.ReceiveHit();
+                        playerTarget.ReceiveHit(rifleDamage);
                     }
                 }
             }

@@ -18,9 +18,9 @@
 | Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | Implemented |
 | Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | Implemented |
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
-| Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | Revision planned |
+| Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
 | Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | Revision planned |
-| The Iron Warden and bridge finale | Must | Replace the two-opening minimum with higher HP. Keep pull immunity and allow either gun to win | L | Revision planned |
+| The Iron Warden and bridge finale | Must | HP-based defeat implemented in T07-A. Keep pull immunity and either gun viable. Attack cycle revision pending | L | Revision planned |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |

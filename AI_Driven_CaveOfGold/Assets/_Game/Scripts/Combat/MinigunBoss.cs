@@ -12,7 +12,9 @@ namespace CaveOfGold.Combat
         [SerializeField] private Transform shotOrigin;
         [SerializeField] private Transform minigun;
         [SerializeField] private LineRenderer attackLine;
-        [SerializeField, Min(1)] private int maxHealth = 6;
+        [SerializeField, Min(1)] private int maxHealth = 1000;
+        [SerializeField, Min(1)] private int minigunDamage = 10;
+        [SerializeField, Range(0f, 1f)] private float armorBreakFraction = 0.3f;
         [SerializeField, Min(0.01f)] private float attackRange = 9f;
         [SerializeField, Min(0.01f)] private float warningDuration = 0.75f;
         [SerializeField, Min(0.01f)] private float burstDuration = 1.5f;
@@ -25,13 +27,20 @@ namespace CaveOfGold.Combat
         private ShotTarget target;
         private Phase phase;
         private int health;
-        private int openings;
+        private bool armorThresholdReached;
         private float phaseEndsAt;
         private float nextShotAt;
         private float hideTraceAt;
         private Vector3 direction;
 
         internal bool IsDefeated => phase == Phase.Defeated;
+
+        public int CurrentHealth => health;
+        public int MaxHealth => maxHealth;
+        public event System.Action<int> HealthChanged;
+        public event System.Action HealthReset;
+
+        public event System.Action ArmorThresholdReached;
 
         private void Awake()
         {
@@ -54,23 +63,24 @@ namespace CaveOfGold.Combat
         {
             phase = Phase.Idle;
             health = maxHealth;
-            openings = 0;
+            armorThresholdReached = false;
             phaseEndsAt = nextShotAt = hideTraceAt = 0f;
             Aim(Vector3.left);
             target.ClearFlash();
             attackLine.enabled = false;
             gameObject.SetActive(true);
+            HealthReset?.Invoke();
         }
 
-        private void TakeHit()
+        private void TakeHit(int damage)
         {
-            if (health == 1 && openings < 2)
+            health = Mathf.Max(0, health - damage);
+            HealthChanged?.Invoke(health);
+            if (!armorThresholdReached && health <= maxHealth * armorBreakFraction)
             {
-                target.Flash(Color.cyan);
-                return;
+                armorThresholdReached = true;
+                ArmorThresholdReached?.Invoke();
             }
-
-            health--;
             if (health == 0)
             {
                 phase = Phase.Defeated;
@@ -103,7 +113,6 @@ namespace CaveOfGold.Combat
                     if (now >= phaseEndsAt)
                     {
                         phase = Phase.Pause;
-                        openings++;
                         phaseEndsAt = now + pauseDuration;
                         attackLine.enabled = false;
                         break;
@@ -151,7 +160,7 @@ namespace CaveOfGold.Combat
             Vector3 end = ShotEnd(out Collider hit);
             if (hit == playerCollider)
             {
-                player.ReceiveSoldierShot();
+                player.ReceiveWeaponShot(minigunDamage);
             }
             DrawLine(end, new Color(1f, 0.9f, 0.55f), 0.075f);
         }
@@ -194,7 +203,7 @@ namespace CaveOfGold.Combat
             {
                 Phase.Warning => "Warning",
                 Phase.Firing => "Firing",
-                _ => $"Opening {openings}"
+                _ => "Pause"
             };
             GUI.Box(new Rect(Screen.width - 192f, 16f, 176f, 28f), $"Boss {health}/{maxHealth} · {status}");
         }

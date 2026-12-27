@@ -6,7 +6,8 @@ namespace CaveOfGold.Combat
     [RequireComponent(typeof(Rigidbody), typeof(ShotTarget))]
     public sealed class TokenHealth : MonoBehaviour
     {
-        [SerializeField, Min(1)] private int maxHealth = 6;
+        [SerializeField, Min(1)] private int maxHealth = 100;
+        [SerializeField, Min(1)] private int fallDamage = 15;
         [SerializeField, Min(0f)] private float retryDelay = 1f;
         [SerializeField, Min(0f)] private float respawnGrace = 1f;
         [SerializeField] private Behaviour[] gameplayControls;
@@ -22,6 +23,11 @@ namespace CaveOfGold.Combat
         private float flashUntil;
         private bool[] enabledBeforeDeath;
 
+        public int CurrentHealth => health;
+        public int MaxHealth => maxHealth;
+        public event System.Action<int> HealthChanged;
+        public event System.Action HealthReset;
+
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
@@ -31,7 +37,7 @@ namespace CaveOfGold.Combat
             enabledBeforeDeath = new bool[gameplayControls.Length];
         }
 
-        internal void ReceiveSoldierShot() => TakeDamage();
+        internal void ReceiveWeaponShot(int damage) => TakeDamage(damage);
 
         internal void EnterZone(RetryZone zone)
         {
@@ -46,22 +52,23 @@ namespace CaveOfGold.Combat
                 return;
             }
 
-            TakeDamage();
+            TakeDamage(fallDamage);
             if (health > 0)
             {
                 Relocate(zone.Destination);
             }
         }
 
-        private void TakeDamage()
+        private void TakeDamage(int damage)
         {
             if (health == 0 || Time.time < protectedUntil)
             {
                 return;
             }
 
-            health--;
-            shotTarget.ReceiveHit();
+            health = Mathf.Max(0, health - damage);
+            HealthChanged?.Invoke(health);
+            shotTarget.ReceiveHit(damage);
             flashUntil = Time.time + 0.25f;
             if (health > 0)
             {
@@ -90,6 +97,7 @@ namespace CaveOfGold.Combat
                 checkpoint.ResetEncounter();
             }
             RestoreControls();
+            HealthReset?.Invoke();
         }
 
         private void Relocate(Vector3 destination)

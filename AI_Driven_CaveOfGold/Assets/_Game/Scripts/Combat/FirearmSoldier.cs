@@ -16,7 +16,9 @@ namespace CaveOfGold.Combat
         [SerializeField, Min(1)] private int hitPoints = 100;
         [SerializeField, Min(1)] private int rifleDamage = 15;
         [SerializeField, Min(0.01f)] private float attackRange = 12f;
-        [SerializeField, Min(0.01f)] private float warningDuration = 0.6f;
+        [SerializeField, Min(0.01f)] private float warningDuration = 1.45f;
+        [SerializeField, Min(0f)] private float aimLockDuration = 1f;
+        [SerializeField, Min(0f)] private float interruptionImmunity = 1.5f;
         [SerializeField, Min(0f)] private float shotInterval = 1.5f;
         [SerializeField, Min(0f)] private float traceDuration = 0.10f;
 
@@ -26,12 +28,19 @@ namespace CaveOfGold.Combat
         private MaterialPropertyBlock attackColor;
         private int remainingHitPoints;
         private bool warning;
-        private Vector3 lockedDirection;
+        private float immuneUntil;
         private float fireAt;
         private float nextWarningAt;
         private float hideTraceAt;
 
         public int CurrentHealth => remainingHitPoints;
+        public bool IsPreparing => warning;
+        public bool IsAimLocked { get; private set; }
+        public Vector3 AimPoint { get; private set; }
+        public float PreparationProgress => warning ? Mathf.Clamp01(1f - (fireAt - Time.time) / warningDuration) : 0f;
+        public bool IsInterruptionImmune => Time.time < immuneUntil;
+        public event System.Action Fired;
+        public event System.Action Interrupted;
         public int MaxHealth => hitPoints;
         public event System.Action<int> HealthChanged;
         public event System.Action HealthReset;
@@ -53,19 +62,16 @@ namespace CaveOfGold.Combat
         private void OnDisable()
         {
             shotTarget.Hit -= TakeHit;
-            warning = false;
-            attackLine.enabled = false;
+            ClearAttack();
         }
 
         internal void ResetEncounter()
         {
             remainingHitPoints = hitPoints;
-            warning = false;
-            lockedDirection = Vector3.zero;
+            ClearAttack();
+            immuneUntil = 0f;
             fireAt = 0f;
             nextWarningAt = 0f;
-            hideTraceAt = 0f;
-            attackLine.enabled = false;
             shotTarget.ClearFlash();
             if (pullTarget)
             {
@@ -75,7 +81,18 @@ namespace CaveOfGold.Combat
             HealthReset?.Invoke();
         }
 
-        private void TakeHit(int damage)
+        private void ClearAttack()
+        {
+            warning = false;
+            IsAimLocked = false;
+            AimPoint = Vector3.zero;
+            hideTraceAt = 0f;
+            attackLine.enabled = false;
+        }
+
+        private void TakeHit(int damage) => ApplyDamage(damage, Time.time);
+
+        private void ApplyDamage(int damage, float now)
         {
             remainingHitPoints = Mathf.Max(0, remainingHitPoints - damage);
             HealthChanged?.Invoke(remainingHitPoints);
@@ -83,18 +100,36 @@ namespace CaveOfGold.Combat
             {
                 gameObject.SetActive(false);
             }
+            else if (warning && !IsAimLocked && now >= immuneUntil)
+            {
+                immuneUntil = now + interruptionImmunity;
+                CancelPreparation();
+            }
         }
 
-        private void Update()
+        private void CancelPreparation()
+        {
+            ClearAttack();
+            Interrupted?.Invoke();
+        }
+
+        private void Update() => Tick(Time.time);
+
+        private void Tick(float now)
         {
             if (pullTarget && pullTarget.IsReacting)
             {
-                warning = false;
-                attackLine.enabled = false;
+                if (warning)
+                {
+                    CancelPreparation();
+                }
+                else
+                {
+                    attackLine.enabled = false;
+                }
                 return;
             }
 
-            float now = Time.time;
             if (!warning && now >= hideTraceAt)
             {
                 attackLine.enabled = false;
@@ -106,41 +141,54 @@ namespace CaveOfGold.Combat
             }
 
             Vector3 origin = shotOrigin.position;
-            Vector3 offset = playerCollider.bounds.center - origin;
-            bool seesPlayer = offset.sqrMagnitude <= attackRange * attackRange
-                && Trace(origin, offset.normalized, out RaycastHit sightHit)
-                && sightHit.collider == playerCollider;
-
-            if (warning)
+            if (!IsAimLocked)
             {
+                Vector3 target = playerCollider.bounds.center;
+                Vector3 offset = target - origin;
+                bool seesPlayer = offset.sqrMagnitude <= attackRange * attackRange
+                    && Trace(origin, offset.normalized, out RaycastHit sightHit)
+                    && sightHit.collider == playerCollider;
                 if (!seesPlayer)
                 {
-                    warning = false;
-                    attackLine.enabled = false;
+                    if (warning)
+                    {
+                        CancelPreparation();
+                    }
+                    return;
                 }
-                else if (now >= fireAt)
+
+                if (!warning)
                 {
-                    Fire(origin, now);
+                    warning = true;
+                    fireAt = now + warningDuration;
                 }
+                AimPoint = target;
+                IsAimLocked = now >= fireAt - aimLockDuration;
+            }
+
+            if (now >= fireAt)
+            {
+                Fire(origin, now);
                 return;
             }
 
-            if (seesPlayer)
+            Vector3 end = AimPoint;
+            if (IsAimLocked && Trace(origin, (AimPoint - origin).normalized, out RaycastHit obstruction))
             {
-                warning = true;
-                fireAt = now + warningDuration;
-                lockedDirection = offset.normalized;
-                DrawLine(origin, origin + offset, new Color(1f, 0.35f, 0.12f), 0.025f);
+                end = obstruction.point;
             }
+            DrawLine(origin, end, new Color(1f, 0.35f, 0.12f), 0.025f);
         }
 
         private void Fire(Vector3 origin, float now)
         {
             warning = false;
+            IsAimLocked = false;
             nextWarningAt = now + Mathf.Max(0f, shotInterval - warningDuration);
             hideTraceAt = now + traceDuration;
-            Vector3 end = origin + lockedDirection * attackRange;
-            if (Trace(origin, lockedDirection, out RaycastHit hit))
+            Vector3 direction = (AimPoint - origin).normalized;
+            Vector3 end = origin + direction * attackRange;
+            if (Trace(origin, direction, out RaycastHit hit))
             {
                 end = hit.point;
                 if (hit.collider == playerCollider)
@@ -156,6 +204,7 @@ namespace CaveOfGold.Combat
                 }
             }
             DrawLine(origin, end, new Color(1f, 0.85f, 0.55f), 0.065f);
+            Fired?.Invoke();
         }
 
         private bool Trace(Vector3 origin, Vector3 direction, out RaycastHit hit) =>

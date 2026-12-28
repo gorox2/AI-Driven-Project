@@ -962,3 +962,30 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Recompile, test launch and status exited 0. Status reported running while the completed XML showed 18 passed, 0 failed. Controlled Kroskow checks confirmed 3/5 soldier hits and 25/50 Warden hits, shield blocking and yank vulnerability, one armor signal per threshold crossing, exit progression, 15 HP falls, checkpoint retention, full retry, protection and encounter resets. A simulated grapple allowed both weapons to fire and detached on death. Final Console showed 0 errors and 0 warnings.
 - How I verified it: checked the reworked health and damage system in play test.
 - Time spent: 15 mins.
+
+## 2026-12-27 · Session 65 · T07-B rifle soldier combat (draft)
+- Goal: Implement Q193–198 combat timing and expose targeting and animation state.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “Approved. Implement T07-B as planned, run the tests and show me the results. Preserve the unrelated local changes and don’t commit, push or open a PR yet.”
+- What the AI produced: Rifle combat changes, updated acceptance checks, task plan and backlog.
+- Accepted: Developer approved the plan. Playtest pending.
+- Changed (and why): Track Token through the warning, lock a world point for the last 0.15 s and trace against cover at firing. A pre-lock damage interruption gives 1.5 s of interruption immunity while hits still apply. Clear transient state on retry.
+- Rejected: No new design rejections.
+- Agent checks: Live recompile timed out and the Editor connection dropped. An isolated Unity batch run passed all 18 existing Edit Mode tests. Corrected temporary fixture counters, disable handling and overlapping player colliders. Final batch exit 0, 30 passed, 0 failed. The 12 additional checks covered range, cadence, tracking, commitment, cover, damage, immunity, lethal hits, independent soldiers, retry and both guns with simulated swing attachment. Live Play Mode and final Console checks pending.
+- Follow-up prompt: “make the lock before the firing take 1 second”
+- Tuning: Kept 0.45 s of tracking and extended the warning to 1.45 s for a 1 s lock. Updated all nine rifle soldiers in Kroskow and Tests and Placeholders. The 1.5 s firing interval leaves 0.05 s between the shot and the next warning.
+- Follow-up checks: Recompile timed out during reload. The Editor recovered and all 18 Edit Mode tests passed. A controlled check tracked at 0.44 s, held the locked point from 0.46 through 1.44 s despite movement, fired at 1.45 s and started the next warning by 1.51 s. Final Console showed 0 errors and 0 warnings. Play Mode pending.
+- How I verified it: checked that the intended behaviour is correctly implemented through play test.
+- Time spent: 10 mins.
+
+## 2026-12-27 · Session 66 · Gameplay prefabs (draft)
+- Goal: Share actors, anchors, pickups and retry triggers across both scenes while preserving behavior.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompt: “Approved, including pickups and checkpoint and recovery triggers. Save the plan and acceptance checklist and implement it”
+- What the AI produced: Eight prefabs, 27 Kroskow instances, 13 prototype instances, a plan and acceptance checklist.
+- Accepted: Developer approved the scope. Developer playtest pending.
+- Changed (and why): Moved pickup components and markers into dedicated child roots to keep the car and test bays scene-owned. Preserved scene-specific bindings and removed two extra prototype children introduced by conversion. The task branch carries the uncommitted T07-B baseline.
+- Rejected: No new design rejections.
+- Agent checks: Reopened both scenes and compared serialized settings, transforms and reference targets with the baseline. No differences after accounting for pickup nesting and Unity object IDs. Zero missing links. Unity test XML showed 18 passed, 0 failed. Controlled Play Mode checks in both scenes covered pickups, swing and SMG fire, rifle damage and cover, shield opening, fall recovery, checkpoint scope, inventory retention and boss exit. Kroskow also passed climbing, car reminder, gate reset and Warden phase checks. Final Console showed 0 errors and 0 warnings. Full route playtest pending.
+- How I verified it: checked that all the GOs that should be done as prefabs in the scene where turned to prefabs and remained with the same logic and place as before.
+- Time spent: 15 mins.

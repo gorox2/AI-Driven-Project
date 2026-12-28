@@ -5,7 +5,7 @@ namespace CaveOfGold.Combat
     [RequireComponent(typeof(ShotTarget))]
     public sealed class MinigunBoss : MonoBehaviour
     {
-        private enum Phase { Idle, Warning, Firing, Pause, Defeated }
+        public enum Phase { Idle, SpinUp, Firing, Recovery, Defeated }
 
         [SerializeField] private TokenHealth player;
         [SerializeField] private Collider playerCollider;
@@ -16,8 +16,8 @@ namespace CaveOfGold.Combat
         [SerializeField, Min(1)] private int minigunDamage = 10;
         [SerializeField, Range(0f, 1f)] private float armorBreakFraction = 0.3f;
         [SerializeField, Min(0.01f)] private float attackRange = 9f;
-        [SerializeField, Min(0.01f)] private float warningDuration = 0.75f;
-        [SerializeField, Min(0.01f)] private float burstDuration = 1.5f;
+        [SerializeField, Min(0.01f)] private float warningDuration = 1.5f;
+        [SerializeField, Min(0.01f)] private float burstDuration = 4f;
         [SerializeField, Min(0.01f)] private float pauseDuration = 2.5f;
         [SerializeField, Min(0.01f)] private float shotInterval = 0.45f;
         [SerializeField, Min(0f)] private float trackingDegreesPerSecond = 32f;
@@ -32,7 +32,11 @@ namespace CaveOfGold.Combat
         private float nextShotAt;
         private float hideTraceAt;
         private Vector3 direction;
+        private Vector3 lastVisiblePoint;
 
+        public Phase AttackPhase => phase;
+        public bool IsFiring => phase == Phase.Firing;
+        public Vector3 AimDirection => direction;
         internal bool IsDefeated => phase == Phase.Defeated;
 
         public int CurrentHealth => health;
@@ -65,6 +69,7 @@ namespace CaveOfGold.Combat
             health = maxHealth;
             armorThresholdReached = false;
             phaseEndsAt = nextShotAt = hideTraceAt = 0f;
+            lastVisiblePoint = default;
             Aim(Vector3.left);
             target.ClearFlash();
             attackLine.enabled = false;
@@ -75,6 +80,11 @@ namespace CaveOfGold.Combat
         private void TakeHit(int damage)
         {
             health = Mathf.Max(0, health - damage);
+            if (health == 0)
+            {
+                phase = Phase.Defeated;
+                attackLine.enabled = false;
+            }
             HealthChanged?.Invoke(health);
             if (!armorThresholdReached && health <= maxHealth * armorBreakFraction)
             {
@@ -83,43 +93,53 @@ namespace CaveOfGold.Combat
             }
             if (health == 0)
             {
-                phase = Phase.Defeated;
                 gameObject.SetActive(false);
             }
         }
 
-        private void Update()
+        private void Update() => Tick(Time.time, Time.deltaTime);
+
+        private void Tick(float now, float deltaTime)
         {
-            float now = Time.time;
-            Vector3 offset = playerCollider.bounds.center - shotOrigin.position;
+            if (phase == Phase.Recovery && now >= phaseEndsAt)
+            {
+                phase = Phase.Idle;
+            }
+
             switch (phase)
             {
                 case Phase.Idle:
-                    if (offset.sqrMagnitude <= attackRange * attackRange &&
-                        Trace(offset.normalized, out RaycastHit sight) && sight.collider == playerCollider)
+                    if (ObservePlayer())
                     {
-                        BeginWarning(offset.normalized, now);
+                        phase = Phase.SpinUp;
+                        phaseEndsAt = now + warningDuration;
+                        Aim((lastVisiblePoint - shotOrigin.position).normalized);
+                        DrawWarning();
                     }
                     break;
-                case Phase.Warning:
+                case Phase.SpinUp:
+                    Track(deltaTime);
                     if (now >= phaseEndsAt)
                     {
                         phase = Phase.Firing;
                         phaseEndsAt = now + burstDuration;
                         Fire(now);
                     }
+                    else
+                    {
+                        DrawWarning();
+                    }
                     break;
                 case Phase.Firing:
                     if (now >= phaseEndsAt)
                     {
-                        phase = Phase.Pause;
+                        phase = Phase.Recovery;
                         phaseEndsAt = now + pauseDuration;
                         attackLine.enabled = false;
                         break;
                     }
 
-                    Aim(Vector3.RotateTowards(direction, offset.normalized,
-                        trackingDegreesPerSecond * Mathf.Deg2Rad * Time.deltaTime, 0f));
+                    Track(deltaTime);
                     if (now >= nextShotAt)
                     {
                         Fire(now);
@@ -129,20 +149,31 @@ namespace CaveOfGold.Combat
                         attackLine.enabled = false;
                     }
                     break;
-                case Phase.Pause:
-                    if (now >= phaseEndsAt)
-                    {
-                        BeginWarning(offset.normalized, now);
-                    }
-                    break;
             }
         }
 
-        private void BeginWarning(Vector3 aim, float now)
+        private bool ObservePlayer()
         {
-            phase = Phase.Warning;
-            phaseEndsAt = now + warningDuration;
-            Aim(aim);
+            Vector3 point = playerCollider.bounds.center;
+            Vector3 offset = point - shotOrigin.position;
+            if (offset.sqrMagnitude > attackRange * attackRange ||
+                !Trace(offset.normalized, out RaycastHit sight) || sight.collider != playerCollider)
+                return false;
+
+            lastVisiblePoint = point;
+            return true;
+        }
+
+        private void Track(float deltaTime)
+        {
+            ObservePlayer();
+            Vector3 desired = (lastVisiblePoint - shotOrigin.position).normalized;
+            Aim(Vector3.RotateTowards(direction, desired,
+                trackingDegreesPerSecond * Mathf.Deg2Rad * deltaTime, 0f));
+        }
+
+        private void DrawWarning()
+        {
             DrawLine(ShotEnd(out _), new Color(1f, 0.42f, 0.15f), 0.025f);
         }
 
@@ -201,9 +232,9 @@ namespace CaveOfGold.Combat
 
             string status = phase switch
             {
-                Phase.Warning => "Warning",
+                Phase.SpinUp => "Spin-up",
                 Phase.Firing => "Firing",
-                _ => "Pause"
+                _ => "Recovery"
             };
             GUI.Box(new Rect(Screen.width - 192f, 16f, 176f, 28f), $"Boss {health}/{maxHealth} · {status}");
         }

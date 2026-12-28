@@ -61,6 +61,33 @@ namespace CaveOfGold.Hook
 
         internal void UnlockEnemyPull() => HasEnemyPull = true;
 
+#if UNITY_EDITOR
+        public bool EditorHook
+        {
+            get => HasHook;
+            set
+            {
+                if (!value)
+                {
+                    ClearAttachments();
+                    HasEnemyPull = false;
+                }
+                HasHook = value;
+            }
+        }
+
+        public bool EditorEnemyPull
+        {
+            get => HasEnemyPull;
+            set
+            {
+                if (value) AcquireHook();
+                else if (attachedPullTarget && attachedPullTarget.IsEnemy) EndPull();
+                HasEnemyPull = value;
+            }
+        }
+#endif
+
         internal void AcquireHook()
         {
             HasHook = true;
@@ -391,7 +418,9 @@ namespace CaveOfGold.Hook
             rope.enabled = true;
         }
 
-        private void OnDisable()
+        private void OnDisable() => ClearAttachments();
+
+        private void ClearAttachments()
         {
             SetHighlight(null);
             SetPullHighlight(null);

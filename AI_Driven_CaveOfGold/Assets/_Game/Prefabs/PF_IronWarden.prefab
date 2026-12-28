@@ -689,8 +689,8 @@ MonoBehaviour:
   minigunDamage: 10
   armorBreakFraction: 0.3
   attackRange: 9
-  warningDuration: 0.75
-  burstDuration: 1.5
+  warningDuration: 1.5
+  burstDuration: 4
   pauseDuration: 2.5
   shotInterval: 0.45
   trackingDegreesPerSecond: 32

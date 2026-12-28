@@ -40,7 +40,7 @@ Use the proposed `Kroskow` scene and ordinary player inputs. Start a fresh run f
 - **Approved pickup order.** The hook at the car becomes collectible only after Token reaches the dead end and delivers the reminder. The return trip starts from the same dead end the hook later solves.
 - A lethal hit before the first checkpoint returns Token to the initial spawn. Collected unlocks survive retries. A fresh run restores the original locks, pickups, and one-time tutorial state.
 - The street checkpoint resets only its assigned enemies and the shield passage gate. The boss checkpoint resets only the boss encounter. The tutorial grant belongs to the player's run, so a replayed fight does not replay its cutscene.
-- Keep the prototype boss's warning, burst, and pause behavior. The second-pause defeat rule starts over after every boss retry.
+- Use the shared Warden cycle. Retry resets health, targeting, attack timing and the armor event. Zero HP defeats the Warden in any phase.
 
 ## Examples
 

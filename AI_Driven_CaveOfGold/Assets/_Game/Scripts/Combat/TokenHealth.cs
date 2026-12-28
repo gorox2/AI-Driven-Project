@@ -89,6 +89,21 @@ namespace CaveOfGold.Combat
             }
 
             body.isKinematic = false;
+            Respawn();
+        }
+
+#if UNITY_EDITOR
+        public void StartAtCheckpoint(RetryZone zone)
+        {
+            if (health == 0 || (zone && !zone.IsCheckpoint)) return;
+            SuspendControls();
+            checkpoint = zone;
+            Respawn();
+        }
+#endif
+
+        private void Respawn()
+        {
             Warp(checkpoint ? checkpoint.Destination : initialSpawn);
             health = maxHealth;
             protectedUntil = Time.time + respawnGrace;

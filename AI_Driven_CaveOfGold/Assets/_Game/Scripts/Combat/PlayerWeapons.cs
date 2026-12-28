@@ -47,6 +47,22 @@ namespace CaveOfGold.Combat
 
         internal void UnlockSmg() => HasSmg = true;
 
+#if UNITY_EDITOR
+        public bool EditorSmg
+        {
+            get => HasSmg;
+            set
+            {
+                HasSmg = value;
+                if (value || !smgEquipped) return;
+                smgTriggerHeld = shotRequested = false;
+                CompleteSwitch();
+                SelectWeapon(false, Time.time);
+                CompleteSwitch();
+            }
+        }
+#endif
+
         private void Awake()
         {
             body = GetComponent<Rigidbody>();

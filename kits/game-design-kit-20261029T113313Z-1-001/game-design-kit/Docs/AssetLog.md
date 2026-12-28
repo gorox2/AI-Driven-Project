@@ -272,3 +272,53 @@ Kept the original AN_Soldier_RifleGrip.anim identity and its two grip curves. Th
 From the repository root run Blender 5.2.2 with `-b --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 -P Tools/Blender/export_soldier.py -- NEW_EXPORT_FOLDER`. The archived source suffices for model export. Keep materials.json in that output folder outside Unity. Reimport verified 30 bones, 14,822 triangles, RifleRear and RifleSupport. All three PNG hashes matched Unity.
 
 With the same flags use `-P Tools/Blender/check_soldier.py -- NEW_PROOF_FOLDER --rifle-fit 70` for the neutral deformation sheet. Frame 40 applies the existing adapted Fixing_Kneeling sample with grips off. The front boot and rear knee align visually with the floor without obvious collapse at gameplay scale. This is a static regression sample. Use the dedicated Jogging clip for locomotion.
+
+
+## T08-B/C · Blender review · 2026-12-29
+
+WPN-03 uses weapon 10 from [Syntaxes of Play](https://synofplay.itch.io/low-poly-firearms-pack-10-game-ready-weapons-cc0), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Editing, redistribution and commercial use permitted. Credit optional, retained here. Free archive lowpoly-guns-synop.zip SHA-256 0f4827c9fc8302845ade2ea05222a2ec3d2f202e1e322df0cb23f4899718fed. Extracted only the M1 files.
+
+| File | Source and changes |
+|---|---|
+| ArtSource/Equipment/BattleRifle/Originals/v01/m1garand-style.fbx | Unchanged CC0 original. SHA-256 734eb73749fa9bbab6c3551ee210600730ad8b096619fadc858a82652e76b98f. |
+| ArtSource/Equipment/BattleRifle/Originals/v01/tex/m1garand.jpg | Unchanged CC0 256 × 256 texture. SHA-256 d81fa9a0afd5fe47bc422a0136b9deb4de17eb621724222cf11fd700304b3cfd. |
+| T08BC/v6.py | External Blender 5.2.2 review script. Adapted the existing soldier arm solve and grip deformation, modeled the shield and visor and fitted the M1. |
+| T08BC/v6/Rifle.blend | External editable RifleFit03 review with the textured M1 and three reference points. 15,282 equipped triangles. |
+| T08BC/v6/Shield.blend | External editable Study_Guard review with procedural EQP-03 and CHR-04, one grip shape and exposure motion. 16,862 equipped triangles. |
+| T08BC/v6/Poses.png | External gameplay-scale comparison at 108 pixels per metre. Cycles and Pillow. |
+
+Both previews inherit the T08-A Tactical_Beard CC BY 4.0 credit and modifications, Quaternius CC0 and Marionette terms recorded above. Developer approved both fits and the rifle triangle overage.
+
+## T08-B/C · Unity review · 2026-12-29
+
+Paths below start at Assets/Art. Blender 5.2.2 exports and Unity 6000.3.28f1 Editor assembly. Same sources and terms as above. External review scripts in T08BC include export.py, fix.py, Stage.cs, Setup.cs, Probe.cs, Assembly.cs and Verify2.cs.
+
+| File | Source and changes |
+|---|---|
+| Weapons/BattleRifle/SM_BattleRifle.fbx | WPN-03, transformed original with stock and barrel aligned to RifleFit03. |
+| Weapons/BattleRifle/T_BattleRifle.jpg | WPN-03, unchanged original texture. |
+| Weapons/BattleRifle/M_BattleRifle.mat | URP Lit, original texture and satin finish. |
+| Equipment/Shield/SM_Shield.fbx | EQP-03, handle pivot. Corrected emblem winding in external T08BC/v7/Shield.blend. |
+| Equipment/Shield/M_ShieldGunmetal.mat | URP Lit plate. |
+| Equipment/Shield/M_ShieldRim.mat | URP Lit reinforcement. |
+| Equipment/Shield/M_Visor.mat | URP Lit tinted window and visor. |
+| ArtSource/Characters/Soldier/Animations/v02/SK_ShieldGrip.fbx | Face shape transfer source from the shield study. Archived outside Unity. SHA-256 `01a3c9621d083bdd97f95f71e2ebe14a8e059d2247662510e28e7dc67bd9a456`. |
+| Equipment/Shield/SK_ShieldFace.asset | Shared Face mesh copy with ShieldGrip deltas and original skin weights. |
+| Characters/Soldier/SM_Soldier_Visor.fbx | CHR-04, head-mounted half visor and pivots. |
+| ArtSource/Characters/Soldier/Animations/v02/AN_Soldier_GuardBreak.fbx | 91-frame Humanoid motion source from the shield study. Archived outside Unity. SHA-256 `8f9ed2223364bd33d1c31a3f09b7723fde86939c5cb7ed28a3272895bd971a3f`. |
+| Characters/Soldier/Animations/AN_Soldier_GuardBreak.anim | Standalone motion with ShieldGrip curve. |
+| Characters/Shared/PF_RifleSoldier.prefab | CHR-07, shared soldier with rifle offset, grips and muzzle. |
+| Characters/Shared/PF_ShieldSoldier.prefab | CHR-07, shared soldier with shield and visor offsets and grip mesh. |
+| T08BC/Unity3.png | External gameplay-scale comparison, cropped from 1920 × 1080 Unity preview captures. |
+
+## T08-B/C · Approved production sources · 2026-12-29
+
+The developer approved both Unity variants. Blender 5.2.2 editable sources retain the T08-A credits and permissions above. Both use packed textures. Reimport matched the five FBXs used in Unity, including the 91-frame motion and shield grip.
+
+| Repository file | Source and changes |
+|---|---|
+| ArtSource/Characters/Soldier/Blender/v04/Variants/Rifle.blend | RifleFit03 with CC0 M1 geometry and texture, adjusted grip and muzzle references. SHA-256 `3c7333dc05c65f310922800d5497fb3798380cc4bb951dd1931028db564db335`. |
+| ArtSource/Characters/Soldier/Blender/v04/Variants/Shield.blend | Study_Guard with procedural shield, visor, corrected emblem faces, grip and exposure action. SHA-256 `24f147cb0ffd4b903088b04261a33657aa4535131d70f37f581fb62c7119b506`. |
+| Tools/Blender/export_soldier_variants.py | Scripted FBX export and attachment reference sampling from the two v04 files. |
+
+From the repository root use Blender 5.2.2 with `-b --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 -P Tools/Blender/export_soldier_variants.py -- NEW_OUTPUT_FOLDER`. Keep the three reference tables and both transfer FBXs outside Unity. The standalone clip and mesh have no dependency on those imports.

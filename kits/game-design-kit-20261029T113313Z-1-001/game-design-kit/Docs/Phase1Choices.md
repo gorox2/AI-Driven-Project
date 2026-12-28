@@ -116,8 +116,8 @@ This is a historical index of the 242 numbered design questions in the Phase 1 d
 | Q88 | Military battle rifle design | black synthetic battle rifle, with a matte charcoal stock, black handguard, gunmetal receiver, iron sights and a short detachable magazine. This supersedes the earlier wooden-stock proposal. **The later Q232 source and reviewed WPN-03 return to wood.** |
 | Q89 | Firearm soldier combat stance | Low-ready stance, raising the rifle to the shoulder during the existing 0.6-second attack warning, followed by firing and recovery. |
 | Q90 | Defeated enemy equipment | Defeated soldiers' rifles and shields fall beside their bodies through predefined animations. Equipment remains non-interactive and resets with its assigned encounter. |
-| Q91 | The Iron Warden's model modularity | The Iron Warden will use an armored base character with detachable shoulder and chest plates, separate minigun, ammunition backpack and feed belt. |
-| Q92 | Armor-breaking sequence | All three armor plates detach simultaneously at 30% HP, accompanied by sparks, localized smoke and metallic cracking sounds. Armor is restored upon checkpoint retry. |
+| Q91 | The Iron Warden's model modularity | The Iron Warden will use an armored base character with detachable shoulder, chest and thigh armor, separate minigun, ammunition backpack and feed belt. |
+| Q92 | Armor-breaking sequence | The chest, shoulder and thigh assemblies detach simultaneously at 30% HP, accompanied by sparks, localized smoke and metallic cracking sounds. Armor is restored upon checkpoint retry. |
 | Q93 | The Iron Warden's minigun design | Six exposed rotating barrels with reinforced gunmetal housing, procedural spin-up and spin-down animations, and restrained crimson markings. |
 | Q94 | Ammunition feed belt | Curved ammunition belt mesh with simple procedural deformation, following the minigun's aiming movement. A fixed curved belt remains our fallback. |
 | Q95 | The Iron Warden's attack animations | Braced firing stance with deliberate weapon movement, procedural barrel rotation and recovery synchronized with the existing attack cycle. |

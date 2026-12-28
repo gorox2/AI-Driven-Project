@@ -20,7 +20,7 @@
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
 | Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
 | Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T07-B combat implemented, playtest and final visuals pending |
-| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, playtest and presentation pending |
+| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. Gameplay integration, animation, effects and playtest pending. |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
@@ -63,7 +63,7 @@ Use the [production handbook](AssetProduction.md) for detailed checks. Phase 1.1
 | Phase | Work and dependency | Evidence to collect |
 |---|---|---|
 | 2 | Test Token and the grappling launcher against approved references | At 1 Unity unit per metre, verify scale, rig, hand fit, aim and swing in the gameplay camera. Decide vehicle sourcing after this trial. |
-| 3 | Reuse the validated rig workflow for soldiers and the Warden. Fit equipment and revise combat | Test both guns, shield pulls, rifle warnings and minigun tracking. At low HP all three plates detach once with sparks and smoke. Fire continues. Use metallic impacts and sound without a separate armor meter. |
+| 3 | Reuse the validated rig workflow for soldiers and the Warden. Fit equipment and revise combat | Test both guns, shield pulls, rifle warnings and minigun tracking. At low HP chest, shoulder and thigh assemblies detach once with sparks and smoke. Fire continues. Use metallic impacts and sound without a separate armor meter. |
 | 4 | Fit modular 3D streets and interiors to the existing route | Check three painted layers per environment, parallax, baked light and selective real-time lights. Verify cover, both checkpoints, tunnel rejoin and bridge swings. |
 | 5 | Connect the menu, HUD and tutorials to gameplay states | Replace the forced pull tutorial with first-use prompts that dismiss on success and stay dismissed through retries. Check automatic saves, return confirmation and scrollable credits. Unconfirmed display changes revert after 15 real-time seconds even while paused. |
 | 6 | Add procedural and licensed audio to game events | Hear each action and key event, shared ambience, one publishable gameplay track and distinct coded win and loss jingles. Menu music is optional. |

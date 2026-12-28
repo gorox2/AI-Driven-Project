@@ -89,7 +89,7 @@ Questions 20–24 and their replies settle the previous gaps. Q22 selected balan
 
 **1.3, military.** Fictional recurring authoritarian force inspired by the 1960s–80s. No approved faction name. Replace historical symbols with the black split hexagon and central diamond on both crimson upper-arm patches. Repeat insignia on helmet, shield, vehicles and installations with context-appropriate colors. Subtle crimson collar accents. Shared 1.80 m including helmet, same face, forest-green uniform, black leather harness and pouches. Separate rounded matte green flared steel helmet with worn rim and black leather strap. Rifle soldier has exposed face. Guard adds tinted half visor over eyes and reinforced matte gunmetal 85 × 145 cm shield with angled corners, protected window and crimson emblem.
 
-**Warden.** 2.10 m armored. Enclosed steel helmet, dark faceplate, dim narrow crimson visor, heavy bolted industrial plates with restrained crimson marks. Separate shoulder and chest pieces, backpack, six exposed rotating barrels in reinforced gunmetal housing and curved feed belt. Deform belt simply with aim, use a fixed curve if needed.
+**Warden.** 2.10 m armored. Enclosed steel helmet, dark faceplate, dim narrow crimson visor, heavy bolted industrial plates with restrained crimson marks. Detachable shoulder, chest and thigh assemblies, backpack, six exposed rotating barrels in reinforced gunmetal housing and curved feed belt. Deform belt simply with aim, use a fixed curve if needed.
 
 ## Kroskow and the escape
 

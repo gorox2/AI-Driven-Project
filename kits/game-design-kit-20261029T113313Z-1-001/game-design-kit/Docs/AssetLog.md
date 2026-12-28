@@ -322,3 +322,43 @@ The developer approved both Unity variants. Blender 5.2.2 editable sources retai
 | Tools/Blender/export_soldier_variants.py | Scripted FBX export and attachment reference sampling from the two v04 files. |
 
 From the repository root use Blender 5.2.2 with `-b --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 -P Tools/Blender/export_soldier_variants.py -- NEW_OUTPUT_FOLDER`. Keep the three reference tables and both transfer FBXs outside Unity. The standalone clip and mesh have no dependency on those imports.
+
+## T08-D1 · Blender review · 2026-12-29
+
+| File | Source, terms and changes |
+|---|---|
+| [IronWarden.blend](../../../../ArtSource/Characters/IronWarden/Blender/v01/IronWarden.blend) | CHR-05/06 and WPN-04/05, Style K. Blender 5.2.2 LTS derivative of T08-A v03 RifleFit03 with packed maps, scaled rig, revised brace, new helmet, armor, pack, procedural gun and fixed belt. Credit [WW2 German Wehrmacht Soldier](https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff) by Tactical_Beard under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain author, links and changes with distribution. Inherited AN-01 Quaternius Standard pose data, CC0. No M134 download or paid inputs. |
+| [IronWarden.blend v02](../../../../ArtSource/Characters/IronWarden/Blender/v02/IronWarden.blend) | Same Blender version, IDs and Tactical_Beard CC BY 4.0 credit and inherited CC0 pose terms as v01. Revised black finish, smoothed armor, four fixed thigh plates and evaluated crown height. No new sources. |
+| [IronWarden.blend v03](../../../../ArtSource/Characters/IronWarden/Blender/v03/IronWarden.blend) | Same Blender version, IDs, credits and licenses as v02. Detachable armor collection includes chest, shoulders and both thigh assemblies with hardware. No new inputs. |
+| [build_iron_warden.py](../../../../Tools/Blender/build_iron_warden.py) | Project-authored Blender 5.2.2 modeling and fit script using the existing soldier reach method and shield emblem. No new external dependencies or separate equipment credit. |
+
+## T08-D1 · Approved Unity visual · 2026-12-29
+
+Approved Blender v03. Unity 6000.3.28f1, URP Lit. Paths below are relative to Assets/Art except the linked exporter. The body retains the Tactical_Beard CC BY 4.0 credit above. Equipment and materials are project-created with Blender 5.2.2 and Unity. No new outside assets. The fixed belt fits the static brace only. Developer approved both Unity configurations on 2026-12-29. Final visual variant uses 33,220 active triangles intact.
+
+| File | Source and changes |
+|---|---|
+| [export_iron_warden.py](../../../../Tools/Blender/export_iron_warden.py) | Uses export_soldier_variants.py for evaluated mesh export, with temporary color and pose tables outside Assets. |
+| Characters/Shared/PF_IronWardenVisual.prefab | CHR-05/07. Scaled SK_Soldier Humanoid variant, original headgear disabled, modular gear and grip, belt, barrel and muzzle references. |
+| Characters/IronWarden/M_Warden_blackoxide.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/M_Warden_bluedsteel.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/M_Warden_brushededges.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/M_Warden_live.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/M_Warden_rubber.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/M_Warden_tarnishedbrass.mat | MAT-01, URP Lit from v03 surface values. |
+| Characters/IronWarden/SM_Warden_BracerL.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_BracerR.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_Chest.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_GreaveL.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_GreaveR.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_Helmet.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_Pack.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_ShoulderL.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_ShoulderR.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_ThighL.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_ThighR.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_Underplate.fbx | CHR-06, v03 bone-mounted module. |
+| Characters/IronWarden/SM_Warden_Visor.fbx | CHR-06, v03 bone-mounted module. |
+| Weapons/Minigun/SM_BarrelAssembly.fbx | WPN-04, v03 independent weapon module. |
+| Weapons/Minigun/SM_FeedBelt.fbx | WPN-05, fixed brace curve. |
+| Weapons/Minigun/SM_Minigun.fbx | WPN-04, v03 independent weapon module. |

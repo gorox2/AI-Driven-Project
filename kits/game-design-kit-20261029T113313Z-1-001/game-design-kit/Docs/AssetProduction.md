@@ -56,7 +56,7 @@ Run reviewed scripts against a working copy. Record input version, tool version,
 
 Use one clothed body, separate sculpted hair and functional equipment. Beard detail follows the face texture. Preserve a head attachment if practical. Fit an existing rights-cleared human skeleton, bind automatically and correct weights with scripts. No facial rig, hair simulation or cloth simulation.
 
-**Military family.** The selected Tactical_Beard source is unrigged. Apply the same skeleton workflow. Remove historical insignia from geometry and every relevant texture on the derivative. Fit new helmet, harness, patches and visor. Derive the Warden from the body, refit proportions and armor, and repeat pose checks at 2.10 m. Keep the three breakaway plates separate.
+**Military family.** The selected Tactical_Beard source is unrigged. Apply the same skeleton workflow. Remove historical insignia from geometry and every relevant texture on the derivative. Fit new helmet, harness, patches and visor. Derive the Warden from the body, refit proportions and armor, and repeat pose checks at 2.10 m. Keep the breakaway chest, shoulder and thigh assemblies separate.
 
 Generate side/front pose sheets for idle, running, crouch, kneeling, elbow and knee bends, overhead reach, twist and aimed grip. Include Token hanging, shield displacement and Warden bracing. Fix visible clipping and collapsing joints. Minor close-up-only flaws can remain documented.
 
@@ -76,7 +76,7 @@ Preserve [checkpoint ownership](Specs/health-death-and-checkpoint-retry.md), unl
 
 - A missed swing or fall costs 15 HP. Configure this independently of the rifle, which also starts at 15 damage. The low-health warning starts at 25 HP or below.
 - Soldier raises the rifle from low ready. Track, then lock for about 0.15 s. Lost sight cancels before lock. A hit before lock cancels preparation unless within the configurable 1.5 s interruption immunity. After lock, fire at the committed point unless defeated. Cover intercepts shots.
-- Warden uses higher health in place of the prototype's minimum two openings. Use 1.5 s spin-up, 4 s sustained fire and 2.5 s recovery. Commit at spin-up, track with limited turn speed, target the last visible point while hidden, and reacquire when exposed. Wait for contact after recovery. No interruption on armor break. On first reaching or crossing below 30% HP (300 of 1,000), release all three plates once with sparks and smoke. No extra armor meter.
+- Warden uses higher health in place of the prototype's minimum two openings. Use 1.5 s spin-up, 4 s sustained fire and 2.5 s recovery. Commit at spin-up, track with limited turn speed, target the last visible point while hidden, and reacquire when exposed. Wait for contact after recovery. No interruption on armor break. On first reaching or crossing below 30% HP (300 of 1,000), release the full detachable set once with sparks and smoke. No extra armor meter.
 - Reconcile these targets with [boss](Specs/minigun-boss-and-escape.md), [rifle](Specs/firearm-soldier.md) and [switching](Specs/smg-unlock-and-switching.md) specs before implementing. Verify both weapons can finish the fight and reset restores plates and state.
 
 ## 7. Weapons and equipment

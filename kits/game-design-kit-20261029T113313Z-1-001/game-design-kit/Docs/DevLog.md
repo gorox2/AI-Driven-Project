@@ -989,3 +989,15 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Reopened both scenes and compared serialized settings, transforms and reference targets with the baseline. No differences after accounting for pickup nesting and Unity object IDs. Zero missing links. Unity test XML showed 18 passed, 0 failed. Controlled Play Mode checks in both scenes covered pickups, swing and SMG fire, rifle damage and cover, shield opening, fall recovery, checkpoint scope, inventory retention and boss exit. Kroskow also passed climbing, car reminder, gate reset and Warden phase checks. Final Console showed 0 errors and 0 warnings. Full route playtest pending.
 - How I verified it: checked that all the GOs that should be done as prefabs in the scene where turned to prefabs and remained with the same logic and place as before.
 - Time spent: 15 mins.
+
+## 2026-12-28 · Session 67 · T07-C Iron Warden and Editor development menu (draft)
+- Goal: Revise Warden combat and speed up checkpoint and equipment testing.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “Approved. Implement T07-C as planned, run the automated tests and controlled Play Mode checks, and show me the results.” “also make me a cheat menu for development only in the editor”
+- What the AI produced: Updated boss controller and shared prefab, eight Edit Mode cases, an Editor window, acceptance checks, plan and backlog.
+- Accepted: Developer approved the combat plan and requested the Editor menu. Gameplay acceptance pending.
+- Changed (and why): Remember the last visible point to prevent tracking through cover. Gate each cycle on sight. Reuse the retry path for checkpoint jumps and keep unlock changes local to Play Mode.
+- Rejected: No design changes rejected.
+- Agent checks: Pipeline lost the first compile response during reload. Recompile succeeded. Test status stayed running but XML and runner log confirmed 26 passed, 0 failed. Corrected the temporary menu check to attach its UI to a live window. Both scenes passed controlled tracking, solid cover, recovery, damage, armor, lethal phases, pull exclusion, retry, exit and menu checks. Live spin-up, fire and recovery measured 1.505/4.002/2.502 s in Kroskow and 1.503/4.004/2.504 s in the prototype. Play Mode Console showed 0 errors and 0 warnings. Full route playtest pending.
+- How I verified it: i checked the development menu and checked that it works correctly. also checked that the boss behaviour is implemented as intended in play test.
+- Time spent: 15 mins

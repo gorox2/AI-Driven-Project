@@ -15,6 +15,10 @@ namespace CaveOfGold.Combat
 
         internal Vector3 Destination => destination.position;
 
+#if UNITY_EDITOR
+        public bool IsStartPoint => IsCheckpoint && destination;
+#endif
+
         private void OnTriggerEnter(Collider other)
         {
             if (other.attachedRigidbody && other.attachedRigidbody.TryGetComponent(out TokenHealth token))

@@ -64,7 +64,7 @@ Questions 20–24 and their replies settle the previous gaps. Q22 selected balan
 
 ## Encounters
 
-**Rifle soldier.** Raise from low ready to the shoulder during the warning. A thin translucent crimson line intensifies, stops at cover and disappears on firing or interruption. Track until about 0.15 s before firing. Losing sight before lock cancels. Damage before lock interrupts preparation, then grants about 1.5 s immunity to further interruptions only. Damage and flinch still apply. After lock, commit to the point unless killed. Intervening cover can take the shot.
+**Rifle soldier.** Raise from low ready to the shoulder during the warning. A thin translucent crimson line intensifies, stops at cover and disappears on firing or interruption. T07-B tuning supersedes Q89 and Q195. Track for 0.45 s, then lock for 1 s before firing. The full warning lasts 1.45 s. Losing sight before lock cancels. Damage before lock interrupts preparation, then grants about 1.5 s immunity to further interruptions only. Damage and flinch still apply. After lock, commit to the point unless killed. Intervening cover can take the shot.
 
 **Shield soldier.** One-handed guard, free arm behind the shield, no shooting. Pull outward and downward to expose the torso for two seconds, then recover deliberately. Both ordinary roles share a short death motion. Animate separate rifle and shield drops beside them. Bodies and equipment stay inert until their encounter resets.
 

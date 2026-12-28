@@ -167,3 +167,108 @@ No third-party pack assets acquired for EQP-01. Build credits from actual use. D
 - For fonts retain the full [Cormorant Garamond notice](https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/OFL.txt) and [Source Sans 3 notice](https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt). List families, authors and license in the credits.
 - Record [CC0](https://creativecommons.org/publicdomain/zero/1.0/) provenance even when attribution is optional. Preserve course disclosure for every generated, licensed or code-created asset.
 - Compare required wording against the scrollable credits screen and shipped notices. Check every file in `Assets/Art/`, `Assets/Audio/`, `Assets/Models/` if present, and any other production location against the register.
+
+## CHR-03 · T08-A Blender review · 2026-12-28
+
+All paths below relative to `ArtSource/Characters/Soldier/`. Credit [WW2 German Wehrmacht Soldier](https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff) by Tactical_Beard, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sketchfab listing and license checked. Carry this credit, link and changes into distribution. Pose data from [Quaternius Universal Animation Library Standard](https://quaternius.itch.io/universal-animation-library), CC0, local AN-01 source above. No paid generation.
+
+| File | Method and evidence |
+|---|---|
+| Tactical_Beard/Originals/v01/model.zip | Unchanged DAE and 20 JPEGs, CRC and extracted bytes checked. SHA-256 b6f386a58637c36c7e96969a428b5c5c5b090c0469e3df7454835e4716a562a4 |
+| Tactical_Beard/Originals/v01/ww2_german_wehrmacht_soldier.glb | Unchanged Sketchfab conversion, 38,689 triangles. SHA-256 e5a652f41a4f4ae211c4bbec41174b4e3945dc1ca5631eab2586de7c3b40c04b |
+| Blender/v01/Soldier.blend | Blender 5.2.2, Python, [soldier.py](../../../../Tools/Blender/soldier.py). Reused shared GLB body, hands and head. Removed epaulettes and old helmet, cleared chest and rank marks, rebuilt steel helmet, strap and leather materials, tinted cloth and painted both arm badges. Excluded historical gear textures and original normal and roughness maps. Packed three 1K color maps from original DAE package. Added 30 bones, scripted weights with seam-aware smoothing and six static review poses. |
+| Blender/v01/Poses.png | Blender 5.2.2 Cycles, [check_soldier.py](../../../../Tools/Blender/check_soldier.py), 1600 × 1380. Superseded after helmet clearance check. |
+| Blender/v02/Soldier.blend | Same Blender workflow and credits. Corrected final death neck, upper spine and hands. Current review source. Helmet gap reduced from 80 mm to zero, lowest uniform point 8 mm above plane in that pose. |
+| Blender/v02/Poses.png | Blender 5.2.2 Cycles, same review script and credits. Static poses with orthographic lighting setup. Death view tilted for readability. |
+
+Rebuild from repository root with Blender 5.2.2 in background factory mode using `-P Tools/Blender/soldier.py -- <new-output-folder>`, then `-P Tools/Blender/check_soldier.py -- <same-folder>`. Rig action is review-only. Frames 1, 10, 40 and 50 use adapted Idle_Loop, Jog_Fwd_Loop, Fixing_Kneeling and Death01. Frames 20 and 30 use custom arm directions over idle. Bind height 1.800 m, Token FBX 1.801 m. Reviewed CON-016–019. No Unity acceptance yet. 36,771 base triangles before strap thickness exceed the 15,000 rifle target. Retain editable master for optimization. Hands are rigid per wrist until equipment fitting.
+
+### CHR-03 / AN-05 · v03 review · 2026-12-28
+
+Credit [WW2 German Wehrmacht Soldier](https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff) by Tactical_Beard, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), modified as above and reduced for v03. Source pose references include Quaternius UAL Standard (CC0). Keep these credits with distributed derivatives. Local licensed Marionette 1.1.8 and Blender 5.2.2 LTS, no paid generation. No plug-in files included. Review material is separate from Unity. [Animatica licence](https://www.animatica.ai/legal/licenses) checked 2026-12-28. The individual Blender licence covers personal and commercial use. The creator owns poses, animations and renders. Keep the pose model out of distributions and do not use its outputs for model training. Retain separate character attribution.
+
+| File | Source, tool and changes |
+|---|---|
+| ArtSource/Characters/Soldier/Blender/v03/Soldier.blend | [soldier_v03.py](../../../../Tools/Blender/soldier_v03.py), v02 copy. Welded UV seam positions with per-corner UVs, selective edge collapse, normalized weights, heel and jacket contact adjustment. Same 30-bone bind transforms, materials and review poses. 14,822 evaluated triangles, helmet and straps included. |
+| Combat.blend | External T08-A review. Two v03 copies, local hybrid Idle variation from [soldier_ready.json](../../../../Tools/Blender/soldier_ready.json), two-link arm corrections and scripted temporary rifle and shield. |
+| Study_Rifle.blend | External editable low-ready, raise, hold and reset study. 91 frames at 30 fps. [Verification script](../../../../Tools/Blender/check_soldier_v03.py) appends only the corrected Action to v03. |
+| Study_Rifle.fbx | External review. Animation-only export of Study_Rifle, 30 bones. |
+| Study_Guard.blend | External editable one-handed guard variation, same workflow, 91 frames at 30 fps. |
+| Study_Guard.fbx | External review. Animation-only export of Study_Guard, 30 bones. |
+| Comparison.gif | External review. [Cycles](../../../../Tools/Blender/compare_soldier.py) and [Pillow](../../../../Tools/Blender/soldier_preview.py). Phase 1 Idle, Jogging, Crouch and Death Actions applied unchanged to v02 and v03. Jog repeats three times. |
+| Combat.gif | External review. Same renderer and encoder, both studies with temporary equipment. |
+
+Reproduction from the parent workspace requires the separate Marionette-M01 tools and the private Phase 1 Review files. Run the M01 launcher on v02 with the JSON above into a fresh external solve folder. Check report and logs before proceeding. In fresh background Blender processes with offline mode and auto-execution disabled, run soldier_v03.py with a new build folder and the solve folder, then check_soldier_v03.py with the build folder and a new verification folder. Run compare_soldier.py with the build folder, compare or combat, and a fresh compareFrames or combatFrames folder. Run soldier_preview.py with that frames folder and a new GIF path. Do not publish temporary solve data.
+
+The four comparison Actions cover 248 frames. Maximum bounds difference 2.565 mm, lowest vertex within 0.057 mm of the floor on the penetrating side. Both proxy studies passed reopen and animation-only reimport at all 91 frames. The raw Marionette pelvis offset reached 75 mm before native grounding. Update-cache writes were denied during solve and bake. Final finger contact, fitted loadouts, avatar import, retargeting and gameplay remain pending.
+
+### CHR-03 / AN-05 · RifleFit03 · 2026-12-28
+
+External rifle review from the v03 hybrid Study_Rifle Action. Same Tactical_Beard CC BY 4.0 credit, Quaternius CC0 pose references and Marionette review conditions as above. Used the developer-supplied aim image for posture only. Retained the approved costume. No study image or extracted asset added to Git.
+
+| Review file | Method and scope |
+|---|---|
+| Rifle.blend | Blender 5.2.2, [native corrections](../../../../Tools/Blender/rifle_reference.py) on a copy. Two mesh shape keys, upper-body rotations, two-link arm solve and temporary rifle geometry. 91 frames at 30 fps. |
+| Rifle.fbx | Animation-only export, verified with [check_rifle_reference.py](../../../../Tools/Blender/check_rifle_reference.py). Requires corresponding hand shapes on the model. |
+| aim.png | Cycles, held frame 26, near side. |
+| reverse.png | Cycles, frame 26, opposite side for hand fitting. |
+| ready.png | Cycles, frame 1. |
+| Rifle.gif | Cycles and Pillow, near-side preview at 15 fps. |
+
+Tested the two rounded grip surfaces throughout the raise. Closest mesh clearance about 0.15 mm. Other proxy surfaces and final equipment require visual review. Both hand shapes stay active throughout this study. No Unity import.
+
+### T08-A · v03 Unity integration · 2026-12-28
+
+Paths under `Assets/Art/Characters/Soldier/`. [WW2 German Wehrmacht Soldier](https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff) by Tactical_Beard, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Retain attribution and changes above. Same Quaternius CC0 references and local licensed Marionette 1.1.8 conditions as v03. Blender 5.2.2 and Unity 6000.3.28f1. Developer authorized imports for this folder. No gameplay prefab or scene changes.
+
+| Asset | Method, source and changes |
+|---|---|
+| SK_Soldier.fbx | [Export](../../../../Tools/Blender/export_soldier.py) of RifleFit03 neutral bind, both hand shapes default off, 14,822 triangles, 30 bones, valid Humanoid. No review proxy or animation. |
+| T_Soldier_Forest_BaseColor.png | Packed Forest map from modified v03 via same Blender export, 1024 px sRGB with mipmaps. |
+| T_Soldier_FaceHands_BaseColor.png | Packed FaceHands map from modified v03 via same Blender export, 1024 px sRGB with mipmaps. |
+| T_Soldier_Eyes_BaseColor.png | Packed Eyes map from modified v03 via same Blender export, 1024 px sRGB with mipmaps. |
+| M_Soldier_Forest.mat | Unity Editor, external URP Lit. Converted Forest Blender material with corresponding base map. |
+| M_Soldier_FaceHands.mat | Unity Editor, external URP Lit. Converted FaceHands Blender material with corresponding base map. |
+| M_Soldier_Eyes.mat | Unity Editor, external URP Lit. Converted Eyes Blender material with corresponding base map. |
+| M_Soldier_Blackleather.mat | Unity Editor, external URP Lit. Converted Blackleather Blender material. |
+| M_Soldier_Crimson.mat | Unity Editor, external URP Lit. Converted Crimson Blender material. |
+| M_Soldier_Fieldsteel.mat | Unity Editor, external URP Lit. Converted Fieldsteel Blender material. |
+| M_Soldier_Insignia.mat | Unity Editor, external URP Lit. Converted Insignia Blender material. |
+| M_Soldier_Oxidizedsteel.mat | Unity Editor, external URP Lit. Converted Oxidizedsteel Blender material. |
+| M_Soldier_Rimwear.mat | Unity Editor, external URP Lit. Converted Rimwear Blender material. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Idle.fbx | Phase 1 Soldier_Idle animation only, matching avatar and preserved hierarchy, loop. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Jogging.fbx | Phase 1 Soldier_Jogging animation only, matching avatar and preserved hierarchy, loop. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Crouch.fbx | Phase 1 Soldier_Crouch animation only, matching avatar and preserved hierarchy, one shot. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Death.fbx | [Re-export](../../../../Tools/Blender/export_soldier_death.py) of Phase 1 Death with 0.015 key reduction to suppress scale noise. All 55 frames compared, maximum 0.020 mm error. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Guard.fbx | Study_Guard from v03 hybrid review, animation only. |
+| ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Rifle.fbx | RifleFit03 corrected body motion, animation only. |
+| Animations/AN_Soldier_RifleGrip.anim | Unity copy of Rifle motion with Face blendShape.RifleRear and blendShape.RifleSupport curves at 100. Use this clip for the grip. |
+| Soldier.gif | External review, Unity isolated preview, evaluated Humanoid meshes and Pillow, 15 fps. |
+| Rifle.gif | External review, same capture method with temporary rifle from reference study transforms. |
+| Together.png | External Unity preview of Token and soldier on AN_Shared_Run. |
+
+All six motions evaluated at 30 fps in a temporary Editor scene. Grip curves reset through the connected clip mixer. Direct playable swaps may retain old weights. Use the dedicated jog. AN_Shared_Run retargets but dipped 44.7 mm below the floor, 31.6 mm with foot IK. No production controller or fitted equipment evaluation.
+
+### T08-A · Standalone clips · 2026-12-28
+
+The six FBXs listed above now live outside Unity at their repository-relative ArtSource paths. SHA-256 matched each imported file before removal. Same credits, licenses and modifications as the v03 integration above. Unity 6000.3.28f1 extracted the following Humanoid clips under `Assets/Art/Characters/Soldier/Animations/` at 30 fps.
+
+| Clip | Source and treatment |
+|---|---|
+| AN_Soldier_Idle.anim | AN_Soldier_Idle.fbx, 91 frames, loop. |
+| AN_Soldier_Jogging.anim | AN_Soldier_Jogging.fbx, 21 frames, loop. |
+| AN_Soldier_Crouch.anim | AN_Soldier_Crouch.fbx, 81 frames, lower, hold and rise. |
+| AN_Soldier_Guard.anim | AN_Soldier_Guard.fbx, 91 frames, guard study. |
+| AN_Soldier_Death.anim | AN_Soldier_Death.fbx, 55 frames, one shot. |
+| Cleanup/Soldier.gif | Isolated Unity playback after removal of animation FBXs, Pillow encoding, matches v03 preview. |
+| Cleanup/Rifle.gif | Same verification, temporary proxy and retained grip clip, matches v03 preview. |
+
+Kept the original AN_Soldier_RifleGrip.anim identity and its two grip curves. The six standalone clips matched all 430 source frames with zero measured bone-position difference. Both grip shapes reached 100 on rifle playback and returned to zero through the mixer. No gameplay changes.
+
+### CHR-03 / AN-05 · v03 editable grip source and regression check · 2026-12-28
+
+[Archived RifleFit03](../../../../ArtSource/Characters/Soldier/Blender/v03/RifleFit03/Rifle.blend) preserves the approved Rifle.blend including the proxy and editable Action. SHA-256 `1cfb1ea322051874c2eeded88be7b0e88d0d6ed8e6a6a9ef0b5b18b206f82543`. Same Tactical_Beard CC BY 4.0 attribution and modifications, Quaternius CC0 and Marionette terms above. Retain the earlier v03 Soldier.blend for its review Action.
+
+From the repository root run Blender 5.2.2 with `-b --factory-startup --offline-mode --disable-autoexec --python-exit-code 1 -P Tools/Blender/export_soldier.py -- NEW_EXPORT_FOLDER`. The archived source suffices for model export. Keep materials.json in that output folder outside Unity. Reimport verified 30 bones, 14,822 triangles, RifleRear and RifleSupport. All three PNG hashes matched Unity.
+
+With the same flags use `-P Tools/Blender/check_soldier.py -- NEW_PROOF_FOLDER --rifle-fit 70` for the neutral deformation sheet. Frame 40 applies the existing adapted Fixing_Kneeling sample with grips off. The front boot and rear knee align visually with the floor without obvious collapse at gameplay scale. This is a static regression sample. Use the dedicated Jogging clip for locomotion.

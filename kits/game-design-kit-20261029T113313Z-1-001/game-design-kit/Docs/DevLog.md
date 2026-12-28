@@ -879,6 +879,19 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - How I verified it: checked the result in unity.
 - Time spent: 5 mins.
 
+## 2026-12-25 · Session 57 · Phase 1 decision audit (draft)
+- Goal: Check the Phase 1 decisions against the project and recover missing mechanic changes.
+- Model: Codex GPT-6.
+- Key prompt: “i want you to give me all the design decisions we made and what we decided to change in the current mechanics (phase 1),
+  tell me where can i find them, and check if they were all recorded successfully. if you cant find a record of them create one”
+- What the AI produced: [Decision register](Phase1Decisions.md), [question index](Phase1Choices.md) and corrections to HLD, Backlog, AssetProduction and ArtStyle.
+- Accepted: Developer requested recovery of missing records. Review of the new documents is pending.
+- Changed (and why): Restored the provisional balance table, 15 HP fall penalty and 30% armor threshold from the original questions. Aligned the shield approach with the approved uninterrupted tutorial. Distinguished earlier options from subsequent production decisions.
+- Rejected: No new design choice. Historical specs and gameplay were left unchanged.
+- Agent checks: Compared the handoff and discussion with planning documents, scripts and saved Kroskow scene at 8ffe1af. Checked Q1–242 coverage, register links and all 27 archived image sizes and SHA-256 hashes. Documentation only, no Unity run.
+- How I verified it:
+- Time spent: Pending developer estimate.
+
 ## 2026-12-26 · Session 58 · HA04 T06-A player weapon mechanics (draft)
 - Goal: Revise weapon switching before final fitting.
 - Model: Codex GPT-6, Unity 6000.3.28f1.
@@ -1001,3 +1014,27 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Pipeline lost the first compile response during reload. Recompile succeeded. Test status stayed running but XML and runner log confirmed 26 passed, 0 failed. Corrected the temporary menu check to attach its UI to a live window. Both scenes passed controlled tracking, solid cover, recovery, damage, armor, lethal phases, pull exclusion, retry, exit and menu checks. Live spin-up, fire and recovery measured 1.505/4.002/2.502 s in Kroskow and 1.503/4.004/2.504 s in the prototype. Play Mode Console showed 0 errors and 0 warnings. Full route playtest pending.
 - How I verified it: i checked the development menu and checked that it works correctly. also checked that the boss behaviour is implemented as intended in play test.
 - Time spent: 15 mins
+
+## 2026-12-28 · Session 68 · blender marionette extension agent testing
+- Goal: Test autonomous soldier animation in Blender and turn the verified workflow into reusable tools and guidance.
+- Model: Codex GPT-6, Blender 5.2.2 LTS, Marionette 1.1.8.
+- Key prompts: “Begin with Phase 0: inspection and feasibility assessment.” “i want you to test it on idle, jogging, crouch, and death animations. create new animation for clip for each one so i can inspect your work in each” “lets do phase 2. create reusable automation scripts based on the hybrid Marionette and native Blender workflow you verified in phase 1.” “lets do phase 3. create the dedicated marionette skill, integrate it into AGENTS.md and document the verified workflow and limitations. make sure animatica choreography is strictly developer only.”
+- What the AI produced: A spec and plan, editable Idle, Jogging, Crouch and Death Actions, animation-only FBXs and previews. Added an offline launcher, Blender worker, soldier presets, IdleLook reference keys, tests and the $marionette skill with a workflow reference and AGENTS.md guidance.
+- Accepted: The developer liked the four previews and approved automation and skill integration. Choreography remains strictly developer-only.
+- Changed (and why): Enabled Marionette after loading the file to fix missing preferences. Combined Marionette upper-body poses with native corrections for pelvis targets, foot contact, swing and helmet clearance. Separated solving from baking to keep temporary controls out of exports.
+- Rejected (and why): Raw solves missed pelvis targets. Bone names and contacts depended on the soldier, so testing did not establish compatibility with other rigs.
+- Agent checks: Mapped 22 joints and built 12 controls. Reopened four Actions and checked 248 frames. Automated presets matched six sampled joints across those frames. Reimport error stayed below 0.013 mm across 30 bones. Checked loop endpoints and the separate 91-frame IdleLook. Five input tests passed. Both skill copies matched by hash and passed validation and discovery. The v02 hash was unchanged. Extension cache writes were blocked. No credits spent or Unity tests during this work.
+- How I verified it: I reviewed the four animation previews, checked movement and timing, and approved the hybrid Marionette workflow.
+- Time spent: 2 hrs.
+
+## 2026-12-28 · Session 69 · T08-A shared military foundation
+- Goal: Create one reusable soldier foundation, check combat poses and verify Humanoid playback before gameplay integration.
+- Model: Codex GPT-6, Blender 5.2.2 LTS, Marionette 1.1.8, Unity 6000.3.28f1.
+- Key prompts: “Proceed with the read-only inspection and report your findings before modifying anything.” “Approved. Proceed with T08-A customization, cleanup and rigging using the recommended workflow. Preserve both originals and show me the customized foundation and deformation tests before Unity integration.” “Approved. Proceed with v03 optimization and combat-pose validation as recommended. Preserve v02 and the existing animations. Show me the animated comparisons before Unity integration.” “the rifle ready to aim, check the hands, they are not aligned well,” “take the image i attached here and use it as a reference for his upper body section and try to achieve that. and fix the hand problem” “Looks good. Approved. Proceed with v03 Unity integration, including the corrected rifle grip shape keys. Verify Humanoid playback and show me the results before replacing any gameplay prefabs.” “Yes, stop Play Mode and configure the new Soldier assets” “Approved. Proceed with the animation cleanup following Token’s workflow. Preserve the original FBXs under ArtSource, verify the extracted .anim clips and rifle grip shape keys, and show me the results before replacing any gameplay prefabs.” “Approved. Proceed with the T08-A fixes as recommended, preserve the corrected editable v03 source, verify kneeling and rerun $review-task.” “there is only one devlog do not update any other”
+- What the AI produced: Source and rights checks, spec, plan, AssetLog, scripted faction materials, helmet, mounts, skinning, v02 and optimized v03 models, rifle and guard studies, editable grip shapes and comparison previews. Imported the Humanoid with three textures and nine materials. Archived six animation FBXs under ArtSource and kept six standalone Unity clips including RifleGrip. Archived RifleFit03, corrected model export and pose checks, verified Animatica's output terms and restored the missing Marionette and T08-A entries in this file.
+- Accepted: The developer approved customization, v03 optimization, the reference-based grip correction, isolated Unity import, animation cleanup and local review corrections. Gameplay integration remains outside T08-A.
+- Changed (and why): Painted sleeve insignia to avoid clipping, smoothed shoulder weights and corrected helmet, heel and jacket contacts. Reduced the mesh from 36,771 to 14,822 triangles. A 61 mm support-hand miss prompted revised arm targets. Adjusted the upper body to the reference and added two hand shapes because the fingers stayed open. Preserved the RifleGrip GUID and both curves during extraction. The previous v03 master lacked both grips. The exporter now opens the archived correction and isolates each material manifest. AGENTS.md and the shared local devlog skill now require this main log and a unique heading check because separate drafts were invisible here.
+- Rejected (and why): Rigid patches clipped and marker checks missed visible grip errors. Stronger Death key reduction exceeded tolerance. Shared Run dipped 44.7 mm below ground, so use Soldier Jogging. Kept proxies and duplicate motion assets out of Unity. Separate session files fragmented the record.
+- Agent checks: Both original hashes matched. Verified 1.800 m equipped, 30 bones, normalized weights, Quaternius pose samples and 248 comparison frames. Both 91-frame combat studies reopened and reimported. Corrected grip drift stayed below 0.001 mm. Unity mapped 22 joints. Checked 430 soldier frames and 21 shared frames. Six archive hashes matched. Extracted motion showed zero measured bone-position change and identical preview hashes. Both grips reached 100 and reset through the mixer. Recompile succeeded and 26/26 Edit Mode tests passed. Six rig errors and two Death warnings were resolved. Three prior Console errors remained. No gameplay prefab, scene or controller edits. The corrected RifleFit03 source hash matched. Reimport retained 30 bones, 14,822 triangles and both grips. All three texture hashes matched. Inspected the v03 Quaternius-derived kneeling sample at frame 40. The review rerun confirmed 26/26 Edit Mode tests in XML with no new Console errors or warnings. No gameplay test.
+- How I verified it: I reviewed the soldier’s appearance, deformation and animations, requested rifle grip corrections, and approved the improved results for Unity integration.
+- Time spent: 1 hr.

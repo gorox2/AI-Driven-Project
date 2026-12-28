@@ -15,6 +15,7 @@ For HA04, use `assignment-04` as the integration branch. The HA03 baseline is `a
 1. Run `$plan-feature`. Resolve open decisions, draft a spec and small task plan, and wait for developer approval before coding. Include both documents in the first task PR.
 2. Run `$implement-task` for one approved task on a dedicated branch from the updated integration branch. Compile, run tests and show the commands and output.
 3. Run `$devlog` for each session. The developer reviews the entry, supplies time and writes their own verification before committing.
+   Use only the main AI-Driven-Project checkout's course `Docs/DevLog.md`, including when working in a linked worktree. Resolve the main checkout with `git worktree list --porcelain`. Never write separate session drafts or another worktree's log. Read back the saved heading and verify the session number occurs once in the main file before reporting it. If unavailable, flag the blocker.
 4. Run `$review-task` locally on the complete task diff. Report findings without fixes. If changes are needed, repeat implementation and review before publishing.
 5. After a passing review, use the publication step of `$review-task`. Show the proposed commit and wait for approval. Push only the approved task branch with permission, then open one PR using the repository template. The developer reviews and merges on GitHub. Synchronize the base before the next task.
 

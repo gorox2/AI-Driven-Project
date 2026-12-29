@@ -251,7 +251,7 @@ This is a historical index of the 242 numbered design questions in the Phase 1 d
 | Q198 | Preventing repeated firing interruptions | Temporary interruption immunity for approximately 1.5 seconds, configurable after playtesting. Damage and visual hit reactions remain unaffected. |
 | Q199 | The Iron Warden’s interruption resistance | The Iron Warden is completely immune to firing interruptions. Armor destruction remains a visual and audio event without interrupting his attacks. Lethal damage still immediately stops firing. |
 | Q200 | The Iron Warden’s targeting indicator | Thicker red targeting line synchronized with accelerating minigun barrels and an escalating mechanical spin-up sound. |
-| Q201 | The Iron Warden’s targeting behavior | Track visible Token directly during spin-up and sustained fire without an angular speed cap. Hold the last visible point behind cover and reacquire immediately. |
+| Q201 | The Iron Warden’s targeting behavior | Track visible Token during spin-up and sustained fire at up to 32°/s (T08-E2). Hold the last visible point behind cover and resume capped tracking on reacquisition. |
 | Q202 | The Iron Warden’s attack cycle | Balanced attack cycle with 1.5 seconds of spin-up, 4 seconds of sustained fire and 2.5 seconds of recovery. All durations remain configurable for playtesting. |
 | Q203 | The Iron Warden’s behavior when Token takes cover | The Iron Warden continues firing at Token’s last visible position and resumes limited-speed tracking when Token reappears. |
 | Q204 | Taking cover during minigun spin-up | Once minigun spin-up begins, The Iron Warden commits to the entire attack cycle, regardless of whether Token reaches cover. |

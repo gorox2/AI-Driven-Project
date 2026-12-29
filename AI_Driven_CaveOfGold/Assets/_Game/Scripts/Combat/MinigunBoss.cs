@@ -10,7 +10,7 @@ namespace CaveOfGold.Combat
         [SerializeField] private TokenHealth player;
         [SerializeField] private Collider playerCollider;
         [SerializeField] private Transform shotOrigin;
-        [SerializeField] private Transform minigun;
+        private WardenVisual visual;
         [SerializeField] private LineRenderer attackLine;
         [SerializeField, Min(1)] private int maxHealth = 1000;
         [SerializeField, Min(1)] private int minigunDamage = 10;
@@ -52,6 +52,11 @@ namespace CaveOfGold.Combat
             lineColor = new MaterialPropertyBlock();
             attackLine.positionCount = 2;
             attackLine.useWorldSpace = true;
+            if (Application.isPlaying)
+            {
+                visual = GetComponentInChildren<WardenVisual>();
+                visual.Initialize(this);
+            }
             ResetEncounter();
         }
 
@@ -70,7 +75,7 @@ namespace CaveOfGold.Combat
             armorThresholdReached = false;
             phaseEndsAt = nextShotAt = hideTraceAt = 0f;
             lastVisiblePoint = default;
-            Aim(Vector3.left);
+            direction = Vector3.left;
             target.ClearFlash();
             attackLine.enabled = false;
             gameObject.SetActive(true);
@@ -93,6 +98,7 @@ namespace CaveOfGold.Combat
             }
             if (health == 0)
             {
+                if (visual) visual.PlayDeath();
                 gameObject.SetActive(false);
             }
         }
@@ -106,6 +112,7 @@ namespace CaveOfGold.Combat
                 phase = Phase.Idle;
             }
 
+
             switch (phase)
             {
                 case Phase.Idle:
@@ -113,16 +120,22 @@ namespace CaveOfGold.Combat
                     {
                         phase = Phase.SpinUp;
                         phaseEndsAt = now + warningDuration;
-                        Aim((lastVisiblePoint - shotOrigin.position).normalized);
+                        direction = (lastVisiblePoint - shotOrigin.position).normalized;
+                        Pose(0, deltaTime);
                         DrawWarning();
                     }
+                    else Pose(0, deltaTime);
+                    break;
+                case Phase.Recovery:
+                    Pose(1 - (phaseEndsAt - now) / pauseDuration, deltaTime);
                     break;
                 case Phase.SpinUp:
-                    Track(deltaTime);
+                    Track(now, deltaTime);
                     if (now >= phaseEndsAt)
                     {
                         phase = Phase.Firing;
                         phaseEndsAt = now + burstDuration;
+                        Pose(0, 0);
                         Fire(now);
                     }
                     else
@@ -135,11 +148,12 @@ namespace CaveOfGold.Combat
                     {
                         phase = Phase.Recovery;
                         phaseEndsAt = now + pauseDuration;
+                        Pose(0, 0);
                         attackLine.enabled = false;
                         break;
                     }
 
-                    Track(deltaTime);
+                    Track(now, deltaTime);
                     if (now >= nextShotAt)
                     {
                         Fire(now);
@@ -164,24 +178,45 @@ namespace CaveOfGold.Combat
             return true;
         }
 
-        private void Track(float deltaTime)
+        private void Track(float now, float deltaTime)
         {
             ObservePlayer();
-            Vector3 desired = (lastVisiblePoint - shotOrigin.position).normalized;
-            Aim(Vector3.RotateTowards(direction, desired,
-                trackingDegreesPerSecond * Mathf.Deg2Rad * deltaTime, 0f));
+            Vector3 desired = lastVisiblePoint - shotOrigin.position;
+            if (visual && visual.IsAimed)
+            {
+                // Compensate lateral bore displacement without chasing a point behind the muzzle.
+                Vector3 normal = Vector3.Cross(Vector3.forward, direction);
+                desired -= normal * Vector3.Dot(Muzzle - shotOrigin.position, normal);
+                desired.z = 0;
+            }
+            // Cross overhead on reversals instead of turning through the floor.
+            float angle = Mathf.Atan2(desired.y, desired.x) * Mathf.Rad2Deg;
+            float current = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            if (angle < -90) angle += 360;
+            if (current < -90) current += 360;
+            angle -= current;
+            float limit = trackingDegreesPerSecond * deltaTime;
+            direction = Quaternion.AngleAxis(Mathf.Clamp(angle, -limit, limit), Vector3.forward) * direction;
+            direction.Normalize();
+            float duration = phase == Phase.SpinUp ? warningDuration : burstDuration;
+            Pose(1 - (phaseEndsAt - now) / duration, deltaTime);
+        }
+
+        private Vector3 Muzzle => visual ? visual.Muzzle : shotOrigin.position;
+
+        private void Pose(float progress, float deltaTime)
+        {
+            if (!visual) return;
+            // Facing at rest is cosmetic. It must never update the last visible target.
+            Vector3 look = direction;
+            if (phase == Phase.Idle || phase == Phase.Recovery)
+                look = Vector3.right * (playerCollider.bounds.center.x - transform.position.x);
+            visual.Sample(phase, Mathf.Clamp01(progress), look, deltaTime, warningDuration);
         }
 
         private void DrawWarning()
         {
             DrawLine(ShotEnd(out _), new Color(1f, 0.42f, 0.15f), 0.025f);
-        }
-
-        private void Aim(Vector3 aim)
-        {
-            direction = aim;
-            float angle = Mathf.Atan2(-aim.y, -aim.x) * Mathf.Rad2Deg;
-            minigun.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
         }
 
         private void Fire(float now)
@@ -198,14 +233,20 @@ namespace CaveOfGold.Combat
 
         private Vector3 ShotEnd(out Collider hitCollider)
         {
-            if (Trace(direction, out RaycastHit hit))
+            Vector3 start = Muzzle;
+            // Preserve cover and contact hits between the sight point and the animated muzzle.
+            if ((visual && Physics.Linecast(shotOrigin.position, start, out RaycastHit hit,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) ||
+                Physics.Raycast(start, direction, out hit, Mathf.Max(0, attackRange -
+                    Vector3.Dot(start - shotOrigin.position, direction)),
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
             {
                 hitCollider = hit.collider;
                 return hit.point;
             }
 
             hitCollider = null;
-            return shotOrigin.position + direction * attackRange;
+            return start + direction * (attackRange - Vector3.Dot(start - shotOrigin.position, direction));
         }
 
         private bool Trace(Vector3 aim, out RaycastHit hit) =>
@@ -214,12 +255,11 @@ namespace CaveOfGold.Combat
 
         private void DrawLine(Vector3 end, Color color, float width)
         {
-            Vector3 offset = Vector3.back * 0.65f;
             lineColor.SetColor(BaseColor, color);
             attackLine.SetPropertyBlock(lineColor);
             attackLine.widthMultiplier = width;
-            attackLine.SetPosition(0, shotOrigin.position + offset);
-            attackLine.SetPosition(1, end + offset);
+            attackLine.SetPosition(0, Muzzle);
+            attackLine.SetPosition(1, end);
             attackLine.enabled = true;
         }
 

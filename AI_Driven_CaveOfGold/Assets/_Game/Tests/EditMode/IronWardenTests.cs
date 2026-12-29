@@ -52,6 +52,23 @@ namespace CaveOfGold.Tests
         }
 
         [Test]
+        public void VisualUsesApprovedClipsWithoutAddingGameplayColliders()
+        {
+            var animator = root.GetComponentInChildren<Animator>();
+            Assert.That(animator.applyRootMotion, Is.False);
+            Assert.That(animator.GetComponentsInChildren<Collider>(true), Is.Empty);
+            var visual = animator.GetComponent("WardenVisual");
+            var clips = (AnimationClip[])visual.GetType().GetField("clips", Private).GetValue(visual);
+            var names = new[] { "Brace", "SpinUp", "Fire", "Recover", "Death" };
+            Assert.That(clips.Length, Is.EqualTo(names.Length));
+            for (int i = 0; i < names.Length; i++)
+            {
+                Assert.That(clips[i].name, Is.EqualTo("AN_Warden_" + names[i]));
+                Assert.That(clips[i].isLooping, Is.EqualTo(i == 0 || i == 2));
+            }
+        }
+
+        [Test]
         public void CoverBlocksAcquisitionAndShotsButNeverCancelsTheCycle()
         {
             wall.SetActive(true);

@@ -68,7 +68,7 @@ Questions 20–24 and their replies settle the previous gaps. Q22 selected balan
 
 **Shield soldier.** One-handed guard, free arm behind the shield, no shooting. Pull outward and downward to expose the torso for two seconds, then recover deliberately. Both ordinary roles share a short death motion. Animate separate rifle and shield drops beside them. Bodies and equipment stay inert until their encounter resets.
 
-**The Iron Warden.** Wait for sight. Commit once spin-up starts. Brace and accelerate the barrels for 1.5 s with a thicker intensifying crimson line and rising mechanical sound. Hide the line at first fire. Shoot for 4 s, tracking with capped turn speed. Continue at the last visible point behind cover and reacquire at the limited speed. Recover and spin down for 2.5 s. Require sight to start again. Tune all durations. No pull or nonlethal attack interruption, including armor break. Use metallic hit effects and sound. On death drop the minigun, kneel, fall forward, extinguish the visor and play a heavy impact.
+**The Iron Warden.** Wait for sight. Commit once spin-up starts. Brace and accelerate the barrels for 1.5 s with a thicker intensifying crimson line and rising mechanical sound. Hide the line at first fire. Shoot for 4 s. Track directly throughout spin-up and fire without a turn-speed limit. Continue at the last visible point behind cover and reacquire immediately. Recover and spin down for 2.5 s. Require sight to start again. Tune all durations. No pull or nonlethal attack interruption, including armor break. Use metallic hit effects and sound. On death drop the minigun, kneel, fall forward, extinguish the visor and play a heavy impact.
 
 ## Art direction and characters
 

@@ -15,11 +15,11 @@
 | Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | Implemented |
 | Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
 | Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | T06-A revision in progress |
-| Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | Implemented |
+| Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
 | Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | Implemented |
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
 | Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
-| Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T07-B combat implemented, playtest and final visuals pending |
+| Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
 | The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. T08-D2 Unity visuals accepted with a deferred Death v02 fix for the foot staying planted during collapse. Uncapped 180° preview approved and preserved. Removing the runtime turn cap, gameplay integration, effects and playtest pending. |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |

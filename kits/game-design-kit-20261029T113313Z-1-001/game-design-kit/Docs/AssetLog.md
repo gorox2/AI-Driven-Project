@@ -66,6 +66,212 @@ EQP-01 v01 is retained outside Unity and imported for isolated preview. Token fi
 
 Use the exact path, actual tool and plan, full saved prompt with style version and reference for generated work, or source URL for a pack. Include the actual terms, required credit, source-to-export mapping, modifications and real date. For code, link the generating script or implementation and record the authoring tool. Preserve tool originals in `ArtSource/`. Record unknown fields as `[?]` and resolve them before shipping. Do not invent historical prompts or dates.
 
+## T09-A · ENV-01–03 residential trial
+
+Original procedural geometry and palette, zero cost. Creative guidance from Style K, CON-020 A and CON-004 A+C. No third-party asset content. [Blender source](../../../../Tools/Blender/build_kroskow.py) and [Unity tools](../../../../Tools/Unity/Kroskow/). FBX imports pending.
+
+| File | Made with | Source | Licence and credit | Changes | Date |
+|---|---|---|---|---|---|
+| ArtSource/Environments/Kroskow/Trial/v01/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/preview.json | Blender 5.2.2 | build_kroskow.py | Original project work | Preview geometry and palette | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/Roof.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Camera review | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_BrickPatch.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Door.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Joiner.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Landing.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_LandingEnd.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Parapet.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Pavement.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Roof.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Street.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Wall.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/SM_Window.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale residential trial | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v01/Street.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Camera review | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Brick.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Cobbles.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Glass.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Plaster.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Recess.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Shutter.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Stone.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Tile.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Trim.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared dry URP Lit | 2026-12-29 |
+
+### T09-A · v02 depth and textures
+
+Developer reference from the Eastern European study guides the façade details. Original procedural assets, dry finish. Unity imports pending.
+
+| File | Made with | Source | Licence and credit | Changes | Date |
+|---|---|---|---|---|---|
+| ArtSource/Environments/Kroskow/Trial/v02/Kroskow-Assembly.blend | Blender 5.2.2 | kroskow_layout.py | Original project work | Editable source, packed maps | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Editable source, packed maps | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/preview.json | Blender 5.2.2 | build_kroskow.py | Original project work | Layout and UV data | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Roof.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Rooftop-Oblique.png | Blender 5.2.2 | Kroskow-Assembly.blend | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_BrickPatch.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Chimney.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_CornerStone.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Cornice.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Door.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_DoorBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Edge.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Gable.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Joiner.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Landing.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_LandingEnd.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Parapet.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Pavement.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Pipe.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Roof.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_RoofSide.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Street.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Wall.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_Window.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/SM_WindowBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Street-Oblique.png | Blender 5.2.2 | Kroskow-Assembly.blend | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Street.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Brick_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Brick_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Cobbles_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Cobbles_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Plaster_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Plaster_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Stone_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Stone_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Tile_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Tile_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Timber_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v02/Textures/T_Kroskow_Timber_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+
+### T09-A · v03 worn masonry and pantiles
+
+The six-metre plaster tile includes chipped edges and exposed brick courses. Module offsets continue the texture across the façade. The wall cap replaces the separate brick patch. Original project work, no external assets.
+
+| File | Made with | Source | Licence and credit | Changes | Date |
+|---|---|---|---|---|---|
+
+
+| ArtSource/Environments/Kroskow/Trial/v03/Kroskow-Assembly.blend | Blender 5.2.2 | kroskow_layout.py | Original project work | Editable source, packed maps | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Editable source, packed maps | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/preview.json | Blender 5.2.2 | build_kroskow.py | Original project work | Layout and UV data | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Roof.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Roof-FBX.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Imported first roof review | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Street-FBX.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Imported street review | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Rooftop-Oblique.png | Blender 5.2.2 | Kroskow-Assembly.blend | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_WallCap.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Chimney.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_CornerStone.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Cornice.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Door.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_DoorBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Edge.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Gable.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Joiner.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Landing.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_LandingEnd.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Parapet.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Pavement.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Pipe.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Roof.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_RoofSide.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Street.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Wall.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_Window.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/SM_WindowBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | UV-mapped module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Street-Oblique.png | Blender 5.2.2 | Kroskow-Assembly.blend | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Street.png | Unity 6000.3.28f1 | Preview.cs | Original project work | Review capture | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Brick_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Brick_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Cobbles_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Cobbles_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Plaster_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 1024 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Plaster_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 1024 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Stone_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Stone_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Tile_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Tile_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Timber_Albedo.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless albedo | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Trial/v03/Textures/T_Kroskow_Timber_Normal.png | Python, NumPy, Pillow | kroskow_textures.py | Original project work | 512 px seamless normal | 2026-12-29 |
+
+### T09-A · v03 Unity imports
+
+Developer authorized the import and Inspector setup. Sources are under ArtSource/Environments/Kroskow. Both prefabs use shared materials and carry no gameplay colliders.
+
+| File | Made with | Source | Licence and credit | Changes | Date |
+|---|---|---|---|---|---|
+| Assets/Art/Environments/Kroskow/PF_Facade_A.prefab | Unity 6000.3.28f1 | Preview.cs | Original project work | Renderer-only assembly | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/PF_FirstRoof.prefab | Unity 6000.3.28f1 | Preview.cs | Original project work | Renderer-only assembly | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/SM_Kroskow_Wear.asset | Unity 6000.3.28f1 | Preview.cs | Original project work | UV placement variants | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Brick.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Cobbles.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Glass.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Plaster.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Recess.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Shutter.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Stone.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Tile.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/M_Kroskow_Trim.mat | Unity 6000.3.28f1 | Materials.cs | Original project work | Shared URP Lit | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Chimney.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Chimney.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_CornerStone.fbx | Unity 6000.3.28f1 | Trial/v03/SM_CornerStone.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Cornice.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Cornice.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Door.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Door.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_DoorBay.fbx | Unity 6000.3.28f1 | Trial/v03/SM_DoorBay.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Edge.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Edge.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Gable.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Gable.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Joiner.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Joiner.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Landing.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Landing.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_LandingEnd.fbx | Unity 6000.3.28f1 | Trial/v03/SM_LandingEnd.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Parapet.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Parapet.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Pavement.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Pavement.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Pipe.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Pipe.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Roof.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Roof.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_RoofSide.fbx | Unity 6000.3.28f1 | Trial/v03/SM_RoofSide.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Street.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Street.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Wall.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Wall.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_WallCap.fbx | Unity 6000.3.28f1 | Trial/v03/SM_WallCap.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Window.fbx | Unity 6000.3.28f1 | Trial/v03/SM_Window.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_WindowBay.fbx | Unity 6000.3.28f1 | Trial/v03/SM_WindowBay.fbx | Original project work | Metre scale, imported normals, Mikk tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Brick_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Brick_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Brick_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Brick_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Cobbles_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Cobbles_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Cobbles_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Cobbles_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Plaster_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Plaster_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Plaster_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Plaster_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Stone_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Stone_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Stone_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Stone_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Tile_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Tile_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Tile_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Tile_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Timber_Albedo.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Timber_Albedo.png | Original project work | Albedo, sRGB | 2026-12-29 |
+| Assets/Art/Environments/Shared/T_Kroskow_Timber_Normal.png | Unity 6000.3.28f1 | Trial/v03/Textures/T_Kroskow_Timber_Normal.png | Original project work | Normal Map, linear | 2026-12-29 |
+
+### T09-A · façade expansion
+
+Four new modules reuse v03 textures and URP materials. The three camera captures are review files beside the checkout.
+
+| File | Made with | Source | Licence and credit | Changes | Date |
+|---|---|---|---|---|---|
+| ArtSource/Environments/Kroskow/Expansion/v01/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Editable source with packed v03 maps | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v01/preview.json | Blender 5.2.2 | kroskow_families.py | Original project work | Family placements and UV data | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v01/SM_Shopfront.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v01/SM_ServiceBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v01/SM_StoneArch.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v01/SM_FlatEdge.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Metre-scale module | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_Shopfront.fbx | Unity 6000.3.28f1 | Expansion/v01 | Original project work | Imported normals and tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_ServiceBay.fbx | Unity 6000.3.28f1 | Expansion/v01 | Original project work | Imported normals and tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_StoneArch.fbx | Unity 6000.3.28f1 | Expansion/v01 | Original project work | Imported normals and tangents | 2026-12-29 |
+| Assets/Art/Environments/Shared/SM_FlatEdge.fbx | Unity 6000.3.28f1 | Expansion/v02 | Original project work | Corrected coping and fascia, original GUID | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/PF_Facade_B.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/PF_Facade_C.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/PF_Facade_D.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
+| Assets/Art/Environments/Kroskow/SM_Expansion_Wear.asset | Unity 6000.3.28f1 | Expansion.cs | Original project work | Shared UV placements | 2026-12-29 |
+
+| ArtSource/Environments/Kroskow/Expansion/v02/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Editable source | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v02/preview.json | Blender 5.2.2 | build_kroskow.py | Original project work | Revised placements | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v02/SM_FlatEdge.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Separate coping, fascia and stone surfaces | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v02/SM_ServiceBay.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Re-exported source module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v02/SM_Shopfront.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Re-exported source module | 2026-12-29 |
+| ArtSource/Environments/Kroskow/Expansion/v02/SM_StoneArch.fbx | Blender 5.2.2 | build_kroskow.py | Original project work | Re-exported source module | 2026-12-29 |
+
 ## WPN-01 and WPN-02 import checks
 
 The developer downloaded both original formats from the linked Sketchfab listings. Both listings identified the creators above and linked CC BY 4.0. Carry the titles, authors, URLs, license and modifications into the game credits. The MP5 references an absent `unused.mtl`. The supplied PNG aligned with its UVs.

@@ -362,3 +362,27 @@ Approved Blender v03. Unity 6000.3.28f1, URP Lit. Paths below are relative to As
 | Weapons/Minigun/SM_BarrelAssembly.fbx | WPN-04, v03 independent weapon module. |
 | Weapons/Minigun/SM_FeedBelt.fbx | WPN-05, fixed brace curve. |
 | Weapons/Minigun/SM_Minigun.fbx | WPN-04, v03 independent weapon module. |
+
+## T08-D2 · AN-06 · Blender review · 2026-12-29
+- ArtSource/Characters/IronWarden/Animations/v01/WardenActions.blend contains AN_Warden_Brace, SpinUp, Fire, Recover and Death with the same prefix. SHA-256 ed506ebe212878c7c7409d53f29e7a78c4c5be7f41d72ea6111c7771c744f911.
+- Adapted the T08-D1 v03 brace and breathing from ArtSource/Characters/Soldier/Animations/v01/AN_Soldier_Idle.fbx (T08-A hybrid Marionette study). Native Blender 5.2.2 scripting, existing source credits apply. No new pack, generation, uploads or spending.
+- Review-only equipment cues use Tools/Blender/preview_warden_death.py. Production Actions contain body motion only. Blender approval, transfer and Unity checks pending.
+
+### AN-06 · Death revision v02
+ArtSource/Characters/IronWarden/Animations/v02/WardenActions.blend (SHA-256 eb92a4774c176fcacefe2ca33418f1e270ce053890b4f2eddd1ca75e4f3582e4) supersedes v01 for review. Same inputs and credits. The four combat Actions are unchanged. Death now runs 106 frames at 30 fps. Use preview_warden_death.py for the continuous belt, grip releases, gun settling and visor blackout in a separate Blender copy. No new assets purchased.
+
+### T08-D2 · AN-06 · Unity playback · 2026-12-29
+Developer approved the five Blender Actions including Death v02 and authorized these imports. All rows derive from the v02 source above under the same terms and credits. [Blender 5.2.2 exporter](../../../../Tools/Blender/export_warden_actions.py) uses the unscaled soldier rig. Unity 6000.3.28f1 copied the Soldier Humanoid avatar, locked roots, extracted motion and added two grip curves. No new services or costs. FBX files below are relative to ArtSource/Characters/IronWarden/Animations/v02. Unity files are relative to Assets/Art/Characters/IronWarden/Animations. Developer accepted the previews with the Death v02 planted foot correction deferred.
+
+| File | Source and edits |
+|---|---|
+| AN_Warden_Brace.fbx | WardenActions.blend, 91 frames at 30 fps, armature only. |
+| AN_Warden_Brace.anim | AN_Warden_Brace.fbx, loop, both grips held. |
+| AN_Warden_SpinUp.fbx | WardenActions.blend, 46 frames at 30 fps, armature only. |
+| AN_Warden_SpinUp.anim | AN_Warden_SpinUp.fbx, one shot, both grips held. |
+| AN_Warden_Fire.fbx | WardenActions.blend, 31 frames at 30 fps, armature only. |
+| AN_Warden_Fire.anim | AN_Warden_Fire.fbx, loop, both grips held. |
+| AN_Warden_Recover.fbx | WardenActions.blend, 76 frames at 30 fps, armature only. |
+| AN_Warden_Recover.anim | AN_Warden_Recover.fbx, one shot, both grips held. |
+| AN_Warden_Death.fbx | WardenActions.blend, 106 frames at 30 fps, armature only. |
+| AN_Warden_Death.anim | AN_Warden_Death.fbx, one shot, staggered grip releases. |

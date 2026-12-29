@@ -20,7 +20,7 @@
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
 | Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
 | Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T07-B combat implemented, playtest and final visuals pending |
-| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. Gameplay integration, animation, effects and playtest pending. |
+| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. T08-D2 Unity visuals accepted with a deferred Death v02 fix for the foot staying planted during collapse. Uncapped 180° preview approved and preserved. Removing the runtime turn cap, gameplay integration, effects and playtest pending. |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |

@@ -1137,3 +1137,17 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Closeout review: All five prefabs reopened with zero missing meshes, material errors or colliders. Checked the 24 FBXs, nine materials, twelve maps, two UV assets and Unity metadata. Fresh Edit Mode XML passed 27/27. No Console errors. Two earlier UV asset warnings remain in the Console. Saved scene content matches the baseline. A new unsaved inspection placement in the open Editor was left for the developer. Town assembly and full traversal remain pending.
 - How I verified it: inspected the assets through unity and blender, asked questions to verify that we will get the desired look later, and asked for fixes for jagged appearances.
 - Time spent: 1 hr.
+
+## 2026-12-29 · Session 76 · T09-B Kroskow town assembly
+
+- Goal: Fit the approved kit to the playable streets and roofs.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “Perform a targeted read-only inspection and present a short implementation plan for approval.” “Approved. Proceed with T09-B as planned and show me the gameplay camera views for visual approval. No additional spending, commits, pushes or PRs.”
+- What the AI produced: Kroskow Town scene root, placement and Play Mode scripts, ten camera views, spec, plan and records.
+- Accepted: Developer approved implementation and the town visuals for the current pass.
+- Changed (and why): Reused five prefab layouts, fitted fractional ends and hid 33 placeholder renderers. Lowered buildings behind swing gaps to distinguish landings. Added masonry to the interior and passage.
+- Rejected (and why): Replaced the first pass after spotting a rotated wall cap and misleading roof silhouette. Corrected staged probes to use the pickup marker and an airborne position clear of arena cover.
+- Agent checks: Unity reported successful compilation after a CLI timeout. All 27 Edit Mode tests passed. Play Mode matched 269 surface probes, three cover checks, eleven walks, both checkpoint triggers, missed-swing recovery, hook and SMG interactions and ten grapple attachments and releases. Tunnel capsule sweep clear. No new Console errors or warnings. Verified all 46 local hashes.
+- How I verified it: i play tested and checked that gameplay is preserved
+- Developer follow-up: “Yes, I tested all three and gameplay is preserved.” Confirmed shooting while swinging, the shield encounter and tunnel rejoin, full crossings and both checkpoint retries.
+- Time spent: 20 mins.

@@ -263,6 +263,7 @@ Four new modules reuse v03 textures and URP materials. The three camera captures
 | Assets/Art/Environments/Kroskow/PF_Facade_B.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
 | Assets/Art/Environments/Kroskow/PF_Facade_C.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
 | Assets/Art/Environments/Kroskow/PF_Facade_D.prefab | Unity 6000.3.28f1 | Expansion.cs | Original project work | Visual assembly, shared materials | 2026-12-29 |
+| Assets/Scenes/Kroskow.unity | Unity 6000.3.28f1 | Tools/Unity/Kroskow/Town.cs | Original project work | T09-B scene assembly using PF_Facade_A–D and PF_FirstRoof parts, shared materials and existing UV meshes. No new source art. | 2026-12-29 |
 | Assets/Art/Environments/Kroskow/SM_Expansion_Wear.asset | Unity 6000.3.28f1 | Expansion.cs | Original project work | Shared UV placements | 2026-12-29 |
 
 | ArtSource/Environments/Kroskow/Expansion/v02/Kroskow.blend | Blender 5.2.2 | build_kroskow.py | Original project work | Editable source | 2026-12-29 |

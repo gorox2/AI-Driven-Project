@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | Main menu, playable start and escape ending | Must | Connect the complete run | S | Implemented |
 | 2.5D movement, jump and side-on camera | Must | Keep traversal readable on one plane | M | Implemented |
-| Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | Implemented. T09-A modular kit approved. Town assembly and route validation pending. |
+| Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | T09-B town visuals approved for this pass. Developer playtest confirmed gameplay preservation. |
 | Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
 | Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | T06-A revision in progress |
 | Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |

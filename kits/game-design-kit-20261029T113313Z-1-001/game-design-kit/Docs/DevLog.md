@@ -1151,3 +1151,17 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - How I verified it: i play tested and checked that gameplay is preserved
 - Developer follow-up: “Yes, I tested all three and gameplay is preserved.” Confirmed shooting while swinging, the shield encounter and tunnel rejoin, full crossings and both checkpoint retries.
 - Time spent: 20 mins.
+
+## 2026-12-30 · Session 77 · T09-C optional tunnel and fortified bridge
+
+- Goal: Complete both playable sections and preserve the existing route.
+- Model: Codex GPT-6, Unity 6000.3.28f1.
+- Key prompts: “Approved. Proceed with T09-C as planned and show me the tunnel and bridge together from the gameplay camera for visual approval.” “make your approach scalable and extensible because we might expand the level later”
+- What the AI produced: Three reusable prefabs, procedural meshes, steel material, assembly and Play Mode scripts, camera views and course records.
+- Accepted: Developer approved the implementation plan. Developer approved the tunnel and bridge visuals for this pass.
+- Developer follow-up: “I approve both sections for this pass.”
+- Changed (and why): Used live bounds for the brick courses, vault, truss spans, ledge and stone cover. Attached the shutter to the existing gate.
+- Rejected (and why): Replaced the combined renderer after incorrect material display. Filled arch gaps. Switched to URP camera requests after the initial capture generated 18 overlay size errors. The earlier town interaction probe stopped at hook pickup. The focused check stages the unlock directly.
+- Agent checks: Recompile CLI timed out, status reported success. Fresh Edit Mode XML passed 27/27. Walked tunnel, roof, deck and ledge. Checked both anchors, cover, 31.99°/s tracking, retry and escape. No added colliders. Final Play Mode pass produced no new Console errors or warnings. Kroskow saved clean.
+- How I verified it: inspected it in unity and approved the visual for now
+- Time spent: 20 mins.

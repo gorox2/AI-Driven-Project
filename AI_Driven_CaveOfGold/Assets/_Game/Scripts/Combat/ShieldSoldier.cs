@@ -7,6 +7,7 @@ namespace CaveOfGold.Combat
     public sealed class ShieldSoldier : MonoBehaviour
     {
         [SerializeField] private GameObject raisedShield;
+        [SerializeField] private SoldierVisual visual;
         [SerializeField] private GameObject loweredShield;
         [SerializeField, Min(1)] private int hitPoints = 100;
         [SerializeField, Min(0.01f)] private float guardBreakDuration = 2f;
@@ -18,6 +19,8 @@ namespace CaveOfGold.Combat
         private bool guardBroken;
 
         internal bool IsDefeated => remainingHitPoints <= 0;
+        internal float ExposureRemaining => guardBroken ? guardReturnsAt - Time.time : 0f;
+        internal float ExposureDuration => guardBreakDuration;
 
         public int CurrentHealth => remainingHitPoints;
         public int MaxHealth => hitPoints;
@@ -60,6 +63,7 @@ namespace CaveOfGold.Combat
             bodyTarget.ClearFlash();
             pullTarget.ResetPosition();
             gameObject.SetActive(true);
+            if (visual) visual.ResetPose();
             HealthReset?.Invoke();
         }
 
@@ -82,6 +86,7 @@ namespace CaveOfGold.Combat
             HealthChanged?.Invoke(remainingHitPoints);
             if (IsDefeated)
             {
+                if (visual) visual.PlayDeath();
                 gameObject.SetActive(false);
             }
         }

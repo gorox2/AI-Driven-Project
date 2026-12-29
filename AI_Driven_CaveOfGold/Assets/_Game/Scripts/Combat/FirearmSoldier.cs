@@ -7,9 +7,9 @@ namespace CaveOfGold.Combat
     public sealed class FirearmSoldier : MonoBehaviour
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
-        private static readonly Vector3 TraceOffset = Vector3.back * 0.65f;
-
+        [SerializeField] private Transform sightOrigin;
         [SerializeField] private Transform shotOrigin;
+        [SerializeField] private SoldierVisual visual;
         [SerializeField] private Collider playerCollider;
         [SerializeField] private ShotTarget playerTarget;
         [SerializeField] private LineRenderer attackLine;
@@ -35,6 +35,7 @@ namespace CaveOfGold.Combat
 
         public int CurrentHealth => remainingHitPoints;
         public bool IsPreparing => warning;
+        internal event System.Action<Vector3, float> AimUpdated;
         public bool IsAimLocked { get; private set; }
         public Vector3 AimPoint { get; private set; }
         public float PreparationProgress => warning ? Mathf.Clamp01(1f - (fireAt - Time.time) / warningDuration) : 0f;
@@ -78,6 +79,7 @@ namespace CaveOfGold.Combat
                 pullTarget.ResetPosition();
             }
             gameObject.SetActive(true);
+            if (visual) visual.ResetPose();
             HealthReset?.Invoke();
         }
 
@@ -98,6 +100,7 @@ namespace CaveOfGold.Combat
             HealthChanged?.Invoke(remainingHitPoints);
             if (remainingHitPoints == 0)
             {
+                if (visual) visual.PlayDeath();
                 gameObject.SetActive(false);
             }
             else if (warning && !IsAimLocked && now >= immuneUntil)
@@ -140,13 +143,12 @@ namespace CaveOfGold.Combat
                 return;
             }
 
-            Vector3 origin = shotOrigin.position;
             if (!IsAimLocked)
             {
                 Vector3 target = playerCollider.bounds.center;
-                Vector3 offset = target - origin;
+                Vector3 offset = target - sightOrigin.position;
                 bool seesPlayer = offset.sqrMagnitude <= attackRange * attackRange
-                    && Trace(origin, offset.normalized, out RaycastHit sightHit)
+                    && Trace(sightOrigin.position, offset.normalized, out RaycastHit sightHit)
                     && sightHit.collider == playerCollider;
                 if (!seesPlayer)
                 {
@@ -166,46 +168,66 @@ namespace CaveOfGold.Combat
                 IsAimLocked = now >= fireAt - aimLockDuration;
             }
 
+            // Evaluate the pose before reading the rifle's fixed local forward axis.
+            float tracking = warningDuration - aimLockDuration;
+            float raise = IsAimLocked ? 1f : Mathf.Clamp01((now - fireAt + warningDuration) / tracking);
+            AimUpdated?.Invoke(AimPoint, raise);
+            Vector3 origin = shotOrigin.position;
+            Vector3 direction = shotOrigin.forward;
             if (now >= fireAt)
             {
-                Fire(origin, now);
+                Fire(origin, direction, now);
                 return;
             }
 
-            Vector3 end = AimPoint;
-            if (IsAimLocked && Trace(origin, (AimPoint - origin).normalized, out RaycastHit obstruction))
+            Vector3 end = origin + direction * Mathf.Min(attackRange, Vector3.Distance(origin, AimPoint));
+            if (MuzzleTouchesPlayer(origin))
+            {
+                end = origin;
+            }
+            else if (Trace(origin, direction, out RaycastHit obstruction))
             {
                 end = obstruction.point;
             }
             DrawLine(origin, end, new Color(1f, 0.35f, 0.12f), 0.025f);
         }
 
-        private void Fire(Vector3 origin, float now)
+        private void Fire(Vector3 origin, Vector3 direction, float now)
         {
             warning = false;
             IsAimLocked = false;
             nextWarningAt = now + Mathf.Max(0f, shotInterval - warningDuration);
             hideTraceAt = now + traceDuration;
-            Vector3 direction = (AimPoint - origin).normalized;
             Vector3 end = origin + direction * attackRange;
-            if (Trace(origin, direction, out RaycastHit hit))
+            bool hitPlayer = MuzzleTouchesPlayer(origin);
+            if (hitPlayer)
+            {
+                end = origin;
+            }
+            else if (Trace(origin, direction, out RaycastHit hit))
             {
                 end = hit.point;
-                if (hit.collider == playerCollider)
+                hitPlayer = hit.collider == playerCollider;
+            }
+            if (hitPlayer)
+            {
+                if (playerHealth)
                 {
-                    if (playerHealth)
-                    {
-                        playerHealth.ReceiveWeaponShot(rifleDamage);
-                    }
-                    else
-                    {
-                        playerTarget.ReceiveHit(rifleDamage);
-                    }
+                    playerHealth.ReceiveWeaponShot(rifleDamage);
+                }
+                else
+                {
+                    playerTarget.ReceiveHit(rifleDamage);
                 }
             }
             DrawLine(origin, end, new Color(1f, 0.85f, 0.55f), 0.065f);
             Fired?.Invoke();
         }
+
+        // A ray starting inside Token's capsule cannot hit its enclosing surface.
+        private bool MuzzleTouchesPlayer(Vector3 origin) =>
+            playerCollider.enabled && playerCollider.gameObject.activeInHierarchy
+            && playerCollider.ClosestPoint(origin) == origin;
 
         private bool Trace(Vector3 origin, Vector3 direction, out RaycastHit hit) =>
             Physics.Raycast(origin, direction, out hit, attackRange,
@@ -216,8 +238,8 @@ namespace CaveOfGold.Combat
             attackColor.SetColor(BaseColor, color);
             attackLine.SetPropertyBlock(attackColor);
             attackLine.widthMultiplier = width;
-            attackLine.SetPosition(0, origin + TraceOffset);
-            attackLine.SetPosition(1, end + TraceOffset);
+            attackLine.SetPosition(0, origin);
+            attackLine.SetPosition(1, end);
             attackLine.enabled = true;
         }
     }

@@ -26,7 +26,7 @@ Keep the Windows single-player Unity 6.3 URP game, side-on 3D world, planar move
 | Weapon selection | Immediate change, switch-frame suppression and a release requirement for held automatic fire. | Short lower/raise transition. Preserve held aim. Resume automatic fire on readiness. Require a new semi-auto click. |
 | Grapple and pull | Instant gameplay attachment, climb, swing, release and a separate enemy yank. | Retain physics and aim independence. Animate the launcher, rope, retraction and lean. Highlight only valid targets. |
 | Tutorial | EnemyPullTutorial pans the camera and requires E to continue. | Remove the forced cinematic and acknowledgement. Teach every core action when first needed during play. Keep E for pickups. |
-| Rifle | Six rifle soldiers. Scene warning 0.6 s, interval 1.5 s, range 12 m. | Show preparation, track then lock, allow pre-lock cancellation and temporary protection from repeated interruptions. |
+| Rifle | Six rifle soldiers. Scene warning 1.45 s, interval 1.5 s, range 12 m. | Show preparation, track then lock, allow pre-lock cancellation and temporary protection from repeated interruptions. |
 | Shield | Two shield guards. Pull opens the guard for 2 s. | Preserve the window and hit rules. Show the shield displaced and highlight it directly while guarding. |
 | Warden | Range 9 m, warning 0.75 s, burst 1.5 s, pause 2.5 s, shot interval 0.45 s. Final hit blocked until two openings. | Remove the minimum-opening check. Use HP, a committed tracking burst, a visible warning and one cosmetic armor break. |
 | Defeat and escape | Encounter reset and boss-gated exit control progression. | Immediate gameplay defeat, visible inert casualties, authored drops and cinematic feedback. Kill the Warden **and** cross the exit to win. |

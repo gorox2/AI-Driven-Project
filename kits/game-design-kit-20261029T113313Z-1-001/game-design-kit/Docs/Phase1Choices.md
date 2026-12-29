@@ -114,7 +114,7 @@ This is a historical index of the 242 numbered design questions in the Phase 1 d
 | Q86 | Shield proportions and construction | 85 × 145 cm reinforced gunmetal shield, with angled corners, a protected viewing window and the crimson faction insignia. |
 | Q87 | Shield soldier defensive stance | One-handed shield grip with the free arm held behind the shield. The soldier retains his defensive-only role. |
 | Q88 | Military battle rifle design | black synthetic battle rifle, with a matte charcoal stock, black handguard, gunmetal receiver, iron sights and a short detachable magazine. This supersedes the earlier wooden-stock proposal. **The later Q232 source and reviewed WPN-03 return to wood.** |
-| Q89 | Firearm soldier combat stance | Low-ready stance, raising the rifle to the shoulder during the existing 0.6-second attack warning, followed by firing and recovery. |
+| Q89 | Firearm soldier combat stance | Low-ready stance, raising the rifle to the shoulder during the 1.45-second attack warning, followed by firing and recovery. |
 | Q90 | Defeated enemy equipment | Defeated soldiers' rifles and shields fall beside their bodies through predefined animations. Equipment remains non-interactive and resets with its assigned encounter. |
 | Q91 | The Iron Warden's model modularity | The Iron Warden will use an armored base character with detachable shoulder, chest and thigh armor, separate minigun, ammunition backpack and feed belt. |
 | Q92 | Armor-breaking sequence | The chest, shoulder and thigh assemblies detach simultaneously at 30% HP, accompanied by sparks, localized smoke and metallic cracking sounds. Armor is restored upon checkpoint retry. |
@@ -245,7 +245,7 @@ This is a historical index of the 242 numbered design questions in the Phase 1 d
 | Q192 | Weapon icon during switching | Update the HUD weapon icon immediately upon switching input. The dimmed crosshair indicates that the weapon is still being equipped. |
 | Q193 | Enemy firing preparation | Rifle-raising animation accompanied by a targeting indicator. |
 | Q194 | Enemy targeting indicator design | Thin red targeting line that intensifies during firing preparation, stops at solid cover and disappears upon firing or interruption. |
-| Q195 | Enemy targeting behavior | Enemies track Token, then lock their aim approximately 0.15 seconds before firing. The duration remains configurable for playtesting. |
+| Q195 | Enemy targeting behavior | Rifle soldiers track Token for 0.45 seconds, then lock their aim for 1 second before firing. The duration remains configurable for playtesting. |
 | Q196 | Taking cover during enemy targeting | Cancel firing preparation if sight is lost before aim lock. Once locked, the enemy commits to the shot, which can strike intervening cover. |
 | Q197 | Enemy firing interruption when taking damage | Taking damage interrupts firing preparation before aim lock. After aim lock, surviving soldiers complete their shot despite flinching. Lethal damage always cancels firing. |
 | Q198 | Preventing repeated firing interruptions | Temporary interruption immunity for approximately 1.5 seconds, configurable after playtesting. Damage and visual hit reactions remain unaffected. |

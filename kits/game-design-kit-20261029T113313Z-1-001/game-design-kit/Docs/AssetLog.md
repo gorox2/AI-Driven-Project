@@ -593,3 +593,18 @@ Developer approved the five Blender Actions including Death v02 and authorized t
 | AN_Warden_Recover.anim | AN_Warden_Recover.fbx, one shot, both grips held. |
 | AN_Warden_Death.fbx | WardenActions.blend, 106 frames at 30 fps, armature only. |
 | AN_Warden_Death.anim | AN_Warden_Death.fbx, one shot, staggered grip releases. |
+
+## T09-C · ENV-04 and ENV-06
+
+Original project work in Unity 6000.3.28f1, 2026-12-30. Generated with [Finale.cs](../../../../Tools/Unity/Kroskow/Finale.cs) using existing Kroskow modules and materials. No external inputs.
+
+| Asset | Production |
+|---|---|
+| Assets/Art/Environments/Kroskow/SM_BrickTunnel.asset | Combined masonry courses, vault, portal, utility fittings and kit floor and roof meshes. |
+| Assets/Art/Environments/Kroskow/SM_Bridge.asset | Steel bays, deck, supports, railings, firing ledge, stone cover and exit frame. |
+| Assets/Art/Environments/Kroskow/SM_EscapeGate.asset | Reinforced shutter slats and guides. |
+| Assets/Art/Environments/Kroskow/M_BridgeSteel.mat | URP Lit steel derived from M_Kroskow_Recess. |
+| Assets/Art/Environments/Kroskow/PF_BrickTunnel.prefab | Tunnel visual assembly with one renderer per material. |
+| Assets/Art/Environments/Kroskow/PF_Bridge.prefab | Bridge visual assembly with one renderer per material. |
+| Assets/Art/Environments/Kroskow/PF_EscapeGate.prefab | Shutter visual assembly attached to the existing gate. |
+| Assets/Scenes/Kroskow.unity | Placed all three assemblies and disabled 17 placeholder renderers. |

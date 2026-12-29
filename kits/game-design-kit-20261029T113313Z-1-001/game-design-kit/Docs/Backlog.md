@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | Main menu, playable start and escape ending | Must | Connect the complete run | S | Implemented |
 | 2.5D movement, jump and side-on camera | Must | Keep traversal readable on one plane | M | Implemented |
-| Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | T09-B town visuals approved for this pass. Developer playtest confirmed gameplay preservation. |
+| Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | T09-B town visuals approved for this pass. Developer playtest confirmed gameplay preservation. T09-C tunnel checks passed. Developer approved the tunnel and bridge visuals for this pass. |
 | Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
 | Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | T06-A revision in progress |
 | Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
@@ -20,11 +20,11 @@
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
 | Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
 | Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
-| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. T08-D2 Unity visuals accepted with a deferred Death v02 fix for the foot staying planted during collapse. Uncapped 180° preview approved and preserved. T08-E2 visuals approved with 32°/s tracking, lowered turns, five detachable assemblies and Death v02. Developer deferred elbow clipping and the backward close-range tracer (T08-E2 check 2). Full route playtest, effects and audio pending. |
+| The Iron Warden and bridge finale | Must | Either gun can defeat the pull-immune Warden. Use movement and cover against committed tracking fire. | L | T07-C combat implemented, T08-D1 visual approved. T08-D2 Unity visuals accepted with a deferred Death v02 fix for the foot staying planted during collapse. Uncapped 180° preview approved and preserved. T08-E2 visuals approved with 32°/s tracking, lowered turns, five detachable assemblies and Death v02. Developer deferred elbow clipping and the backward close-range tracer (T08-E2 check 2). Full route playtest, effects and audio pending. T09-C bridge checks passed. Developer approved the tunnel and bridge visuals for this pass. |
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
-| Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | Revision planned |
+| Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | Backgrounds and lighting pending. T09-C tunnel and bridge assembled. |
 | Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
 | HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | Revision planned |
 | SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |

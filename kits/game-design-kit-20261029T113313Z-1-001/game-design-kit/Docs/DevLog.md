@@ -1165,3 +1165,17 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Recompile CLI timed out, status reported success. Fresh Edit Mode XML passed 27/27. Walked tunnel, roof, deck and ledge. Checked both anchors, cover, 31.99°/s tracking, retry and escape. No added colliders. Final Play Mode pass produced no new Console errors or warnings. Kroskow saved clean.
 - How I verified it: inspected it in unity and approved the visual for now
 - Time spent: 20 mins.
+
+## 2026-12-30 · Session 78 · T09-D/E Kroskow presentation
+
+- Goal: Finish the playable route’s props, skyline, parallax and blue-hour lighting.
+- Model: Codex GPT-6.
+- Key prompts: “Proceed with T09-D/E as planned using procedural backgrounds.” “Try the Blender Cycles approach and show me one rooftop render with Token and the grapple anchor at gameplay scale before bringing it into Unity.” “the  prallax effect seems to be flipped, the back layer is fast its like its moving with the camera speed. check it and fix it” “ok lets adjust the lighting in the game, add shadows and post-processing.” “add another building at the start off the level, we'll use it as the building that Token exited and the level began. give it a door on the side”
+- What the AI produced: Sedan with launcher case, military truck, cover, checkpoint lanterns, opening residence and side door. Created a Blender rooftop study, seven Cycles layers, Unity assembly and review scripts, lighting profile and gameplay views. Updated the spec, plan, AssetLog and backlog.
+- Accepted: Developer approved the plan and the Cycles direction for Unity after reviewing the rooftop study. Combined visual approval remains pending.
+- Changed (and why): Fitted visuals to existing bounds and pickup markers. Lanterns read checkpoint state. Corrected the reversed screen motion and repositioned landmarks and the ravine transition. Added twelve lamps, contact shading, selective soft shadows, restrained bloom and color grading. Reduced directional intensity from .87 to .36. Retained PC ambient occlusion. The town meshes lack secondary UVs, so lightmaps and probes remain pending.
+- Developer edits: Set directional rotation to (40, 116, 0), moved the opening building to (-5.51, 0, -1.39), added two warm lights and attached a spotlight to Token. Confirmed the saved spotlight has intensity 8, range 3 m and a 34.87° cone. Updated Cycles.cs to preserve the edited residence.
+- Rejected (and why): The developer rejected the flat silhouettes and painted preview for insufficient depth. Rebuilt the background in Cycles. Excluded modular town geometry from shadow casting after the first soft-shadow test exceeded 2,000 opening draw calls. Corrected the exposed street undersides and duplicate fortress.
+- Agent checks: 27/27 Edit Mode tests passed. Staged pickup order, empty case, SMG, both lanterns and retries, 269 surfaces, three covers, four access checks, ten anchors, tunnel, roof, bridge, boss cover and escape passed. At 13 camera positions the corrected layers matched 60/30/10% screen travel. A 10 m pan at both checkpoints gave 6/3/1 m with zero drift on return. Seven PNG hashes matched the renders. The lighting pass sampled about 10 ms and 904 draws at spawn in the Editor. The final scene had zero Console errors and the existing UDP warning. All 58 protected hashes matched during the initial pass. Marionette remained at 4574e68.
+- How I verified it: play tested and inspected the scene in unity, manually adjusted some building because it was misplaced.
+- Time spent: 1 hr.

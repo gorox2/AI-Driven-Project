@@ -24,6 +24,7 @@ namespace CaveOfGold.Combat
         private bool[] enabledBeforeDeath;
 
         public int CurrentHealth => health;
+        internal RetryZone ActiveCheckpoint => checkpoint;
         public int MaxHealth => maxHealth;
         public event System.Action<int> HealthChanged;
         public event System.Action HealthReset;

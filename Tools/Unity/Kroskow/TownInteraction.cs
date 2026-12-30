@@ -41,7 +41,7 @@ try
     typeof(DeadEndHookReminder).GetMethod("OnTriggerEnter",flags).Invoke(reminder,
         new object[]{player.GetComponent<CapsuleCollider>()});
     Stage(13.4f,1);
-    Interact(UnityEngine.Object.FindFirstObjectByType<HookPickup>());
+    Interact(GameObject.Find("Hook pickup marker").GetComponentInParent<HookPickup>());
     if (!hook.EditorHook) throw new Exception("Hook pickup");
     Stage(163.5f,1.6f);
     Interact(UnityEngine.Object.FindFirstObjectByType<SmgPickup>());

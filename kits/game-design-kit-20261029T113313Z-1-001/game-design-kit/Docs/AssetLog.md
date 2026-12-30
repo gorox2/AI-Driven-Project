@@ -608,3 +608,25 @@ Original project work in Unity 6000.3.28f1, 2026-12-30. Generated with [Finale.c
 | Assets/Art/Environments/Kroskow/PF_Bridge.prefab | Bridge visual assembly with one renderer per material. |
 | Assets/Art/Environments/Kroskow/PF_EscapeGate.prefab | Shutter visual assembly attached to the existing gate. |
 | Assets/Scenes/Kroskow.unity | Placed all three assemblies and disabled 17 placeholder renderers. |
+
+## T09-D/E · Kroskow presentation · 2026-12-30
+
+Original procedural work in Unity 6000.3.28f1. Editable source [Presentation.cs](../../../../Tools/Unity/Kroskow/Presentation.cs). Uses existing kit materials, shutter and launcher, Unity primitives and generated geometry. No new external sources, prompts or credits.
+
+| Assets/Art/Environments/Kroskow/ | Use |
+|---|---|
+| SM_TokenCar, SM_TransportTruck, SM_EvacuationCrates, SM_Sandbags | Vehicles, trunk case and cover |
+| SM_LanternFrame, SM_LanternGlass | Paired checkpoint lamps |
+| SM_InteriorLowerLanding, SM_Lowerlanding, SM_Rooftopchimneycover, SM_Upperstreetcover | Brick and stone blockout replacements |
+| SM_nearTown, SM_middleTown, SM_nearForest, SM_middleForest, SM_CloudsAndHills, SM_ClockTowers, SM_Fortress | Seeded silhouettes and atmospheric color |
+| M_Sand, M_Chrome, M_Rubber, M_VehicleGlass, M_Leather, M_Transport, M_Canvas, M_Brass, M_Signal, M_Lantern | Shared prop finishes |
+| Distance.shader, M_Distance | Vertex colors for distant geometry |
+
+Kroskow.unity contains the assemblies, local lights and camera-linked layers. Developer visual approval pending.
+
+## T09-D/E · Cycles revision
+
+Original Blender 5.2.2 Cycles renders from [kroskow_layers.py](../../../../Tools/Blender/kroskow_layers.py) with the existing v03 kit. The seven BG_Roof PNGs cover Far, Mid, Near, Clock, Fortress, RavineMid and RavineNear. The 2400 × 1440 originals import at 2048 × 1024. Valley.shader and M_BG materials replace the earlier silhouette layers in the scene.
+
+The [Cycles assembly](../../../../Tools/Unity/Kroskow/Cycles.cs) creates roof trim, anchor supports, stone foundations, contact shade and the KroskowBlueHour volume profile. Existing PC ambient occlusion stays enabled. No new external inputs. Developer visual review pending.
+T09-D/E lighting revision. Cycles.cs generates twelve SM_StreetLamp meshes with M_StreetGlass and existing steel, localized point lights and contact shade. Updated KroskowBlueHour and selective shadow casting. Original project work.

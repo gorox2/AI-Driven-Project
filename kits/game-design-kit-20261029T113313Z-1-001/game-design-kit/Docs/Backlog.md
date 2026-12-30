@@ -24,7 +24,7 @@
 | Token and working launcher trial | Must | Establish scale, grip, swing pose and art reference before bulk production | L | Planned |
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
-| Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | Backgrounds and lighting pending. T09-C tunnel and bridge assembled. |
+| Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | T09-D/E Cycles layers, props, parallax and lighting in Kroskow. Agent checks passed. Combined visual approval, performance and lightmap review pending. |
 | Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
 | HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | Revision planned |
 | SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |

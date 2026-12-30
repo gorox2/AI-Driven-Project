@@ -1,0 +1,36 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using CaveOfGold.Combat;
+using CaveOfGold.HUD;
+using CaveOfGold.Movement;
+using System.Reflection;
+using System.Linq;
+using Object = UnityEngine.Object;
+var token = GameObject.Find("Token");
+var body = token.GetComponent<Rigidbody>();
+var camera = Camera.main;
+var flags = BindingFlags.NonPublic | BindingFlags.Instance;
+var soldier = Object.FindObjectsByType<FirearmSoldier>(FindObjectsSortMode.None).Single(s => s.name.Contains("Opening"));
+var offset = Vector3.right * 5.5f;
+Time.timeScale = 0;
+body.position = token.transform.position += offset;
+
+Object.FindFirstObjectByType<Unity.Cinemachine.CinemachineCamera>().OnTargetObjectWarped(token.transform,offset);
+camera.transform.position+=offset;
+Physics.SyncTransforms();
+var keyboard = InputSystem.AddDevice<Keyboard>();
+var mouse = InputSystem.AddDevice<Mouse>();
+InputSystem.QueueStateEvent(keyboard,new KeyboardState(Key.LeftCtrl));
+InputSystem.QueueStateEvent(mouse,new MouseState {position=camera.WorldToScreenPoint(soldier.transform.position+Vector3.up)});
+InputSystem.Update();
+var movement = token.GetComponent<PlayerMovement>();
+foreach (var name in new[]{"HasMoved","HasJumped"}) typeof(PlayerMovement).GetField("<"+name+">k__BackingField",flags).SetValue(movement,true);
+typeof(FirearmSoldier).GetMethod("TakeHit",flags).Invoke(soldier,new object[]{40});
+var weapons = token.GetComponent<PlayerWeapons>();
+typeof(PlayerWeapons).GetMethod("Update",flags).Invoke(weapons,null);
+var hud = Object.FindFirstObjectByType<GameplayHud>();
+typeof(GameplayHud).GetMethod("LateUpdate",flags).Invoke(hud,null);
+
+ScreenCapture.CaptureScreenshot("Temp/Street.png");
+return Screen.width+"x"+Screen.height+" "+camera.transform.position;

@@ -1179,3 +1179,18 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: 27/27 Edit Mode tests passed. Staged pickup order, empty case, SMG, both lanterns and retries, 269 surfaces, three covers, four access checks, ten anchors, tunnel, roof, bridge, boss cover and escape passed. At 13 camera positions the corrected layers matched 60/30/10% screen travel. A 10 m pan at both checkpoints gave 6/3/1 m with zero drift on return. Seven PNG hashes matched the renders. The lighting pass sampled about 10 ms and 904 draws at spawn in the Editor. The final scene had zero Console errors and the existing UDP warning. All 58 protected hashes matched during the initial pass. Marionette remained at 4574e68.
 - How I verified it: play tested and inspected the scene in unity, manually adjusted some building because it was misplaced.
 - Time spent: 1 hr.
+
+## 2026-12-30 · Session 79 · T10-A gameplay HUD and contextual tutorials
+
+- Goal: Replace prototype gameplay presentation and teach controls during uninterrupted play.
+- Model: Codex GPT-6.
+- Key prompts: “Perform a targeted read-only inspection and present a concise implementation plan for approval.” “Approved. Proceed with T10-A as planned using the proposed trail timings, and use scale with screen size, and show me the gameplay camera views for visual approval. No additional spending, commits, pushes or PRs.”
+- What the AI produced: Kroskow HUD prefab, shared health bars, local TMP faces, SVG and PNG icons, tutorial and acquisition feedback, Unity assembly and Play Mode checks, updated course records.
+- Accepted: Developer approved implementation, the 0.25 s hold plus 0.35 s catch-up and the HUD visuals for this pass.
+- Developer follow-up: “I approve the HUD visuals for this pass.”
+- Changed (and why): Replaced blocking pull teaching with the original unlock trigger. Used actual successful actions and health events. Kept completed prompts dismissed after retry. Used Rigidbody position for boss entry to avoid stale transform data during a checkpoint warp.
+- Rejected (and why): Replaced a blurred sprite fill with solid rectangles. Reduced prompt width and raised the enemy bar above the helmet. Corrected the capture script after invalid Game view indices and kinematic-body warnings. Restored the original Game view selection.
+- Agent checks: Unity compiled. Fresh Edit Mode XML passed 27/27. Targeted Play Mode checks covered damage, trails, 26/25/0 HP, aim lock, firing while swinging, climbing, pull, pickups, switching, enemy expiry and reset, Warden defeat and retries. Reviewed 1920×1080, 1728×1080 and 2520×1080 gameplay views. The final run had zero Console errors and the existing Visual Studio UDP warning. Local Token and Kroskow blend hashes matched. Marionette remained at 4574e68.
+- Agent follow-up: Moved the duplicate TMP import outside Assets. Unity resolved the HUD settings and shader. Recompiled, passed 27/27 Edit Mode tests and repeated the targeted Play Mode and rope checks. Zero Console errors and only the existing Visual Studio UDP warning.
+- How I verified it: i checked the UI and HUD through play test in unity, verified that every feature works with no bugs. I reviewed the three gameplay camera views and approved the HUD visuals for this pass.
+- Time spent: Pending developer entry.

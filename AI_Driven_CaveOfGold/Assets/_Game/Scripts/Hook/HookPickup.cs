@@ -10,11 +10,11 @@ namespace CaveOfGold.Hook
         [SerializeField] private GameObject marker;
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField, Min(0f)] private float pickupRange = 1.5f;
-        [SerializeField, Min(0f)] private float confirmationDuration = 1.5f;
 
         private InputAction interact;
         private bool inRange;
-        private float confirmationUntil;
+        internal bool CanInteract => inRange && isActiveAndEnabled && !IsCollected;
+        internal event System.Action Collected;
 
         private void Awake()
         {
@@ -52,18 +52,7 @@ namespace CaveOfGold.Hook
                 }
                 marker.SetActive(false);
                 inRange = false;
-                confirmationUntil = Time.unscaledTime + confirmationDuration;
-            }
-        }
-
-        private void OnGUI()
-        {
-            string prompt = enemyPullUpgrade ? "E — Learn enemy pull" : "E — Pick up hook";
-            string confirmation = enemyPullUpgrade ? "Enemy pull unlocked" : "Hook acquired";
-            string message = inRange ? prompt : Time.unscaledTime < confirmationUntil ? confirmation : null;
-            if (message != null)
-            {
-                GUI.Box(new Rect((Screen.width - 200f) / 2f, Screen.height - 75f, 200f, 28f), message);
+                Collected?.Invoke();
             }
         }
     }

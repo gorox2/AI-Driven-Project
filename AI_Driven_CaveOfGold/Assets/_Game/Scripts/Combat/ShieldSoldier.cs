@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CaveOfGold.Combat
 {
     [RequireComponent(typeof(ShotTarget), typeof(HookPullTarget))]
-    public sealed class ShieldSoldier : MonoBehaviour
+    public sealed class ShieldSoldier : MonoBehaviour, IHealthSource
     {
         [SerializeField] private GameObject raisedShield;
         [SerializeField] private SoldierVisual visual;

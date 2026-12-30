@@ -3,7 +3,7 @@ using UnityEngine;
 namespace CaveOfGold.Combat
 {
     [RequireComponent(typeof(ShotTarget))]
-    public sealed class MinigunBoss : MonoBehaviour
+    public sealed class MinigunBoss : MonoBehaviour, IHealthSource
     {
         public enum Phase { Idle, SpinUp, Firing, Recovery, Defeated }
 
@@ -34,6 +34,8 @@ namespace CaveOfGold.Combat
         private Vector3 direction;
         private Vector3 lastVisiblePoint;
 
+        private Rigidbody playerBody;
+        internal bool EncounterActive => !IsDefeated && Mathf.Abs(playerBody.position.x - transform.position.x) <= attackRange;
         public Phase AttackPhase => phase;
         public bool IsFiring => phase == Phase.Firing;
         public Vector3 AimDirection => direction;
@@ -54,6 +56,7 @@ namespace CaveOfGold.Combat
             attackLine.useWorldSpace = true;
             if (Application.isPlaying)
             {
+                playerBody = player.GetComponent<Rigidbody>();
                 visual = GetComponentInChildren<WardenVisual>();
                 visual.Initialize(this);
             }
@@ -261,22 +264,6 @@ namespace CaveOfGold.Combat
             attackLine.SetPosition(0, Muzzle);
             attackLine.SetPosition(1, end);
             attackLine.enabled = true;
-        }
-
-        private void OnGUI()
-        {
-            if (phase == Phase.Idle || Mathf.Abs(player.transform.position.x - transform.position.x) > attackRange)
-            {
-                return;
-            }
-
-            string status = phase switch
-            {
-                Phase.SpinUp => "Spin-up",
-                Phase.Firing => "Firing",
-                _ => "Recovery"
-            };
-            GUI.Box(new Rect(Screen.width - 192f, 16f, 176f, 28f), $"Boss {health}/{maxHealth} · {status}");
         }
     }
 }

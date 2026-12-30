@@ -53,6 +53,11 @@ namespace CaveOfGold.Hook
 
         private float DownwardGravity => body.useGravity ? -Physics.gravity.y : 0f;
 
+        internal Transform AimAnchor => highlightedAnchor?.Point;
+        internal HookPullTarget AimEnemy => highlightedPullTarget && highlightedPullTarget.IsEnemy ? highlightedPullTarget : null;
+        internal bool HasClimbed { get; private set; }
+        internal bool HasPulledEnemy { get; private set; }
+        internal bool HasSwung { get; private set; }
         internal bool HasHook { get; private set; }
         internal bool IsAttached => attachedAnchor || attachedPullTarget;
         internal Transform AttachedAnchor => attachedAnchor;
@@ -157,6 +162,7 @@ namespace CaveOfGold.Hook
                 if (pullTarget.IsEnemy)
                 {
                     pullTarget.BeginYank();
+                    HasPulledEnemy = true;
                 }
                 SetPullHighlight(null);
                 return;
@@ -171,6 +177,7 @@ namespace CaveOfGold.Hook
                 hasDescended = false;
                 SetHighlight(null);
                 movement.BeginSwing();
+                HasSwung = true;
             }
         }
 
@@ -324,6 +331,7 @@ namespace CaveOfGold.Hook
             {
                 Vector3 radial = offset.normalized;
                 velocity -= radial * Vector3.Dot(velocity, radial);
+                if (climbing) HasClimbed = true;
                 ropeLength = climbing ? nextLength : currentLength;
                 hasDescended = false;
                 if (wasClimbing && !climbing)

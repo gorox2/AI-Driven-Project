@@ -18,6 +18,7 @@ namespace CaveOfGold.Combat
         private float switchEndTime;
 
         private Vector2 aimScreenPoint;
+        internal Vector2 CrosshairPosition => AimLocked ? (Vector2)aimCamera.WorldToScreenPoint(AimPoint) : aimScreenPoint;
         private Vector3 lastAimOffset;
         private Rigidbody body;
         private float facing = 1f;
@@ -41,6 +42,7 @@ namespace CaveOfGold.Combat
         internal float SwitchAnimationDuration => switchAnimationDuration;
         internal event System.Action SwitchStarted;
         internal event System.Action WeaponReady;
+        internal event System.Action ShotFired;
         internal LineRenderer ShotTrace => shotTrace;
         internal Vector3 AimDirection { get; private set; }
         internal float LastShotTime { get; private set; } = float.NegativeInfinity;
@@ -208,6 +210,7 @@ namespace CaveOfGold.Combat
         private void Fire(Vector3 origin, Vector3 direction, float barrel = 0f)
         {
             LastShotTime = Time.time;
+            ShotFired?.Invoke();
             float endDistance = shotRange;
             ShotTarget hitTarget = null;
             // Practice targets use triggers so they do not interfere with traversal.
@@ -260,21 +263,6 @@ namespace CaveOfGold.Combat
             isAiming = false;
             smgTriggerHeld = false;
             shotTrace.enabled = false;
-        }
-
-        private void OnGUI()
-        {
-            GUI.Box(new Rect(16f, 16f, 106f, 28f), smgEquipped ? "SMG" : "Revolver");
-            if (!isAiming || Event.current.type != EventType.Repaint)
-            {
-                return;
-            }
-
-            Vector2 crosshair = AimLocked ? (Vector2)aimCamera.WorldToScreenPoint(AimPoint) : aimScreenPoint;
-            float x = crosshair.x;
-            float y = Screen.height - crosshair.y;
-            GUI.DrawTexture(new Rect(x - 7f, y - 1f, 14f, 2f), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(x - 1f, y - 7f, 2f, 14f), Texture2D.whiteTexture);
         }
     }
 }

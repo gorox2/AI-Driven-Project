@@ -9,11 +9,11 @@ namespace CaveOfGold.Combat
         [SerializeField] private GameObject marker;
         [SerializeField] private InputActionAsset inputActions;
         [SerializeField, Min(0f)] private float pickupRange = 1.5f;
-        [SerializeField, Min(0f)] private float confirmationDuration = 1.5f;
 
         private InputAction interact;
         private bool inRange;
-        private float confirmationUntil;
+        internal bool CanInteract => inRange && isActiveAndEnabled && !playerWeapons.HasSmg;
+        internal event System.Action Collected;
 
         private void Awake()
         {
@@ -40,17 +40,7 @@ namespace CaveOfGold.Combat
                 playerWeapons.UnlockSmg();
                 marker.SetActive(false);
                 inRange = false;
-                confirmationUntil = Time.unscaledTime + confirmationDuration;
-            }
-        }
-
-        private void OnGUI()
-        {
-            string message = inRange ? "E — Pick up SMG" :
-                Time.unscaledTime < confirmationUntil ? "SMG unlocked · 2 to equip" : null;
-            if (message != null)
-            {
-                GUI.Box(new Rect((Screen.width - 200f) / 2f, Screen.height - 75f, 200f, 28f), message);
+                Collected?.Invoke();
             }
         }
     }

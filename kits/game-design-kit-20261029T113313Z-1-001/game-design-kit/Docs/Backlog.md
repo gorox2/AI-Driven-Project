@@ -26,11 +26,11 @@
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
 | Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | T09-D/E Cycles layers, props, parallax and lighting in Kroskow. Agent checks passed. Combined visual approval, performance and lightmap review pending. |
 | Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
-| HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | Revision planned |
+| HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | T10-A implemented. Visuals approved for this pass |
 | SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |
 | Combat effects and procedural variation | Must | Distinguish impacts and vary color and wear within approved limits | M | Planned |
 | Asset provenance, integration and submission review | Must | Verify rights, imports, performance and a complete placeholder-free run | M | Planned |
-| Damage trail, vignette and heartbeat | Should | Preserve instant health loss and warn at 25 HP or below | S | Planned |
+| Damage trail, vignette and heartbeat | Should | Preserve instant health loss and warn at 25 HP or below | S | Trail and vignette implemented. Heartbeat deferred to T11 |
 | Pickup reach, rim light, landing dust and release streaks | Should | Clarify interactions without delaying actions | M | Planned |
 | Transport, street dressing, practical lights and localized audio | Should | Reinforce place with reusable props, shared voices and ambient accents | M | Planned |
 | Alternate idle and extra dressing | Could | Add variety after the route passes review | S | Deferred |

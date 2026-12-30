@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CaveOfGold.Combat
 {
     [RequireComponent(typeof(Rigidbody), typeof(ShotTarget))]
-    public sealed class TokenHealth : MonoBehaviour
+    public sealed class TokenHealth : MonoBehaviour, IHealthSource
     {
         [SerializeField, Min(1)] private int maxHealth = 100;
         [SerializeField, Min(1)] private int fallDamage = 15;
@@ -20,7 +20,6 @@ namespace CaveOfGold.Combat
         private int health;
         private float retryAt;
         private float protectedUntil;
-        private float flashUntil;
         private bool[] enabledBeforeDeath;
 
         public int CurrentHealth => health;
@@ -28,6 +27,7 @@ namespace CaveOfGold.Combat
         public int MaxHealth => maxHealth;
         public event System.Action<int> HealthChanged;
         public event System.Action HealthReset;
+        internal event System.Action CheckpointActivated;
 
         private void Awake()
         {
@@ -49,6 +49,7 @@ namespace CaveOfGold.Combat
 
             if (zone.IsCheckpoint)
             {
+                if (checkpoint != zone) CheckpointActivated?.Invoke();
                 checkpoint = zone;
                 return;
             }
@@ -70,7 +71,6 @@ namespace CaveOfGold.Combat
             health = Mathf.Max(0, health - damage);
             HealthChanged?.Invoke(health);
             shotTarget.ReceiveHit(damage);
-            flashUntil = Time.time + 0.25f;
             if (health > 0)
             {
                 return;
@@ -159,26 +159,10 @@ namespace CaveOfGold.Combat
 
         private void OnGUI()
         {
-            GUI.Box(new Rect(16f, 48f, 106f, 28f), $"Health {health}/{maxHealth}");
             if (health == 0)
             {
                 GUI.Box(new Rect((Screen.width - 160f) / 2f, Screen.height / 2f, 160f, 28f), "Retrying…");
             }
-
-            if (Event.current.type != EventType.Repaint || Time.time >= flashUntil)
-            {
-                return;
-            }
-
-            Color previous = GUI.color;
-            GUI.color = new Color(0.95f, 0.06f, 0.04f, 0.65f * (flashUntil - Time.time) / 0.25f);
-            Texture2D pixel = Texture2D.whiteTexture;
-            float edge = Mathf.Min(Screen.width, Screen.height) * 0.025f;
-            GUI.DrawTexture(new Rect(0, 0, Screen.width, edge), pixel);
-            GUI.DrawTexture(new Rect(0, Screen.height - edge, Screen.width, edge), pixel);
-            GUI.DrawTexture(new Rect(0, edge, edge, Screen.height - edge * 2), pixel);
-            GUI.DrawTexture(new Rect(Screen.width - edge, edge, edge, Screen.height - edge * 2), pixel);
-            GUI.color = previous;
         }
     }
 }

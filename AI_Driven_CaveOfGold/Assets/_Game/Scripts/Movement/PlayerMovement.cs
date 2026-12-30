@@ -16,6 +16,8 @@ namespace CaveOfGold.Movement
         private int horizontalInput;
         private bool jumpRequested;
         private bool swingControlsMovement;
+        internal bool HasMoved { get; private set; }
+        internal bool HasJumped { get; private set; }
         private bool preservingReleaseMomentum;
 
         public void BeginSwing()
@@ -83,10 +85,12 @@ namespace CaveOfGold.Movement
 
             if (jumpRequested && IsGrounded())
             {
+                HasJumped = true;
                 velocity.y = Mathf.Sqrt(-2f * Physics.gravity.y * jumpHeight);
             }
 
             jumpRequested = false;
+            if (horizontalInput != 0 && Mathf.Abs(velocity.x) > 0f) HasMoved = true;
             body.linearVelocity = velocity;
         }
 

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CaveOfGold.Combat
 {
     [RequireComponent(typeof(ShotTarget))]
-    public sealed class FirearmSoldier : MonoBehaviour
+    public sealed class FirearmSoldier : MonoBehaviour, IHealthSource
     {
         private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         [SerializeField] private Transform sightOrigin;

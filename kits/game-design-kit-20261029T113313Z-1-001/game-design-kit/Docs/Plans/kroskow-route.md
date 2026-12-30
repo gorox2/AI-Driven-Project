@@ -20,7 +20,7 @@
 ## KR-03 · Shield introduction, gate, and SMG reward
 
 - **Branch** `feature/kr-03-shield-tutorial-and-reward`. **Depends on** KR-02.
-- **Expected changes** Kroskow shield encounter and passage gate, short cutscene, actionable tutorial pop-up, fixed progression trigger, and SMG pickup immediately beyond the gate. Grant enemy pull through the existing player hook state and keep the teaching presentation local to the route.
+- **Expected changes** Kroskow shield encounter and passage gate, contextual teaching prompt, fixed progression trigger, and SMG pickup immediately beyond the gate. Grant enemy pull through the existing player hook state and keep the teaching presentation local to the route.
 - **Manual check, spec 6** — Approach at a run with enemy pull locked. Check that Token slows to a stop, the camera eases toward the shield soldier and holds for about four seconds, and the shot crossfades back to Token. Verify that gameplay input stays locked during the vignette and until it fades out. Confirm with E and test clicking Continue in a fresh run. Verify that enemy pull is usable, the raised shield blocks a frontal shot, and a pull exposes the soldier.
 - **Manual check, spec 7** — Try the gate before the soldier is defeated. Open it by defeating the soldier, collect the fixed SMG reward, and verify weapon switching with 1 and 2.
 
@@ -30,7 +30,7 @@
 - **Expected changes** Kroskow route from the SMG reward to the boss checkpoint approach, with more climbs, swings, grounded and airborne shooting, and both enemy types. Graybox the optional secret route and space for its later pickup. Finish street checkpoint reset assignments for the relevant firearm and shield encounters and the passage gate.
 - **Manual check, spec 8** — Beyond the SMG reward, climb, swing, hit a target while swinging, fight ordinary soldiers, and use enemy pull against another shield soldier.
 - **Manual check, spec 9** — Discover and traverse the secret detour, then repeat the route while skipping it. Both paths lead back to the same required route without bypassing progression.
-- **Manual check, spec 10** — Activate the street checkpoint damaged. Clear the gate, equip the SMG, and die before the boss checkpoint. Verify a safe full-health respawn, reset fight and gate, retained unlocks and weapon, and no replay of the tutorial. Also verify the initial-spawn fallback before the street checkpoint.
+- **Manual check, spec 10** — Activate the street checkpoint damaged. Clear the gate, equip the SMG, and die before the boss checkpoint. Verify a safe full-health respawn, reset fight and gate, retained unlocks and weapon, and no replay of completed lessons. Also verify the initial-spawn fallback before the street checkpoint.
 
 ## KR-05 · Boss arena, second checkpoint, and escape
 

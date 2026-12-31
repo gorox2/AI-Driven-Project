@@ -33,6 +33,7 @@ namespace CaveOfGold.Hook
 
         private void Update()
         {
+            if (Menu.GameMenu.InputBlocked) return;
             if (IsCollected || (enemyPullUpgrade && !playerHook.HasHook))
             {
                 return;

@@ -198,6 +198,8 @@ Read each row as a production instruction. Braces expand to individual filenames
 
 ### Menus, HUD and game states
 
+T10-B/C uses the existing Kroskow roof layers for UI-04/05 and the live Token prefab in MainMenu. The scene-bound GameMenu builds UI-08/09/11 with shared uGUI controls and T10-A fonts. See [menu checks](Specs/ha04-menu-game-states.md).
+
 | ID | Priority | Asset | Folder | File name | Size / target | How | Tool or source | Dependency and acceptance check |
 |---|---|---|---|---|---|---|---|---|
 | UI-01 | P0 | Vector masters | `@/UI/` | `{Faction,Compass,Title}.svg` | Scalable | code | SVG | Insignia E and compass inside the O in GOLD. |

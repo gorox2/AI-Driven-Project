@@ -42,6 +42,7 @@ namespace CaveOfGold.Movement
 
         private void Update()
         {
+            if (Menu.GameMenu.InputBlocked) return;
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null)
             {

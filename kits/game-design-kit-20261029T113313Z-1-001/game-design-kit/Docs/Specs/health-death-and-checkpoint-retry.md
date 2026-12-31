@@ -20,12 +20,12 @@ Let Token survive a few mistakes in combat and retry from a safe point with full
 ## Edge cases and tuning
 
 - Token starts at 100 HP. Rifle hits cost 15, minigun hits cost 10 and falls cost 15 independently. Tune each value in the Inspector. Count the pit once per fall. Clamp health at zero. Each actor exposes CurrentHealth and MaxHealth, emits HealthChanged with remaining HP after damage and HealthReset on encounter reset or retry. At 25 HP or below, pulse the vignette until death or recovery. During the respawn grace period, a pit entry still returns Token to safe ground, and soldier shots and pit entry cost no HP.
-- Death triggers one automatic retry after a short pause. If lethal events coincide, run one death transition and one reset.
+- Tests and Placeholders automatically retries after one second. In Kroskow, the one-second death fade ends at Retry and Main Menu. Retry uses the same checkpoint reset. If lethal events coincide, run one death transition and one reset.
 - Reset only the encounter assigned to the active checkpoint. Bay 08 uses a dedicated soldier and a safe spawn outside its initial line of sight. Keep the collected hook and SMG, including pickups collected after checkpoint activation, and keep the weapon equipped at death. Final route checkpoint placement remains open.
 
 ## Examples
 
-- At 10/100 HP, fall into the pit after defeating the retry soldier. One second later Token is at the checkpoint with 100/100 HP, the soldier is back at 100 HP, and any collected unlocks are usable.
+- At 10/100 HP, fall into the pit after defeating the retry soldier. In Tests and Placeholders, one second later Token is at the checkpoint with 100/100 HP, the soldier is back at 100 HP, and any collected unlocks are usable.
 
 ## Out of scope
 

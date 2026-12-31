@@ -8,6 +8,7 @@ namespace CaveOfGold.Combat
         [SerializeField] private MinigunBoss boss;
         [SerializeField] private GameObject gate;
         private bool escaped;
+        internal event System.Action Escaped;
 
         private void Update()
         {
@@ -25,15 +26,16 @@ namespace CaveOfGold.Combat
         private void OnTriggerEnter(Collider other)
         {
             if (!escaped && boss.IsDefeated && other.attachedRigidbody &&
-                other.attachedRigidbody.TryGetComponent<TokenHealth>(out _))
+                other.attachedRigidbody.TryGetComponent<TokenHealth>(out var player) && player.CurrentHealth > 0)
             {
                 escaped = true;
+                Escaped?.Invoke();
             }
         }
 
         private void OnGUI()
         {
-            if (escaped)
+            if (escaped && Escaped == null)
             {
                 GUI.Box(new Rect((Screen.width - 220f) / 2f, 16f, 220f, 36f), "Escaped Kroskow");
             }

@@ -1,0 +1,26 @@
+CAVE OF GOLD
+
+Character and equipment
+
+WW2 German Wehrmacht Soldier — Tactical_Beard
+https://sketchfab.com/3d-models/ww2-german-wehrmacht-soldier-8f519608b01247fbb9d7bc119ce961ff
+Adapted for the soldiers and Iron Warden. Remodeled, retextured, rigged and animated with new insignia, equipment, armor and weapons.
+
+Low-Poly Python Revolver — notcplkerry
+https://sketchfab.com/3d-models/mp5-fa9b8914fda34acb9a54fa64e99d5608
+Converted to FBX, scaled and fitted with new gunmetal and walnut materials.
+
+Mp5 — Long Nguyễn
+https://sketchfab.com/3d-models/low-poly-python-revolver-80be25747ad244e198b889a40e55cec7
+Converted to FBX, scaled, remapped materials and added faction markings.
+
+These three models are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Token — base geometry generated with Meshy 6 Lite
+https://www.meshy.ai/
+Model cleaned, textured and adapted for gameplay. Rigging and animation sources include Adobe Mixamo and Quaternius Standard, CC0.
+
+KroskowSans — adapted from Source Sans 3 by Adobe
+https://github.com/google/fonts/tree/main/ofl/sourcesans3
+SIL Open Font License 1.1. Full notice follows.

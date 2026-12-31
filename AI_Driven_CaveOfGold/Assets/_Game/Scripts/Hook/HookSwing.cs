@@ -112,6 +112,7 @@ namespace CaveOfGold.Hook
 
         private void Update()
         {
+            if (Menu.GameMenu.InputBlocked) return;
             if (!HasHook)
             {
                 return;
@@ -156,6 +157,7 @@ namespace CaveOfGold.Hook
 
             SetHighlight(target);
             SetPullHighlight(pullTarget);
+            if (Menu.GameMenu.HookPressBlocked) return;
             if (pullTarget && mouse.rightButton.wasPressedThisFrame && mouse.rightButton.isPressed)
             {
                 attachedPullTarget = pullTarget;

@@ -60,6 +60,7 @@ namespace CaveOfGold.Hook
         internal bool HasSwung { get; private set; }
         internal bool HasHook { get; private set; }
         internal bool IsAttached => attachedAnchor || attachedPullTarget;
+        internal bool Climbing => wasClimbing;
         internal Transform AttachedAnchor => attachedAnchor;
         internal Vector3 RopePoint => attachedAnchor ? attachedAnchor.position : attachedPullTarget.Point;
         internal bool HasEnemyPull { get; private set; }

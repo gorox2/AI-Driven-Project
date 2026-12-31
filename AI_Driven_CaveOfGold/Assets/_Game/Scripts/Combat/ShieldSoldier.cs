@@ -69,6 +69,7 @@ namespace CaveOfGold.Combat
 
         private void BreakGuard()
         {
+            GameAudio.Cue("Hook_ShieldBreak", .57f, transform.position);
             guardReturnsAt = Time.time + guardBreakDuration;
             SetGuardBroken(true);
         }

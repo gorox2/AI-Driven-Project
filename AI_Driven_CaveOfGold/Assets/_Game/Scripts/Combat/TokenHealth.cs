@@ -60,6 +60,7 @@ namespace CaveOfGold.Combat
             TakeDamage(fallDamage);
             if (health > 0)
             {
+                GameAudio.Cue("Fall");
                 Relocate(zone.Destination);
             }
         }

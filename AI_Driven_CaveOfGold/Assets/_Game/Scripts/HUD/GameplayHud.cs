@@ -183,6 +183,7 @@ namespace CaveOfGold.HUD
         private bool Show(string input, string text)
         {
             if (lastInput == input && instruction.text == text) return true;
+            GameAudio.Interface("Tutorial");
             lastInput = input;
             bool click = input == "L" || input == "R";
             mouse.enabled = click;

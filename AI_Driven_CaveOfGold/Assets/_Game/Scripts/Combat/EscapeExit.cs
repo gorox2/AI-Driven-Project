@@ -15,6 +15,7 @@ namespace CaveOfGold.Combat
             bool locked = !boss.IsDefeated;
             if (gate.activeSelf != locked)
             {
+                if (!locked) GameAudio.Cue("Gate", .48f, gate.transform.position);
                 gate.SetActive(locked);
             }
             if (locked)

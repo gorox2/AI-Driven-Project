@@ -14,6 +14,7 @@ namespace CaveOfGold.Hook
         private InputAction interact;
         private bool inRange;
         internal bool CanInteract => inRange && isActiveAndEnabled && !IsCollected;
+        internal bool IsPullUpgrade => enemyPullUpgrade;
         internal event System.Action Collected;
 
         private void Awake()

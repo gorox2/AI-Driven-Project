@@ -157,6 +157,10 @@ namespace CaveOfGold.Menu
 
         private void Show(ScreenId next)
         {
+            if (next == ScreenId.Pause && state == ScreenId.Playing) GameAudio.Interface("Pause");
+            else if (next == ScreenId.Playing && frozen && state != ScreenId.Defeat) GameAudio.Interface("Resume");
+            else if ((next == ScreenId.Title || next == ScreenId.Pause) && state != ScreenId.Playing)
+                GameAudio.Interface("Cancel");
             state = next;
             if (panel)
             {
@@ -298,6 +302,7 @@ namespace CaveOfGold.Menu
             {
                 percent.text = $"{v:P0}";
                 MenuSettings.SetVolume(channel, v);
+                GameAudio.Interface("Select");
             });
         }
 
@@ -336,6 +341,7 @@ namespace CaveOfGold.Menu
 
         private void Revert()
         {
+            GameAudio.Interface("Cancel");
             previous.Apply();
             Show(ScreenId.Display);
         }

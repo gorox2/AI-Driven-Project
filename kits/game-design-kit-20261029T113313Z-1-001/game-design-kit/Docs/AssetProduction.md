@@ -103,9 +103,9 @@ Use the Minimalist Explorer treatment with thin borders and restrained brass. Co
 
 ## 10. Audio production
 
-Create short cues in code and supplement with verified samples. Preserve originals before trimming, mixing, looping or encoding. Pair each [inventory event](ArtStyle.md#runtime-effects-and-audio) with a cue, including failed traversal, unlocks, checkpoint, pause and recovery. Keep voices minimal. Flag missing voice permissions.
+Use the original procedural renders in [render.py](../../../../Tools/Audio/render.py). Pair each [inventory event](ArtStyle.md#runtime-effects-and-audio) with a cue, including failed traversal, unlocks, checkpoint, pause and recovery. Keep voices minimal. Keep gun reports independent of impacts.
 
-Code ascending victory and descending defeat jingles. Share one ambient loop and occasional localized effects. Audition one CC0 orchestral track for gameplay. Keep menu ambience music-free. Test slider routing, seamless loops, repeated shots, pitch variation, voice caps and reset cleanup.
+Code ascending victory and descending defeat jingles. Use a town bed, enclosed tunnel and stronger ravine wind. T11-A uses four original procedural score loops with a shared motif. Test slider routing, seamless loops, repeated shots, pitch variation, voice caps and reset cleanup. The Unity Resources root is `Assets/Audio/Resources/Audio/`.
 
 ## 11. VFX and procedural variations
 

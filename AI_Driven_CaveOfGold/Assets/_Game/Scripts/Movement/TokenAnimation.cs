@@ -38,6 +38,7 @@ namespace CaveOfGold.Movement
         private float lastShot = float.NegativeInfinity;
         private Vector3 ropeDirection;
         private bool wasGrounded;
+        private int lastFoot = -1;
 
         private void Awake()
         {
@@ -74,9 +75,21 @@ namespace CaveOfGold.Movement
             else transform.localRotation = Quaternion.Euler(0f, facing * 90f, 0f);
 
             if (!grounded && wasGrounded && speed.y > 1f) takeoffUntil = Time.time + .16f;
-            if (grounded && !wasGrounded && motion == "Airborne") landUntil = Time.time + .19f;
+            if (grounded && !wasGrounded && motion == "Airborne")
+            {
+                landUntil = Time.time + .19f;
+                if (!defeated) GameAudio.Cue("Land", .46f);
+            }
             wasGrounded = grounded;
             bool moving = Mathf.Abs(speed.x) > .1f;
+            var stride = animator.GetCurrentAnimatorStateInfo(0);
+            if (grounded && moving && !defeated && (stride.IsName("Run") || stride.IsName("RunBack")))
+            {
+                int foot = Mathf.FloorToInt(stride.normalizedTime * 2);
+                if (foot != lastFoot) GameAudio.Cue("Step", .32f);
+                lastFoot = foot;
+            }
+            else lastFoot = -1;
             string next;
             if (defeated) next = "Death";
             else if (!grounded) next = Time.time < takeoffUntil && !attached ? "Takeoff" : "Airborne";
@@ -164,6 +177,8 @@ namespace CaveOfGold.Movement
             {
                 RestoreMarker();
                 deployed = hook.IsAttached;
+                GameAudio.Cue(deployed ? "Hook_Launch" : "Hook_Retract");
+                if (!deployed) GameAudio.Cue("Hook_Detach", .28f);
                 travelStart = hookHead.position;
                 travelTime = 0f;
                 // The temporary sphere encloses the entire hook. Keep the crossbar visible.
@@ -178,6 +193,8 @@ namespace CaveOfGold.Movement
 
             Vector3 destination = deployed ? hook.RopePoint : hookDock.position;
             float progress = Mathf.Clamp01(travelTime / HookTravelSeconds);
+            if (deployed && travelTime < HookTravelSeconds && travelTime + Time.deltaTime >= HookTravelSeconds)
+                GameAudio.Cue("Hook_Attach", .55f, hook.RopePoint);
             hookHead.position = Vector3.Lerp(travelStart, destination, progress);
             travelTime += Time.deltaTime;
             rope.enabled = deployed || progress < 1f;

@@ -41,7 +41,7 @@ Three reusable environments, each with three horizontally repeating layers and s
 
 ## 5. Mood
 
-**Suspenseful · melancholic · cinematic.** One restrained orchestral gameplay track with military percussion. Menu ambience only. Reuse it more quietly in play. Use punchy reports, metallic hook sounds, restrained impacts, brief nonverbal exertion and soft brass-toned chimes.
+**Suspenseful · melancholic · cinematic.** A shared orchestral motif for title, exploration, combat and the Warden. Bring in military percussion during encounters. Keep the town quieter in play. Use punchy reports, metallic hook sounds, restrained impacts, brief nonverbal exertion and soft brass-toned chimes.
 
 ## 6. Never
 
@@ -226,26 +226,26 @@ T10-B/C uses the existing Kroskow roof layers for UI-04/05 and the live Token pr
 | FX-05 | P1 | Interaction | `Art/VFX/Shared/` | `SH_Rim.shadergraph` | Shared intensity | code | Unity | Eligible targets only. |
 | FX-06 | P1 | Movement and atmosphere | `Art/VFX/Shared/` | `PF_{LandingDust,ReleaseWind,Leaves,ChimneySmoke,MenuMist,MuzzleLight}.prefab` | Brief or looping | code | Unity | Reuse menu and street effects. Limit flashing. |
 | FX-07 | P0 | Particle masks | `Art/VFX/Shared/` | `T_{Soft,Streak,Spark,Smoke}.png` | 128² alpha | code | Procedural texture | Reusable masks in built-in Particle System. |
-| SND-01 | P0 | Movement | `Audio/SFX/` | `SFX_{Step,Run,Jump,Land,Fall,Climb}.wav` | 0.1–1 s | code | Synthesis | Sync contacts and missed swing recovery. |
-| SND-02 | P0 | Grapple | `Audio/SFX/` | `SFX_Hook_{Launch,Attach,Detach,Swing,Retract,Pull,ShieldBreak}.wav` | 0.1–2 s | code | Synthesis | Loop only while active. Cut on death. |
-| SND-03 | P0 | Reports | `Audio/SFX/` | `SFX_{Revolver,SMG,Rifle,Minigun}_Fire.wav` | 0.1–2 s | code | Synthesis + cleared samples | Distinct reports. Limit concurrent voices. |
+| SND-01 | P0 | Movement | `Audio/SFX/` | `SFX_{Step,Land,Fall,Voice_Effort}.wav` | 0.1–1 s | code | Synthesis | Step at run contacts. One breathy grunt on takeoff. |
+| SND-02 | P0 | Grapple | `Audio/SFX/` | `SFX_Hook_{Launch,Attach,Detach,Swing,Climb,Retract,Pull,ShieldBreak}.wav` | 0.1–2 s | code | Synthesis | Mechanical release, cable friction and latch. Stop loops on death. |
+| SND-03 | P0 | Reports | `Audio/SFX/` | `SFX_{Revolver,SMG,Rifle,Minigun}_Fire.wav` | 0.1–2 s | code | Synthesis | Distinct muzzle reports with brief reflections. Limit concurrent voices. |
 | SND-04 | P0 | Handling | `Audio/SFX/` | `SFX_{Aim,Switch,RifleRaise,SpinUp,SpinDown,Drop}.wav` | 0.1–2 s | code | Synthesis | Check transitions, cancellation and boss recovery. |
-| SND-05 | P0 | Surface sounds | `Audio/SFX/` | `SFX_Impact_{Metal,Solid,Soft}.wav` | 0.1–1 s | pack | Kenney candidate | Three categories, varied pitch and gain. |
+| SND-05 | P0 | Surface sounds | `Audio/SFX/` | `SFX_Impact_{Metal,Solid,Soft}.wav` | 0.1–1 s | code | Synthesis | Separate hit cues. Further surface classification deferred. |
 | SND-06 | P0 | Combat | `Audio/SFX/` | `SFX_{Hit,Guard,ArmorBreak,PlayerDeath,SoldierDeath,BossDeath}.wav` | 0.1–2 s | code | Synthesis | Boss metal hits, distinct defeat events. |
-| SND-07 | P1 | Voices | `Audio/SFX/` | `SFX_Voice_{Effort,Pain,Combat}.wav` | Under 1 s | pack | Source pending | Minimal shared grunts. Flag sourcing gap before omission. |
+| SND-07 | P0 | Voices | `Audio/SFX/` | `SFX_Voice_{Effort,Pain,SoldierPain,SoldierDeath}.wav` | Under 1 s | code | Synthesis | Shared nonverbal cues pitched down for Warden. |
 | SND-08 | P0 | Progress | `Audio/SFX/` | `SFX_{HookPickup,SmgPickup,PullUnlock,Checkpoint,Gate,Escape,Retry}.wav` | 0.2–2 s | code | Synthesis | Single cue per event, no repeated unlock on retry. |
 | SND-09 | P0 | Interface | `Audio/SFX/` | `SFX_UI_{Hover,Select,Confirm,Cancel,Pause,Resume,Tutorial}.wav` | 0.05–0.5 s | code | Synthesis | Audible during pause as appropriate. |
 | SND-10 | P0 | End cues | `Audio/SFX/` | `SFX_{Victory,Defeat}.wav` | Victory ≤3 s, defeat ≤1 s | code | Synthesis | Ascending and descending chimes fit transitions. |
-| SND-11 | P1 | Heartbeat | `Audio/SFX/` | `SFX_Heartbeat.wav` | Loop | code | Synthesis | Quiet below or at 25 HP, stop on recovery or defeat. |
+| SND-11 | P0 | Heartbeat | `Audio/SFX/` | `SFX_Heartbeat.wav` | Loop | code | Synthesis | Quiet below or at 25 HP, stop on recovery or defeat. |
 | AMB-01 | P0 | Town ambience | `Audio/Ambience/` | `AMB_Kroskow.ogg` | Seamless loop | code | Procedural mix | Wind, leaves and distant town. Quieter in gameplay. |
-| AMB-02 | P1 | Localized ambience | `Audio/Ambience/` | `AMB_{Bells,Tunnel,Bridge}.ogg` | Short one-shot or loop | code | Procedural mix | Restrained localized accents. |
-| MUS-01 | P0 | Gameplay music | `Audio/Music/` | `MUS_Kroskow.ogg` | One streaming loop | pack | CC0 track pending | Audition under combat and check loop seam. Menu stays ambient. |
+| AMB-02 | P0 | Localized ambience | `Audio/Ambience/` | `AMB_{Tunnel,Bridge}.ogg` | 24 s loops | code | Procedural mix | Bells in town bed. Indoor hush and ravine wind. |
+| MUS-01 | P0 | Music | `Audio/Music/` | `MUS_{Menu,Kroskow,Combat,Warden}.ogg` | Four streaming loops | code | Original synthesis | Crossfade and check seams and combat readability. |
 
 ## Route audit
 
 | Playable moment | Presentation to replace and verify |
 |---|---|
-| MainMenu → Play | UI-01–09, ambient loop and menu actions. |
+| MainMenu → Play | UI-01–09, title music, ambient loop and menu actions. |
 | Opening street → dead end → car | Token, rifle soldier, cover, reminder and trunk case. Preserve pickup order. |
 | First and second rooftop swings | Gold supports, aiming, shooting while attached, release, landing and missed-swing recovery. |
 | Street checkpoint → interior climb | Lantern, street cover, foreground visibility, vertical rope and retry feedback. |

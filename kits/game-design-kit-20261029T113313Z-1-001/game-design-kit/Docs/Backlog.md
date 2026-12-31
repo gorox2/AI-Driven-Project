@@ -10,13 +10,13 @@
 
 | Feature | MoSCoW | Why | Effort (S/M/L) | Status |
 |---|---|---|---|---|
-| Main menu, playable start and escape ending | Must | Connect the complete run | S | Implemented |
+| Main menu, playable start and escape ending | Must | Connect the complete run | S | Implemented. T10-B/C visuals approved for this pass. |
 | 2.5D movement, jump and side-on camera | Must | Keep traversal readable on one plane | M | Implemented |
 | Kroskow streets, rooftops, interiors and optional tunnel rejoin | Must | Preserve one continuous route and check the 10–25 minute target | L | T09-B town visuals approved for this pass. Developer playtest confirmed gameplay preservation. T09-C tunnel checks passed. Developer approved the tunnel and bridge visuals for this pass. |
 | Car pickup, swinging, rope ascent and descent | Must | Reach the roof and cross gaps | L | Implemented |
 | Revolver, post-gate SMG, switching and shooting while swinging | Must | Let Token alternate precise and sustained fire in motion | L | T06-A revision in progress |
 | Enemy-pull unlock and shield guard break | Must | Teach the yank at the passage before opening the gate | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
-| Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | Implemented |
+| Health, death and two checkpoint retries | Must | Restore encounters and health while retaining unlocks | M | T10-C adds manual Retry and Main Menu after the one-second fade in Kroskow. Regression retry stays automatic. |
 | Automatic checkpoint lanterns | Must | Show activation as Token passes each checkpoint | S | Revision planned |
 | Weapon damage and health balance | Must | Replace one-point hits with fixed configurable damage per weapon and separate hazard damage | M | T07-A implemented, playtest pending |
 | Firearm soldiers | Must | Telegraph semi-automatic battle rifle aim, lock and fire so cover matters | M | T08-E1 integrated, gameplay captures approved, full route playtest pending |
@@ -25,7 +25,7 @@
 | Characters, weapons and animation | Must | Replace placeholders with Humanoid motion, procedural aim, switching and readable shield reactions | L | Revision planned |
 | Left shoulder holster | Should | Show the stowed revolver | S | Deferred by developer |
 | Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | T09-D/E Cycles layers, props, parallax and lighting in Kroskow. Agent checks passed. Combined visual approval, performance and lightmap review pending. |
-| Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | Revision planned |
+| Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | T10-B/C implemented. Developer approved visuals for this pass and verified standalone Quit, display changes and restart persistence. |
 | HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | T10-A implemented. Visuals approved for this pass |
 | SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |
 | Combat effects and procedural variation | Must | Distinguish impacts and vary color and wear within approved limits | M | Planned |

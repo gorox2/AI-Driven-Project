@@ -27,6 +27,9 @@ namespace CaveOfGold.Combat
         public int MaxHealth => maxHealth;
         public event System.Action<int> HealthChanged;
         public event System.Action HealthReset;
+        internal event System.Action Defeated;
+        internal bool RetryReady => health == 0 && Time.time >= retryAt;
+        internal float DeathFade => Mathf.Clamp01(1f - (retryAt - Time.time) / retryDelay);
         internal event System.Action CheckpointActivated;
 
         private void Awake()
@@ -80,15 +83,17 @@ namespace CaveOfGold.Combat
             SuspendControls();
             StopMotion();
             body.isKinematic = true;
+            Defeated?.Invoke();
         }
 
         private void Update()
         {
-            if (health > 0 || Time.time < retryAt)
-            {
-                return;
-            }
+            if (Defeated == null) Retry();
+        }
 
+        internal void Retry()
+        {
+            if (!RetryReady) return;
             body.isKinematic = false;
             Respawn();
         }
@@ -159,7 +164,7 @@ namespace CaveOfGold.Combat
 
         private void OnGUI()
         {
-            if (health == 0)
+            if (health == 0 && Defeated == null)
             {
                 GUI.Box(new Rect((Screen.width - 160f) / 2f, Screen.height / 2f, 160f, 28f), "Retrying…");
             }

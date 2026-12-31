@@ -106,7 +106,10 @@ namespace CaveOfGold.Combat
             }
         }
 
-        private void Update() => Tick(Time.time, Time.deltaTime);
+        private void Update()
+        {
+            if (Time.timeScale > 0f) Tick(Time.time, Time.deltaTime);
+        }
 
         private void Tick(float now, float deltaTime)
         {

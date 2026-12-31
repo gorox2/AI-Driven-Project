@@ -116,7 +116,10 @@ namespace CaveOfGold.Combat
             Interrupted?.Invoke();
         }
 
-        private void Update() => Tick(Time.time);
+        private void Update()
+        {
+            if (Time.timeScale > 0f) Tick(Time.time);
+        }
 
         private void Tick(float now)
         {

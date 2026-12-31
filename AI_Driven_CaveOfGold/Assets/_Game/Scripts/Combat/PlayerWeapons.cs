@@ -105,6 +105,7 @@ namespace CaveOfGold.Combat
 
         private void Update()
         {
+            if (Menu.GameMenu.InputBlocked) return;
             shotRequested = false;
             Mouse mouse = Mouse.current;
             Keyboard keyboard = Keyboard.current;
@@ -149,7 +150,8 @@ namespace CaveOfGold.Combat
 
             UpdateAim(cursorRay.GetPoint(distance) - origin, wasAiming && !keyboard.leftCtrlKey.wasPressedThisFrame);
             isAiming = true;
-            bool wantsShot = WantsShot(mouse.leftButton.wasPressedThisFrame, mouse.leftButton.isPressed);
+            bool wantsShot = !Menu.GameMenu.FireBlocked &&
+                WantsShot(mouse.leftButton.wasPressedThisFrame, mouse.leftButton.isPressed);
             if (wantsShot && Time.time >= nextShotTime)
             {
                 if (UsesPosedMuzzle) shotRequested = true;

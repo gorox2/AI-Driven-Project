@@ -28,6 +28,7 @@ namespace CaveOfGold.Combat
 
         private void Update()
         {
+            if (Menu.GameMenu.InputBlocked) return;
             if (playerWeapons.HasSmg)
             {
                 return;

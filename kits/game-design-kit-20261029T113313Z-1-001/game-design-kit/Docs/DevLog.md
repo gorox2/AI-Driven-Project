@@ -1220,3 +1220,18 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: 27/27 Edit Mode tests passed. Play Mode covered the menu, sliders, pause, resume, progression, heartbeat at 25 HP, defeat, retry, traversal, rifle interruption, Warden phases and victory. Rechecked the revised pickup, swing, climb, release, jump and open-air shot. The revised Windows build completed with zero errors and warnings. Final Unity Console showed zero errors and warnings. The earlier player loaded Kroskow. Standalone sound assessment is pending. All 47 captured local file hashes matched. The stated 48th file was not identified. Marionette remained at 4574e68.
 - How I verified it: i checked every sound and play tested to see how they perform in gameplay, i approved it for now.
 - Time spent: 35 mins.
+
+## 2026-12-31 · Session 82 · T11-B combat, traversal and progression effects (draft)
+
+- Goal: Complete essential Style K effects and correct the Warden's close-range tracer.
+- Model: Codex GPT-6.
+- Key prompts: “Perform a targeted read-only inspection and present a concise implementation plan for approval.” “Approved. Proceed with T11-B as planned. Prioritize essential VFX and verification, then present one consolidated gameplay review for approval. No spending, commits, pushes or PRs.”
+- AI output: [Spec](Specs/ha04-visual-effects.md), [plan and checks](Plans/ha04-visual-effects.md), procedural particle pools, weapon and interaction effects, updated Warden checks, backlog and asset register.
+- Accepted: Developer approved the plan. Integrated gameplay review pending.
+- Changed (and why): Used resolved hits for effects and suppressed backward streaks inside the barrel. Reused existing lines and adjusted transparent sorting after the bridge obscured the warning. Added a gold pulse to the enemy pull tutorial and bounded variation to brass anchors.
+- Rejected (and why): The first Warden feedback read health in a collider-only test fixture. Guarded that read after six failures. Replaced the initial pickup mesh selection because it could select a text label.
+- Agent checks: Unity compiled. Final Edit Mode XML showed 27/27 passed. Both scenes passed eight Warden contact cases each, 10 HP per hit. Checked tracer counts, cover, shield, armor, death, moving swing shots, pickups, pull eligibility, lanterns, pause, retry and victory. Temporary input simulation raised an Editor callback error during cleanup. Removed the temporary devices and checked a fresh session. Final Console showed zero errors and warnings. Opening frame timing and outstanding review items are in the plan. Marionette stayed at 4574e68. The earlier protected-file count remains unresolved.
+- Developer revision: “make the hook pickup vfx a shining (like a little star) gold that has a fade effect.” Replaced interaction rings and enemy text with a fading glint, direct anchor illumination and the hook icon. Mounted the MP5 on the wall in Kroskow and added a backing in the regression scene. Verified opacity, selected and eligible brightness, shield feedback, range and pickups. Reran all 27 Edit Mode tests successfully.
+- Follow-up: “can you change that to make it always visible on each shot?” Decoupled the MP5 and Warden tracers from the reduced muzzle light rates. Added soft gold glow to the anchor marker. In each scene checked 8/8 MP5 and 9/9 minigun tracers, both sides at four close ranges, and cover. The earlier audio-thread warning cleared in fresh Play Mode. Final Console showed zero errors and warnings. Edit Mode passed 27/27.
+- How I verified it: i checked the effects in play test, inspected how they behave and how they look, requested some changes, and made sure the game logic is still the same.
+- Time spent: 1 hr.

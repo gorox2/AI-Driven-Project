@@ -1,3 +1,4 @@
+using CaveOfGold.Combat;
 using UnityEngine;
 
 namespace CaveOfGold.Hook
@@ -17,6 +18,7 @@ namespace CaveOfGold.Hook
             }
 
             playerHook.UnlockEnemyPull();
+            CombatEffects.Gold(other.bounds.center);
             Unlocked?.Invoke();
         }
     }

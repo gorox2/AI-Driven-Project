@@ -17,6 +17,8 @@ namespace CaveOfGold.Combat
         private int remainingHitPoints;
         private float guardReturnsAt;
         private bool guardBroken;
+        private Renderer shieldMesh;
+        internal Bounds ShieldBounds => shieldMesh ? shieldMesh.bounds : raisedShield.GetComponent<Collider>().bounds;
 
         internal bool IsDefeated => remainingHitPoints <= 0;
         internal float ExposureRemaining => guardBroken ? guardReturnsAt - Time.time : 0f;
@@ -33,6 +35,13 @@ namespace CaveOfGold.Combat
             bodyTarget = GetComponent<ShotTarget>();
             remainingHitPoints = hitPoints;
             SetGuardBroken(false);
+        }
+
+        private void Start()
+        {
+            foreach (var renderer in GetComponentsInChildren<MeshRenderer>(true))
+                if (renderer.enabled && renderer.name == "SM_Shield") shieldMesh = renderer;
+            if (!shieldMesh) shieldMesh = raisedShield.GetComponent<Renderer>();
         }
 
         private void OnEnable()
@@ -70,6 +79,7 @@ namespace CaveOfGold.Combat
         private void BreakGuard()
         {
             GameAudio.Cue("Hook_ShieldBreak", .57f, transform.position);
+            CombatEffects.Gold(ShieldBounds.center);
             guardReturnsAt = Time.time + guardBreakDuration;
             SetGuardBroken(true);
         }

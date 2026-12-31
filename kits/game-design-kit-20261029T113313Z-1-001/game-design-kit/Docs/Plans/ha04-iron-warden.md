@@ -17,3 +17,5 @@ Branch ha04/t08-e2-iron-warden-gameplay from assignment-04 at a7ae633. Depends o
 2. Checks 3–5. Connect WardenVisual to the existing threshold, defeat and retry. Test event and cancellation in Edit Mode. Check attachments, release frames, checkpoint and exit in both scenes.
 3. Check 6. Reuse the stepping solve for faster lowered turns. Check idle, recovery, acquisition, first fire and reverse crossings in both scenes.
 Developer approved the revised lowered turn and requested finalization. Both scenes passed controlled turns and first-shot damage checks. Local review passed 5 of 6 criteria. The developer deferred the backward tracer at close range under check 2. The developer deferred the elbow clipping correction.
+
+[T11-B](ha04-visual-effects.md) corrected the deferred tracer and checked both directions in both scenes. Developer review of the effects is pending.

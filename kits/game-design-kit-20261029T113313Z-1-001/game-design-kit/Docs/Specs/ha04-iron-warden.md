@@ -45,7 +45,7 @@ In Kroskow and Tests and Placeholders, use the [boss combat checks](minigun-boss
 
 6. Move behind the Warden while idle or recovering. Check a six-step 180° turn over 0.65 s with the gun lowered 16°. Change sides again and verify smooth reversal. On acquisition, finish turning and raise the gun during spin-up. Verify first-shot alignment and unchanged attack timing.
 
-Deferred finding for check 2. In both scenes, stand on either side at 1.25, 1.5 or 2 m. The first tracer runs backward from the muzzle to Token. At 3 m it runs forward. All sampled hits dealt 10 HP. The developer deferred correction. Check 2 remains open.
+T11-B check 2. In both scenes, test either side at 1.25, 1.5, 2 and 3 m. Every shot traces forward. A contact inside the barrel uses the sight-to-contact segment for its warning and tracer. All 16 first-shot samples dealt 10 HP. The former backward tracer is corrected. [Visual effects checks](ha04-visual-effects.md)
 
 Known visual issue from developer review: the elbow intersects the floor during Death v02. Leave it unchanged with the deferred foot correction.
 

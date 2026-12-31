@@ -114,11 +114,11 @@ Use Unity's built-in Particle System with procedural textures. Short randomized 
 | Weapon | Tracer interval | Appearance |
 |---|---|---|
 | Python | Every shot | Golden-yellow |
-| MP5 | Every third | Golden-yellow |
+| MP5 | Every shot | Golden-yellow |
 | Battle rifle | Every shot | Orange-amber |
-| Minigun | Every fifth | Brighter orange-amber |
+| Minigun | Every shot | Brighter orange-amber |
 
-Tune frequency, speed, length, thickness, glow and duration independently. Tracers fade and end at the hit. Gameplay determines damage. Thin red warning line on rifle, thicker on minigun, intensifying through preparation and stopping at cover. Remove on firing or cancellation.
+The T11-B revision supersedes the earlier tracer intervals. Keep the reduced automatic muzzle light rates. Tune speed, length, thickness, glow and duration independently. Tracers fade and end at the hit. Gameplay determines damage. Thin red warning line on rifle, thicker on minigun, intensifying through preparation and stopping at cover. Remove on firing or cancellation.
 
 Use masonry dust, sparks on metal, wood splinters, glass fragments, ground dust and a generic fallback. Share three sound classes across surfaces. Small blood particles and directional reactions on unarmored hits. Use metal feedback on the Warden. Add short material flashes, adjustable shared rim light, subtle landing dust and release streaks.
 

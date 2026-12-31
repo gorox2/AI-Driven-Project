@@ -87,6 +87,7 @@ namespace CaveOfGold.Movement
             if (jumpRequested && IsGrounded())
             {
                 HasJumped = true;
+                GameAudio.Cue("Voice_Effort", .61f);
                 velocity.y = Mathf.Sqrt(-2f * Physics.gravity.y * jumpHeight);
             }
 

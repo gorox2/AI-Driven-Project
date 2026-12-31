@@ -73,7 +73,15 @@ namespace CaveOfGold.Menu
             var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
             pointer.triggers.Add(enter);
             var button = hit.gameObject.AddComponent<Button>();
-            enter.callback.AddListener(_ => Select(button));
+            var select = new EventTrigger.Entry { eventID = EventTriggerType.Select };
+            pointer.triggers.Add(select);
+            select.callback.AddListener(_ => GameAudio.Interface("Select"));
+            enter.callback.AddListener(_ =>
+            {
+                if (EventSystem.current.currentSelectedGameObject != button.gameObject)
+                    GameAudio.Interface("Hover");
+                Select(button);
+            });
             var text = Label(hit.transform, title, left ? 32 : 0, 0, width - 64, 36,
                 left ? TextAlignmentOptions.Left : TextAlignmentOptions.Center);
             float markerX = left ? -width / 2 + 25 : -text.preferredWidth / 2 - 36;
@@ -86,7 +94,12 @@ namespace CaveOfGold.Menu
             colors.highlightedColor = colors.selectedColor = colors.pressedColor = Brass;
             colors.normalColor = Ivory;
             button.colors = colors;
-            button.onClick.AddListener(() => action());
+            button.onClick.AddListener(() =>
+            {
+                if (title != "Resume" && title != "Continue Playing" && title != "Back" && title != "Revert")
+                    GameAudio.Interface("Confirm");
+                action();
+            });
             return button;
         }
 

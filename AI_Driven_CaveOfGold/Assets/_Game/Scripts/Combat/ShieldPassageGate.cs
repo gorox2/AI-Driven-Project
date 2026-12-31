@@ -12,6 +12,7 @@ namespace CaveOfGold.Combat
             bool closed = !guard.IsDefeated;
             if (gate.activeSelf != closed)
             {
+                if (!closed) GameAudio.Cue("Gate", .48f, gate.transform.position);
                 gate.SetActive(closed);
             }
         }

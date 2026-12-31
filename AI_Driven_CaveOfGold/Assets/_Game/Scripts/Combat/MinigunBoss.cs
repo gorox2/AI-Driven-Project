@@ -47,6 +47,7 @@ namespace CaveOfGold.Combat
         public event System.Action HealthReset;
 
         public event System.Action ArmorThresholdReached;
+        internal event System.Action Fired;
 
         private void Awake()
         {
@@ -227,6 +228,7 @@ namespace CaveOfGold.Combat
 
         private void Fire(float now)
         {
+            Fired?.Invoke();
             nextShotAt = now + shotInterval;
             hideTraceAt = now + 0.13f;
             Vector3 end = ShotEnd(out Collider hit);

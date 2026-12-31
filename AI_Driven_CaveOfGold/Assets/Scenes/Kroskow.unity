@@ -306271,6 +306271,10 @@ PrefabInstance:
       value: Hook pickup marker
       objectReference: {fileID: 0}
     - target: {fileID: 8777439065992685331, guid: 79df9a38654f94f4bbff1ef636ae8674, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8777439065992685331, guid: 79df9a38654f94f4bbff1ef636ae8674, type: 3}
       propertyPath: playerHook
       value: 
       objectReference: {fileID: 634427246}
@@ -306288,7 +306292,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 2089931148}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 78c55644ce9e64542bfc8a93d3cc5df5, type: 3}
   m_Name: 

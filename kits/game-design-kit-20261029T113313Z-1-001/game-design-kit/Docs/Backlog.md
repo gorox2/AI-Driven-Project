@@ -27,10 +27,10 @@
 | Architecture, backgrounds and lighting | Must | Preserve collision and sightlines while dressing the route and bridge | L | T09-D/E Cycles layers, props, parallax and lighting in Kroskow. Agent checks passed. Combined visual approval, performance and lightmap review pending. |
 | Menu, pause, settings and credits | Must | Give players safe display changes, resume, confirmed return and scrollable credits | M | T10-B/C implemented. Developer approved visuals for this pass and verified standalone Quit, display changes and restart persistence. |
 | HUD, pickups and contextual tutorials | Must | Explain each core mechanic on first use and show health, weapons and threats | M | T10-A implemented. Visuals approved for this pass |
-| SFX, ambience, gameplay music and coded jingles | Must | Make actions, threats and outcomes audible | L | Planned |
+| SFX, UI audio, ambience, menu and gameplay music, coded jingles | Must | Make actions, threats and outcomes audible | L | [T11-A](Specs/ha04-audio.md) approved for HA04 after the revised build playtest. Further sound rework remains. |
 | Combat effects and procedural variation | Must | Distinguish impacts and vary color and wear within approved limits | M | Planned |
 | Asset provenance, integration and submission review | Must | Verify rights, imports, performance and a complete placeholder-free run | M | Planned |
-| Damage trail, vignette and heartbeat | Should | Preserve instant health loss and warn at 25 HP or below | S | Trail and vignette implemented. Heartbeat deferred to T11 |
+| Damage trail, vignette and heartbeat | Must | Preserve instant health loss and warn at 25 HP or below | S | Trail, vignette and T11-A heartbeat implemented. Audio pass approved for HA04. |
 | Pickup reach, rim light, landing dust and release streaks | Should | Clarify interactions without delaying actions | M | Planned |
 | Transport, street dressing, practical lights and localized audio | Should | Reinforce place with reusable props, shared voices and ambient accents | M | Planned |
 | Alternate idle and extra dressing | Could | Add variety after the route passes review | S | Deferred |
@@ -66,7 +66,7 @@ Use the [production handbook](AssetProduction.md) for detailed checks. Phase 1.1
 | 3 | Reuse the validated rig workflow for soldiers and the Warden. Fit equipment and revise combat | Test both guns, shield pulls, rifle warnings and minigun tracking. At low HP chest, shoulder and thigh assemblies detach once with sparks and smoke. Fire continues. Use metallic impacts and sound without a separate armor meter. |
 | 4 | Fit modular 3D streets and interiors to the existing route | Check three painted layers per environment, parallax, baked light and selective real-time lights. Verify cover, both checkpoints, tunnel rejoin and bridge swings. |
 | 5 | Connect the menu, HUD and tutorials to gameplay states | Replace the forced pull tutorial with first-use prompts that dismiss on success and stay dismissed through retries. Check automatic saves, return confirmation and scrollable credits. Unconfirmed display changes revert after 15 real-time seconds even while paused. |
-| 6 | Add procedural and licensed audio to game events | Hear each action and key event, shared ambience, one publishable gameplay track and distinct coded win and loss jingles. Menu music is optional. |
+| 6 | Add procedural audio to game events | Hear each action and key event, UI sounds, regional ambience, menu, exploration, combat and Warden music and distinct coded win and loss jingles. |
 | 7 | Apply shared impact effects and bounded procedural variants | Check surface responses and demonstrate two code-generated variations, color and weathering, without obscuring gold hooks. |
 | 8 | Validate the integrated Windows demo | Play from MainMenu to escape, including death, retry and both routes. Check for visible placeholders and Console errors. Profile 1080p against the 60 FPS target on documented mid-range hardware. |
 

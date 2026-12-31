@@ -215,6 +215,7 @@ namespace CaveOfGold.Combat
             ShotFired?.Invoke();
             float endDistance = shotRange;
             ShotTarget hitTarget = null;
+            Collider surface = null;
             // Practice targets use triggers so they do not interfere with traversal.
             foreach (RaycastHit hit in Physics.RaycastAll(origin - direction * barrel, direction, shotRange + barrel,
                          Physics.DefaultRaycastLayers, QueryTriggerInteraction.Collide))
@@ -232,11 +233,21 @@ namespace CaveOfGold.Combat
 
                 endDistance = hit.distance - barrel;
                 hitTarget = target;
+                surface = hit.collider;
             }
 
             if (hitTarget)
             {
+                if (hitTarget.GetComponentInParent<ShieldSoldier>() && !hitTarget.GetComponent<ShieldSoldier>())
+                    GameAudio.Cue("Guard", .55f, origin + direction * endDistance);
                 hitTarget.ReceiveHit(smgEquipped ? smgDamage : revolverDamage);
+            }
+            else if (surface)
+            {
+                var shield = surface.GetComponentInParent<ShieldSoldier>();
+                string cue = shield ? "Guard" : surface.GetComponentInParent<ShieldPassageGate>()
+                    ? "Impact_Metal" : "Impact_Solid";
+                GameAudio.Cue(cue, .37f, origin + direction * endDistance);
             }
 
             // Render toward the camera so the trace remains visible over the graybox props.

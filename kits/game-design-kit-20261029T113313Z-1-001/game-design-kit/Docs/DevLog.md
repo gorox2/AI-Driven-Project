@@ -1207,3 +1207,16 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Agent checks: Unity compiled and 27/27 Edit Mode tests passed. Play Mode covered launch, credits through the OFL notice, pause, return confirmation, paused display timeout, checkpoint retries, HUD, tutorials, combat and boss-gated victory. Regression retry restored 100 HP automatically. Token stayed attached and aimed over eight input updates, moving 0.962 m without an extra shot. Reviewed 1920×1080 views and 24 captures at 1728×1080 and 2520×1080, including settings from both menus. The corrected Windows build succeeded. The final Console showed zero errors and warnings. All 48 protected hashes matched before and after the build. Marionette stayed at 4574e68.
 - How I verified it: i checked the the complete UI, how it looks and how it behaves and if everything worked correctly. i have also played the game build to test and check, retries, display, and quit.
 - Time spent: 45 mins.
+
+## 2026-12-31 · Session 81 · T11-A audio production and integration (draft)
+
+- Goal: Complete music, ambience and sound feedback from title to escape and revise the mix after listening.
+- Model: Codex GPT-6.
+- Key prompts: “Approved. Proceed with T11-A as planned, including all mandatory music and UI audio.” “i dont like the sound of the hook and the rope extending and contracting.” “just make a gun shot sound. remove that surface hit sound effect”
+- AI output: Original procedural sounds and music, mixer, scene-local playback, event bindings, updated credits, asset register and consolidated listening checks.
+- Accepted: Developer playtested both builds and approved the revised audio for HA04. The sounds improved and still need rework.
+- Changed (and why): Restored the disabled Kroskow car pickup so E can collect the launcher. Corrected the Python and MP5 links from the recorded sources. Added mechanical cable and latch sounds, a single takeoff grunt and short exhale, and separate gun reports.
+- Rejected (and why): Developer found the first hook sounds arcade-like and disliked the jump tone. Removed the metallic layer from all four reports because it sounded like a hit even in open air.
+- Agent checks: 27/27 Edit Mode tests passed. Play Mode covered the menu, sliders, pause, resume, progression, heartbeat at 25 HP, defeat, retry, traversal, rifle interruption, Warden phases and victory. Rechecked the revised pickup, swing, climb, release, jump and open-air shot. The revised Windows build completed with zero errors and warnings. Final Unity Console showed zero errors and warnings. The earlier player loaded Kroskow. Standalone sound assessment is pending. All 47 captured local file hashes matched. The stated 48th file was not identified. Marionette remained at 4574e68.
+- How I verified it: i checked every sound and play tested to see how they perform in gameplay, i approved it for now.
+- Time spent: 35 mins.

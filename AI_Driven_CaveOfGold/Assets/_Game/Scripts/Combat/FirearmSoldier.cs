@@ -6,7 +6,6 @@ namespace CaveOfGold.Combat
     [RequireComponent(typeof(ShotTarget))]
     public sealed class FirearmSoldier : MonoBehaviour, IHealthSource
     {
-        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
         [SerializeField] private Transform sightOrigin;
         [SerializeField] private Transform shotOrigin;
         [SerializeField] private SoldierVisual visual;
@@ -25,7 +24,8 @@ namespace CaveOfGold.Combat
         private ShotTarget shotTarget;
         private HookPullTarget pullTarget;
         private TokenHealth playerHealth;
-        private MaterialPropertyBlock attackColor;
+        private Vector3 traceStart, traceEnd;
+        [SerializeField, Min(.01f)] private float traceLength = 2.4f;
         private int remainingHitPoints;
         private bool warning;
         private float immuneUntil;
@@ -51,12 +51,13 @@ namespace CaveOfGold.Combat
             shotTarget = GetComponent<ShotTarget>();
             pullTarget = GetComponent<HookPullTarget>();
             playerHealth = playerTarget.GetComponent<TokenHealth>();
-            attackColor = new MaterialPropertyBlock();
             remainingHitPoints = hitPoints;
             attackLine.useWorldSpace = true;
             attackLine.positionCount = 2;
             attackLine.enabled = false;
         }
+
+        private void Start() => CombatEffects.PrepareLine(attackLine);
 
         private void OnEnable() => shotTarget.Hit += TakeHit;
 
@@ -136,10 +137,9 @@ namespace CaveOfGold.Combat
                 return;
             }
 
-            if (!warning && now >= hideTraceAt)
-            {
-                attackLine.enabled = false;
-            }
+            if (!warning && attackLine.enabled)
+                CombatEffects.Trace(attackLine, CombatEffects.Weapon.Rifle, traceStart, traceEnd,
+                    now - hideTraceAt + traceDuration, traceDuration, traceLength);
 
             if (!warning && now < nextWarningAt)
             {
@@ -192,7 +192,7 @@ namespace CaveOfGold.Combat
             {
                 end = obstruction.point;
             }
-            DrawLine(origin, end, new Color(1f, 0.35f, 0.12f), 0.025f);
+            CombatEffects.Warning(attackLine, origin, end, Mathf.Clamp01(1 - (fireAt - now) / warningDuration), false);
         }
 
         private void Fire(Vector3 origin, Vector3 direction, float now)
@@ -203,6 +203,7 @@ namespace CaveOfGold.Combat
             hideTraceAt = now + traceDuration;
             Vector3 end = origin + direction * attackRange;
             bool hitPlayer = MuzzleTouchesPlayer(origin);
+            Collider contact = hitPlayer ? playerCollider : null;
             if (hitPlayer)
             {
                 end = origin;
@@ -210,8 +211,10 @@ namespace CaveOfGold.Combat
             else if (Trace(origin, direction, out RaycastHit hit))
             {
                 end = hit.point;
-                hitPlayer = hit.collider == playerCollider;
+                contact = hit.collider;
+                hitPlayer = contact == playerCollider;
             }
+            int previousHealth = playerHealth ? playerHealth.CurrentHealth : 0;
             if (hitPlayer)
             {
                 if (playerHealth)
@@ -223,7 +226,12 @@ namespace CaveOfGold.Combat
                     playerTarget.ReceiveHit(rifleDamage);
                 }
             }
-            DrawLine(origin, end, new Color(1f, 0.85f, 0.55f), 0.065f);
+            if (!hitPlayer || !playerHealth || previousHealth > playerHealth.CurrentHealth)
+                CombatEffects.Impact(contact, end, direction, hitPlayer);
+            CombatEffects.Muzzle(CombatEffects.Weapon.Rifle, origin, direction, true);
+            traceStart = origin;
+            traceEnd = end;
+            CombatEffects.Trace(attackLine, CombatEffects.Weapon.Rifle, origin, end, 0, traceDuration, traceLength);
             Fired?.Invoke();
         }
 
@@ -236,14 +244,5 @@ namespace CaveOfGold.Combat
             Physics.Raycast(origin, direction, out hit, attackRange,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
 
-        private void DrawLine(Vector3 origin, Vector3 end, Color color, float width)
-        {
-            attackColor.SetColor(BaseColor, color);
-            attackLine.SetPropertyBlock(attackColor);
-            attackLine.widthMultiplier = width;
-            attackLine.SetPosition(0, origin);
-            attackLine.SetPosition(1, end);
-            attackLine.enabled = true;
-        }
     }
 }

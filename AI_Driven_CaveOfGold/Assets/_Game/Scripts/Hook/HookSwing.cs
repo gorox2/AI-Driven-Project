@@ -1,4 +1,5 @@
 using System;
+using CaveOfGold.Combat;
 using CaveOfGold.Movement;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,6 +14,9 @@ namespace CaveOfGold.Hook
         {
             public Transform Point;
             public GameObject Highlight;
+            internal Renderer Marker;
+            internal SpriteRenderer Glow;
+            internal float Brightness;
         }
 
         private const float MinimumSteerSpeed = 0.2f;
@@ -35,6 +39,10 @@ namespace CaveOfGold.Hook
         [SerializeField, Min(0f)] private float ropeJumpHorizontalSpeed = 4.5f;
         [SerializeField, Min(0f)] private float ropeJumpUpSpeed = 3f;
 
+        [SerializeField] private Texture2D practicePullIcon;
+        private SpriteRenderer practiceSymbol;
+        private Material glowingBrass;
+        private MaterialPropertyBlock anchorProperties;
         private Rigidbody body;
         private PlayerMovement movement;
         private LineRenderer rope;
@@ -101,6 +109,7 @@ namespace CaveOfGold.Hook
 
         private void Awake()
         {
+            anchorProperties = new MaterialPropertyBlock();
             HasHook = startWithHook;
             body = GetComponent<Rigidbody>();
             movement = GetComponent<PlayerMovement>();
@@ -109,6 +118,43 @@ namespace CaveOfGold.Hook
             rope.useWorldSpace = true;
             rope.positionCount = 2;
             rope.enabled = false;
+        }
+
+        private void Start()
+        {
+            var variation = new System.Random(141);
+            if (practicePullIcon)
+            {
+                var icon = Sprite.Create(practicePullIcon, new Rect(0, 0, practicePullIcon.width,
+                    practicePullIcon.height), Vector2.one * .5f, practicePullIcon.width);
+                practiceSymbol = CombatEffects.Symbol(transform, icon, "Pull symbol");
+            }
+            foreach (var anchor in anchors)
+            {
+                if (!anchor?.Point) continue;
+                if (anchor.Highlight) anchor.Highlight.SetActive(false);
+                // Keep the same small brass variations on every visit and retry.
+                var marker = anchor.Point.Find("Anchor marker");
+                if (!marker || !marker.TryGetComponent<Renderer>(out var renderer)) continue;
+                var material = renderer.sharedMaterial;
+                if (!material || !material.HasProperty("_Smoothness") || !material.HasProperty("_BaseColor")) continue;
+                if (!glowingBrass)
+                {
+                    glowingBrass = new Material(material);
+                    glowingBrass.EnableKeyword("_EMISSION");
+                }
+                anchor.Marker = renderer;
+                anchor.Glow = CombatEffects.AnchorGlow(anchor.Point);
+                renderer.sharedMaterial = glowingBrass;
+                float wear = (float)variation.NextDouble();
+                Color brass = material.GetColor("_BaseColor");
+                Color worn = brass * .96f;
+                worn.a = brass.a;
+                renderer.GetPropertyBlock(anchorProperties);
+                anchorProperties.SetColor("_BaseColor", Color.Lerp(brass, worn, wear));
+                anchorProperties.SetFloat("_Smoothness", material.GetFloat("_Smoothness") - .06f * wear);
+                renderer.SetPropertyBlock(anchorProperties);
+            }
         }
 
         private void Update()
@@ -162,6 +208,7 @@ namespace CaveOfGold.Hook
             if (pullTarget && mouse.rightButton.wasPressedThisFrame && mouse.rightButton.isPressed)
             {
                 attachedPullTarget = pullTarget;
+                CombatEffects.Gold(pullTarget.Point);
                 if (pullTarget.IsEnemy)
                 {
                     pullTarget.BeginYank();
@@ -174,6 +221,7 @@ namespace CaveOfGold.Hook
             if (target != null && mouse.rightButton.wasPressedThisFrame && mouse.rightButton.isPressed)
             {
                 attachedAnchor = target.Point;
+                CombatEffects.Gold(attachedAnchor.position);
                 ropeLength = Vector3.Distance(body.position, AnchorPoint());
                 initialRopeLength = ropeLength;
                 attachmentEnergy = 0.5f * body.linearVelocity.sqrMagnitude + DownwardGravity * body.position.y;
@@ -266,21 +314,7 @@ namespace CaveOfGold.Hook
 
         private void SetHighlight(Anchor next)
         {
-            if (highlightedAnchor == next)
-            {
-                return;
-            }
-
-            if (highlightedAnchor?.Highlight)
-            {
-                highlightedAnchor.Highlight.SetActive(false);
-            }
-
             highlightedAnchor = next;
-            if (highlightedAnchor?.Highlight)
-            {
-                highlightedAnchor.Highlight.SetActive(true);
-            }
         }
 
         private Vector3 AnchorPoint()
@@ -411,6 +445,20 @@ namespace CaveOfGold.Hook
 
         private void LateUpdate()
         {
+            bool canAttach = CombatEffects.Available && HasHook && !IsAttached && !movement.IsGrounded();
+            foreach (var anchor in anchors)
+            {
+                if (anchor == null || !anchor.Marker) continue;
+                Vector2 offset = anchor.Point.position - body.position;
+                bool eligible = canAttach && offset.y > 0 && offset.sqrMagnitude <= attachRange * attachRange;
+                SetBrightness(anchor, eligible ? (highlightedAnchor == anchor ? 1.5f : .28f) : 0f);
+            }
+            if (practiceSymbol)
+            {
+                var enemy = AimEnemy;
+                CombatEffects.ShowSymbol(practiceSymbol, enemy ? enemy.Point + Vector3.up * 1.2f : Vector3.zero,
+                    .46f, enemy && enemy.CanAttach ? 1 : 0);
+            }
             if (attachedPullTarget)
             {
                 rope.SetPosition(0, transform.position);
@@ -429,10 +477,32 @@ namespace CaveOfGold.Hook
             rope.enabled = true;
         }
 
+        private void SetBrightness(Anchor anchor, float brightness)
+        {
+            if (!anchor.Marker || anchor.Brightness == brightness) return;
+            anchor.Brightness = brightness;
+            anchor.Marker.GetPropertyBlock(anchorProperties);
+            anchorProperties.SetColor("_EmissionColor", new Color(1f, .65f, .18f) * brightness);
+            anchor.Marker.SetPropertyBlock(anchorProperties);
+            if (!anchor.Glow) return;
+            bool selected = brightness > .5f;
+            CombatEffects.ShowSymbol(anchor.Glow, anchor.Marker.bounds.center, selected ? 1.05f : .82f, brightness);
+            anchor.Glow.color = new Color(1f, .72f, .24f, selected ? .60f : .28f);
+        }
+
+        private void OnDestroy()
+        {
+            if (glowingBrass) Destroy(glowingBrass);
+            if (practiceSymbol) Destroy(practiceSymbol.sprite);
+        }
+
         private void OnDisable() => ClearAttachments();
 
         private void ClearAttachments()
         {
+            foreach (var anchor in anchors)
+                if (anchor != null) SetBrightness(anchor, 0);
+            if (practiceSymbol) practiceSymbol.enabled = false;
             SetHighlight(null);
             SetPullHighlight(null);
             if (attachedPullTarget is not null)
@@ -447,6 +517,7 @@ namespace CaveOfGold.Hook
 
         private void Detach()
         {
+            if (attachedAnchor && isActiveAndEnabled) CombatEffects.Gold(attachedAnchor.position);
             attachedAnchor = null;
             releaseRequested = false;
             wasClimbing = false;

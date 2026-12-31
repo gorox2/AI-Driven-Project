@@ -1,3 +1,4 @@
+using CaveOfGold.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,6 +20,7 @@ namespace CaveOfGold.Movement
         internal bool HasMoved { get; private set; }
         internal bool HasJumped { get; private set; }
         private bool preservingReleaseMomentum;
+        private bool falling;
 
         public void BeginSwing()
         {
@@ -63,6 +65,7 @@ namespace CaveOfGold.Movement
 
         private void FixedUpdate()
         {
+            falling = body.linearVelocity.y < -1f;
             if (swingControlsMovement)
             {
                 return;
@@ -96,8 +99,18 @@ namespace CaveOfGold.Movement
             body.linearVelocity = velocity;
         }
 
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (!falling || collision.contactCount == 0) return;
+            var contact = collision.GetContact(0);
+            if (contact.normal.y <= .5f) return;
+            CombatEffects.Landing(contact.point);
+            falling = false;
+        }
+
         private void OnDisable()
         {
+            falling = false;
             preservingReleaseMomentum = false;
             horizontalInput = 0;
             jumpRequested = false;

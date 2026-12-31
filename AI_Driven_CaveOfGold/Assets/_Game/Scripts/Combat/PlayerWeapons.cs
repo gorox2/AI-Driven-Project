@@ -30,7 +30,12 @@ namespace CaveOfGold.Combat
         private bool smgEquipped;
         private bool smgTriggerHeld;
         private float nextShotTime;
-        private float traceUntil;
+        private const int SmgLightInterval = 3;
+        [SerializeField, Min(.01f)] private float pythonTraceLength = 2.6f;
+        [SerializeField, Min(.01f)] private float smgTraceLength = 1.8f;
+        private int smgLightCounter;
+        private Vector3 traceStart, traceEnd;
+        private CombatEffects.Weapon traceWeapon;
         private bool shotRequested;
         internal bool UsesPosedMuzzle { get; set; }
 
@@ -68,6 +73,8 @@ namespace CaveOfGold.Combat
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
+            CombatEffects.Install(this);
+            CombatEffects.PrepareLine(shotTrace);
             shotTrace.useWorldSpace = true;
             shotTrace.positionCount = 2;
             shotTrace.enabled = false;
@@ -206,10 +213,10 @@ namespace CaveOfGold.Combat
             // Include the barrel in the obstruction check when standing against a wall.
             Vector3 direction = (cursor - origin).normalized;
             float barrel = Mathf.Max(0f, Vector3.Dot(origin - OnShotPlane(grip), direction));
-            Fire(origin, direction, barrel);
+            Fire(origin, direction, barrel, muzzle);
         }
 
-        private void Fire(Vector3 origin, Vector3 direction, float barrel = 0f)
+        private void Fire(Vector3 origin, Vector3 direction, float barrel = 0f, Vector3? muzzle = null)
         {
             LastShotTime = Time.time;
             ShotFired?.Invoke();
@@ -236,8 +243,11 @@ namespace CaveOfGold.Combat
                 surface = hit.collider;
             }
 
+            Vector3 contact = origin + direction * endDistance;
+            bool character = false;
             if (hitTarget)
             {
+                character = hitTarget.GetComponent<FirearmSoldier>() || hitTarget.GetComponent<ShieldSoldier>();
                 if (hitTarget.GetComponentInParent<ShieldSoldier>() && !hitTarget.GetComponent<ShieldSoldier>())
                     GameAudio.Cue("Guard", .55f, origin + direction * endDistance);
                 hitTarget.ReceiveHit(smgEquipped ? smgDamage : revolverDamage);
@@ -250,25 +260,29 @@ namespace CaveOfGold.Combat
                 GameAudio.Cue(cue, .37f, origin + direction * endDistance);
             }
 
-            // Render toward the camera so the trace remains visible over the graybox props.
-            Vector3 displayOffset = -aimCamera.transform.forward * 0.65f;
-            shotTrace.SetPosition(0, origin + displayOffset - direction * (endDistance < 0f ? barrel : 0f));
-            shotTrace.SetPosition(1, origin + direction * endDistance + displayOffset);
+            if (surface) CombatEffects.Impact(surface, contact, direction, character);
+            traceWeapon = smgEquipped ? CombatEffects.Weapon.Mp5 : CombatEffects.Weapon.Python;
+            bool illuminate = !smgEquipped || ++smgLightCounter % SmgLightInterval == 0;
+            CombatEffects.Muzzle(traceWeapon, muzzle ?? origin, direction, illuminate);
+
+            traceStart = origin - direction * (endDistance < 0f ? barrel : 0f);
+            traceEnd = contact;
+            shotTrace.SetPosition(0, traceStart);
+            shotTrace.SetPosition(1, traceEnd);
             shotTrace.enabled = true;
-            traceUntil = Time.time + traceDuration;
             nextShotTime = Time.time + (smgEquipped ? smgShotInterval : shotInterval);
         }
 
         private void LateUpdate()
         {
-            if (Time.time >= traceUntil)
-            {
-                shotTrace.enabled = false;
-            }
+            if (shotTrace.enabled)
+                CombatEffects.Trace(shotTrace, traceWeapon, traceStart, traceEnd, Time.time - LastShotTime,
+                    traceDuration, traceWeapon == CombatEffects.Weapon.Mp5 ? smgTraceLength : pythonTraceLength);
         }
 
         private void OnDisable()
         {
+            smgLightCounter = 0;
             AimLocked = false;
             lastAimOffset = Vector3.zero;
             shotRequested = false;

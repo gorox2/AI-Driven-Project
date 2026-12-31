@@ -34,14 +34,7 @@ namespace CaveOfGold.Hook
             body = GetComponent<Rigidbody>();
             initialPosition = body.position;
             SetHighlighted(false);
-        }
-
-        private void Update()
-        {
-            if (staggerIndicator && staggerIndicator.activeSelf && !IsReacting)
-            {
-                staggerIndicator.SetActive(false);
-            }
+            if (staggerIndicator) staggerIndicator.SetActive(false);
         }
 
         private void OnDisable() => ClearReaction();
@@ -70,10 +63,6 @@ namespace CaveOfGold.Hook
 
             yanking = false;
             staggerUntil = Time.time + staggerDuration;
-            if (staggerIndicator)
-            {
-                staggerIndicator.SetActive(true);
-            }
         }
 
         internal void ResetPosition()
@@ -99,7 +88,7 @@ namespace CaveOfGold.Hook
         {
             if (highlight)
             {
-                highlight.SetActive(visible);
+                highlight.SetActive(visible && !IsEnemy);
             }
         }
 

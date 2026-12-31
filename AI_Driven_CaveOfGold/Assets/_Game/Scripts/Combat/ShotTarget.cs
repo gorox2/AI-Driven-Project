@@ -17,6 +17,11 @@ namespace CaveOfGold.Combat
 
         private void Awake()
         {
+            if (flashRenderer && !flashRenderer.enabled && GetComponent<MinigunBoss>())
+            {
+                foreach (var renderer in GetComponentsInChildren<MeshRenderer>(true))
+                    if (renderer.name == "SM_Warden_Underplate") flashRenderer = renderer;
+            }
             original = new MaterialPropertyBlock();
             flash = new MaterialPropertyBlock();
         }

@@ -111,7 +111,6 @@ Set("smg",Icon("SMG"));
 Set("grapple",Icon("Hook"));
 Set("pull",Icon("Pull"));
 Set("checkpoint",Icon("Checkpoint"));
-Set("hookTarget",Icon("HookTarget"));
 var notice = Rect(root.transform,"Pickup",top,0,-32,370,64);
 var group = notice.gameObject.AddComponent<CanvasGroup>();
 group.alpha = 0;

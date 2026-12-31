@@ -18,7 +18,7 @@ namespace CaveOfGold.HUD
         [SerializeField] private RawImage weapon;
         [SerializeField] private RawImage aim;
         [SerializeField] private RawImage target;
-        [SerializeField] private Texture revolver, smg, grapple, pull, checkpoint, hookTarget;
+        [SerializeField] private Texture revolver, smg, grapple, pull, checkpoint;
         [SerializeField] private CanvasGroup notice;
         [SerializeField] private RawImage noticeIcon;
         [SerializeField] private TMP_Text noticeName;
@@ -141,12 +141,11 @@ namespace CaveOfGold.HUD
                 aim.color = new Color(1, 1, 1, weapons.IsSwitching ? switchingOpacity : 1f);
             }
             var enemy = hook.AimEnemy;
-            var anchor = hook.AimAnchor;
-            target.enabled = alive && (enemy || anchor);
+            target.enabled = alive && enemy && enemy.CanAttach;
             if (target.enabled)
             {
-                target.texture = enemy ? pull : hookTarget;
-                target.rectTransform.anchoredPosition = Project(enemy ? enemy.Point : anchor.position);
+                target.texture = grapple;
+                target.rectTransform.anchoredPosition = Project(enemy.Point + Vector3.up * .65f);
             }
             foreach (var (body, bar) in enemies)
             {

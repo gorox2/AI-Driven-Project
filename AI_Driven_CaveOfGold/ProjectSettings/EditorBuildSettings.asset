@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 847e08e0644be5d4486c3e1ccf989aa0
+  - enabled: 1
+    path: Assets/Scenes/Kroskow.unity
+    guid: d282480ccfb1a4842bc802cf8962bb48
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:

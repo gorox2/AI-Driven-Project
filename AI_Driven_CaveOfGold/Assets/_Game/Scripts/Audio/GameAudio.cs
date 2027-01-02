@@ -31,6 +31,7 @@ namespace CaveOfGold
         private float nextHover, combatUntil, duckUntil;
         private bool paused, ended, aiming;
         private int nextVoice;
+        private int previousHealth;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -94,6 +95,7 @@ namespace CaveOfGold
         {
             hook = player.GetComponent<HookSwing>();
             weapons = player.GetComponent<PlayerWeapons>();
+            previousHealth = player.CurrentHealth;
             player.HealthChanged += HealthChanged;
             player.HealthReset += ResetAudio;
             player.CheckpointActivated += () => Notify("Checkpoint");
@@ -153,6 +155,13 @@ namespace CaveOfGold
 
         private void HealthChanged(int hp)
         {
+            bool healing = hp > previousHealth;
+            previousHealth = hp;
+            if (healing)
+            {
+                Heartbeat(hp);
+                return;
+            }
             if (hp <= 0)
             {
                 End("Defeat");
@@ -196,6 +205,7 @@ namespace CaveOfGold
 
         private void ResetAudio()
         {
+            previousHealth = player.CurrentHealth;
             StopGameplay();
             outcome.Stop();
             ended = false;
@@ -342,8 +352,12 @@ namespace CaveOfGold
             Fade(music, ref track, "MUS_" + next, level, delta);
             if (paused) return;
             var point = player ? player.transform.position : Vector3.zero;
-            bool inside = point.x >= 225.35f && point.x <= 237.15f && point.y < 3.1f;
-            string area = inside ? "Tunnel" : point.x >= 240 ? "Bridge" : "Kroskow";
+            bool inside = (point.x >= 540 && point.x <= 566 && point.y < 16.5f)
+                || (point.x >= 1256.7f && point.x < 1285.5f && point.y < 4.2f)
+                || (point.x >= 1285.5f && point.x < 1860.4f)
+                || (point.x >= 2065.35f && point.x <= 2077.15f && point.y < 3.1f);
+            bool exposed = (point.x >= 2079 && point.x < 2745) || point.x >= 2860;
+            string area = inside ? "Tunnel" : exposed ? "Bridge" : "Kroskow";
             float wind = !player ? .38f : inside ? .13f : point.y > 3 || area == "Bridge" ? .31f : .2f;
             Fade(ambience, ref region, "AMB_" + area, wind * MenuSettings.Sfx, delta);
         }

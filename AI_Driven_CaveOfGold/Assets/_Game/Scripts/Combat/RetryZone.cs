@@ -12,6 +12,7 @@ namespace CaveOfGold.Combat
         [SerializeField] private ShieldSoldier[] shieldEncounter = Array.Empty<ShieldSoldier>();
 
         [SerializeField] private MinigunBoss boss;
+        [SerializeField] private HealthPickup[] pickups = Array.Empty<HealthPickup>();
 
         internal Vector3 Destination => destination.position;
 
@@ -29,6 +30,7 @@ namespace CaveOfGold.Combat
 
         internal void ResetEncounter()
         {
+            foreach (var pickup in pickups) pickup.gameObject.SetActive(true);
             if (boss)
             {
                 boss.ResetEncounter();

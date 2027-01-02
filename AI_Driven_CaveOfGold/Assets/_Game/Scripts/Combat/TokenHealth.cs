@@ -17,6 +17,8 @@ namespace CaveOfGold.Combat
         private ShotTarget shotTarget;
         private Vector3 initialSpawn;
         private RetryZone checkpoint;
+        [SerializeField] private RetryZone openingEncounter;
+        private readonly System.Collections.Generic.HashSet<RetryZone> visited = new();
         private int health;
         private float retryAt;
         private float protectedUntil;
@@ -52,8 +54,10 @@ namespace CaveOfGold.Combat
 
             if (zone.IsCheckpoint)
             {
-                if (checkpoint != zone) CheckpointActivated?.Invoke();
+                if (!visited.Add(zone)) return;
                 checkpoint = zone;
+                RestoreHealth(maxHealth);
+                CheckpointActivated?.Invoke();
                 return;
             }
 
@@ -63,6 +67,14 @@ namespace CaveOfGold.Combat
                 GameAudio.Cue("Fall");
                 Relocate(zone.Destination);
             }
+        }
+
+        internal bool RestoreHealth(int amount)
+        {
+            if (health <= 0 || health >= maxHealth || amount <= 0) return false;
+            health = Mathf.Min(maxHealth, health + amount);
+            HealthChanged?.Invoke(health);
+            return true;
         }
 
         private void TakeDamage(int damage)
@@ -118,6 +130,7 @@ namespace CaveOfGold.Combat
             {
                 checkpoint.ResetEncounter();
             }
+            else if (openingEncounter) openingEncounter.ResetEncounter();
             RestoreControls();
             HealthReset?.Invoke();
         }

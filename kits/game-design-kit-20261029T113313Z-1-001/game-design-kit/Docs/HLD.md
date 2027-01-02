@@ -16,7 +16,7 @@ Move with A/D and jump with Space. Use E for pickups. Hold Left Ctrl to aim with
 
 - Use cover against semi-automatic rifle fire. Break shield guard before dealing damage. Each weapon has a configurable damage value.
 - On the fortified bridge, use cover and swing anchors against The Iron Warden. He resists pulls. Higher health replaces the minimum-opening rule. His armor breaks at low health without interrupting minigun fire. Defeat him and cross the exit to win.
-- Pass either checkpoint lantern to activate it. On death, retry from the latest checkpoint or the start with health and encounters restored. Keep earned unlocks.
+- Each of four lanterns restores full health on first activation. First-aid kits restore 25% or 50% of maximum health. Retry from the latest lantern or the start with full health, earned unlocks and the current segment’s encounters and kits reset.
 
 ## Look, sound and interface
 

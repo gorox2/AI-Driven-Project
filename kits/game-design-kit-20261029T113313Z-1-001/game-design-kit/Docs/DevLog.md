@@ -1235,3 +1235,17 @@ Unity checks: All five imported files matched their sources. The URP preview sho
 - Follow-up: “can you change that to make it always visible on each shot?” Decoupled the MP5 and Warden tracers from the reduced muzzle light rates. Added soft gold glow to the anchor marker. In each scene checked 8/8 MP5 and 9/9 minigun tracers, both sides at four close ranges, and cover. The earlier audio-thread warning cleared in fresh Play Mode. Final Console showed zero errors and warnings. Edit Mode passed 27/27.
 - How I verified it: i checked the effects in play test, inspected how they behave and how they look, requested some changes, and made sure the game logic is still the same.
 - Time spent: 1 hr.
+
+## 2027-01-02 · Session 83 · F02 Kroskow expansion and timed playthrough
+
+- Goal: Expand the existing route to at least ten minutes of meaningful play. Work began January 1 and verification concluded January 2.
+- Model: Codex GPT-6.
+- Key prompts: “Construct the expanded level directly using existing environment assets, prefabs, materials and gameplay systems.” “Do not claim the ten-minute requirement is achieved without a measured full playthrough.” “finish the remaining verification and devlog, include my 11:05 playthrough and feedback.”
+- What the AI produced: Four connected districts, two additional combat shutters, four in-run lanterns, nine first-aid kits, recovery and encounter wiring, relocated audio regions, guard hints, a side-view map and an Edit Mode test for segment reset lists.
+- Accepted: The developer confirmed the 11:05 duration was good and requested session closure. Visual and level-design revisions are deferred to a separate session.
+- Changed (and why): Extended the first layout after traversal tests indicated a pacing shortfall. Rebuilt the tenement descent with alternating floors, raised low balconies for jump clearance and added gate hints after a surviving rifleman required backtracking. The final spawn-to-exit span is 2,902.05 m.
+- Rejected (and why): The developer requested direct assembly of F02-B/C/D to conserve time and usage. Reused the existing environment kit and soldier prefabs. Persistent saving remains deferred to F03-A.
+- Agent checks: A normal-speed Unity Play Mode run using simulated keyboard and mouse input reached Victory. Successful intervals totalled approximately 11:34 after excluding failed attempts, menus and input-driver interruptions. The developer timed their own run separately. Final Edit Mode tests passed 28/28. Staged checks covered all five retry segments, healing limits, first activation and revisits, both guard hints, four gates and 81 fall-recovery destinations. The Console showed zero errors or warnings. The static scanner reported 12 findings and counted two directly serialized checkpoints. Unity resolved four lanterns and confirmed the pickup, tutorial, shield and Warden links. The scanner also expects a retired tutorial camera field.
+- Developer feedback: “but some sections felt so repetitive, and some places felt so jaggy visually, and the background wasnt so aligned and convincing.” Address repetition, jagged geometry and background alignment in the next design and visual polish session.
+- How I verified it: i played and timed the run, it took me 11:05 mins which is the desired goal of the session.
+- Time spent: 1 hr.

@@ -43,6 +43,7 @@ namespace CaveOfGold.HUD
         private SmgPickup reward;
         private EnemyPullTutorial unlock;
         private DeadEndHookReminder reminder;
+        private EncounterGate[] gates;
         private float noticeEnd;
         private bool aimed, fired, switched;
         private string lastInput;
@@ -61,6 +62,7 @@ namespace CaveOfGold.HUD
             reward = FindFirstObjectByType<SmgPickup>(FindObjectsInactive.Include);
             unlock = FindFirstObjectByType<EnemyPullTutorial>();
             reminder = FindFirstObjectByType<DeadEndHookReminder>();
+            gates = FindObjectsByType<EncounterGate>(FindObjectsSortMode.None);
             playerBar.Bind(player);
             bossBar.Bind(boss);
             bossPanel = (RectTransform)bossBar.transform.parent;
@@ -167,6 +169,15 @@ namespace CaveOfGold.HUD
         {
             if (launcher.CanInteract) return Show("E", "Pick up grappling launcher");
             if (reward.CanInteract) return Show("E", "Pick up SMG");
+            foreach (var gate in gates)
+            {
+                var guard = gate.RemainingGuard;
+                if (!guard || Mathf.Abs(gate.transform.position.x - player.transform.position.x) > 8f)
+                    continue;
+                if (guard.position.y > gate.transform.position.y + 2f)
+                    return Show("", "Clear the balcony guard to the left");
+                return Show("", "Defeat the guard by the shutter");
+            }
             if (reminder.Showing && !hook.HasHook) return Show("", "Return to the car for your launcher");
             if (hook.HasEnemyPull && !hook.HasPulledEnemy && !weapons.HasSmg) return Show("R", "Pull the shield soldier");
             if (weapons.HasSmg && !switched) return Show("2", "Equip SMG");

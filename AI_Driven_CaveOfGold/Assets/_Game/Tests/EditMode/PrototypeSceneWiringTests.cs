@@ -53,6 +53,69 @@ namespace CaveOfGold.Tests
         }
 
         [Test]
+        public void KroskowCheckpointsResetOnlyTheirOwnEncountersAndPickups()
+        {
+            var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Kroskow.unity");
+            try
+            {
+                var behaviours = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<MonoBehaviour>(true)).ToArray();
+                Assert.That(behaviours, Has.None.Null);
+                MonoBehaviour[] OfType(string name) => behaviours.Where(b => b.GetType().Name == name)
+                    .OrderBy(b => b.transform.position.x).ToArray();
+
+                var lamps = OfType("CheckpointLantern");
+                Assert.That(lamps, Has.Length.EqualTo(4));
+                var token = OfType("TokenHealth").Single();
+                var segments = new Component[lamps.Length + 1];
+                using var health = new SerializedObject(token);
+                segments[0] = (Component)health.FindProperty("openingEncounter").objectReferenceValue;
+                for (int i = 0; i < lamps.Length; i++)
+                {
+                    using var lamp = new SerializedObject(lamps[i]);
+                    Assert.That(lamp.FindProperty("token").objectReferenceValue, Is.EqualTo(token));
+                    segments[i + 1] = (Component)lamp.FindProperty("zone").objectReferenceValue;
+                }
+                Assert.That(segments, Is.Unique);
+                var boss = OfType("MinigunBoss").Single();
+                for (int i = 0; i < segments.Length; i++)
+                {
+                    using var zone = new SerializedObject(segments[i]);
+                    if (i > 0)
+                    {
+                        Assert.That(zone.FindProperty("<IsCheckpoint>k__BackingField").boolValue, Is.True);
+                        Assert.That(zone.FindProperty("destination").objectReferenceValue, Is.Not.Null);
+                    }
+                    float start = i == 0 ? float.NegativeInfinity : segments[i].transform.position.x;
+                    float end = i == lamps.Length ? float.PositiveInfinity : segments[i + 1].transform.position.x;
+                    Assert.That(start, Is.LessThan(end));
+                    void CheckResetList(string type, string field)
+                    {
+                        var expected = OfType(type).Where(actor => actor.transform.position.x >= start
+                            && actor.transform.position.x < end);
+                        var entries = zone.FindProperty(field);
+                        var actual = Enumerable.Range(0, entries.arraySize)
+                            .Select(index => entries.GetArrayElementAtIndex(index).objectReferenceValue);
+                        Assert.That(actual, Is.EquivalentTo(expected), $"{segments[i].name} {field}");
+                    }
+
+                    CheckResetList("FirearmSoldier", "encounter");
+                    CheckResetList("ShieldSoldier", "shieldEncounter");
+                    CheckResetList("HealthPickup", "pickups");
+                    Assert.That(zone.FindProperty("boss").objectReferenceValue,
+                        Is.EqualTo(i == lamps.Length ? boss : null));
+                }
+
+                Assert.That(OfType("EncounterGate"), Has.Length.EqualTo(2));
+                Assert.That(OfType("ShieldPassageGate"), Has.Length.EqualTo(1));
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
+        [Test]
         public void BuildStartsAtTheMenuAndRegistersKroskow()
         {
             var enabled = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path);

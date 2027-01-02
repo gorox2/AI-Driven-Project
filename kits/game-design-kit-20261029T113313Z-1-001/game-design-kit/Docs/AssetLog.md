@@ -1,5 +1,12 @@
 # Asset log — Cave of Gold
 
+## F02 · 2027-01-01
+
+| File | Production and attribution |
+| --- | --- |
+| [PF_FieldDressing.prefab](../../../../AI_Driven_CaveOfGold/Assets/_Game/Prefabs/PF_FieldDressing.prefab) | Reusable first-aid case assembled with Unity 6000.3.28f1 Editor primitives and existing Canvas, Plaster and Signal materials. Project-authored geometry, existing material sources below. Small and large variants use scene overrides. |
+| [Kroskow.unity](../../../../AI_Driven_CaveOfGold/Assets/Scenes/Kroskow.unity) | Reused the T09 architecture, bridge materials, structural modules, cover, vehicles, lighting and backdrop. Added modular floors, support beams, rails and gate markers using Unity primitives and existing materials. |
+
 **HA04 · [Inventory and prompts](ArtStyle.md) · [Production handbook](AssetProduction.md)**
 
 ## Production register

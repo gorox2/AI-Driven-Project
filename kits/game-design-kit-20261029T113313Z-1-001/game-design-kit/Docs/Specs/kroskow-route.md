@@ -1,6 +1,18 @@
 # Spec — Kroskow route
 
-**HA03 · Approved by the developer.** One required route, two checkpoints, the shield passage gate, and the prototype boss rules carry forward. The optional secret route rejoins the main path.
+**F02 · January 1, 2027** — The following additions supersede the historical HA03 checkpoint count, healing rule and encounter lists below. The original equipment order, tunnel rejoin, Warden and escape remain part of the route.
+
+| In-run retry | X (m) | Encounter and pickup reset scope |
+| --- | ---: | --- |
+| Initial spawn | 0 | Opening street and residential roofs through the tenement descent |
+| Lantern 1 | 572 | Outdoor climb, landing rifleman, barracks and military street through the first new shutter |
+| Lantern 2 | 1,253.2 | Shield passage, rolling mill, foundry and roof escape |
+| Lantern 3 | 2,011.5 | Service climb, tunnel rejoin, viaduct, ravine and fortified outpost through the second new shutter |
+| Lantern 4 | 2,868.6 | Warden and boss-controlled escape |
+
+TokenHealth tracks first activation during the run. Verify full health at a new lantern and after retry, no healing or checkpoint regression at a previously visited lantern, and retained weapon and grapple unlocks. HealthPickup restores up to 25% or 50% of maximum health and stays available at full health. RetryZone resets the current segment’s enemies and kits. Each EncounterGate follows its own guards, two riflemen in the military street and a rifleman and shield soldier at the outpost. Verify the shutter closes again after retry. The original shield and Warden gates use their own encounter logic. Time active play from spawn to escape, excluding menus, deaths, retries and waiting. Persistent saving is deferred to F03-A.
+
+## HA03 baseline
 
 ## Goal
 
